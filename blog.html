@@ -163,7 +163,7 @@ const CATS=[['all',['Semua','All']],['acara',['Acara','Events']],['renungan',['R
 const EVENTS=[
  {id:'natal-2026',warn:true,iso:'2026-12-13',t:['Ibadah Natal EL-GIBBOR Family','EL-GIBBOR Family Christmas Service'],place:['Gereja','Church'],time:null,
   d:['Mari rayakan Natal bersama keluarga besar EL-GIBBOR Family. Dibuka untuk umum!','Celebrate Christmas with the EL-GIBBOR Family. Open to the public!']},
- {id:'akhir-tahun-2026',warn:false,iso:'2026-12-31',t:['Ibadah Akhir Tahun (contoh)','Year-End Service (sample)'],place:['Gereja','Church'],time:null,
+ {id:'akhir-tahun-2026',warn:false,iso:'2026-12-31',t:['Ibadah Tutup Tahun','Year-End Service'],place:['Gereja','Church'],time:['22.00 - 00.00 WITA'],
   d:['Menutup tahun dengan ucapan syukur dan doa bersama.','Closing the year with thanksgiving and prayer together.']},
  {id:'seminar',warn:false,iso:null,t:['Seminar','Seminar'],place:['Gereja','Church'],time:null,
   d:['Detail seminar akan diumumkan. Pantau halaman ini.','Seminar details will be announced. Stay tuned to this page.']}
@@ -221,7 +221,7 @@ function renderEvents(){
        <span class="mx-2">\u00b7</span><i class="fa-solid fa-location-dot text-church-accent mr-1"></i>${L(e.place)}</p>
       <div class="flex flex-wrap gap-3 text-sm font-semibold">
        ${e.iso&&!done?`<button data-ics="${e.id}" class="px-4 py-2 rounded-full bg-church-800 text-white dark:bg-church-accent dark:text-church-900 hover:brightness-125"><i class="fa-regular fa-calendar-plus mr-2"></i>${t('cal')}</button>`:''}
-       <a href="https://wa.me/6285250525600?text=${encodeURIComponent(L(e.t))}" target="_blank" rel="noopener" class="px-4 py-2 rounded-full ring-1 ring-church-500/40 text-church-500 dark:text-church-accent hover:bg-church-50 dark:hover:bg-white/10"><i class="fa-brands fa-whatsapp mr-2"></i>${t('ask')}</a>
+       <a href="https://wa.me/628195560424?text=${encodeURIComponent(L(e.t))}" target="_blank" rel="noopener" class="px-4 py-2 rounded-full ring-1 ring-church-500/40 text-church-500 dark:text-church-accent hover:bg-church-50 dark:hover:bg-white/10"><i class="fa-brands fa-whatsapp mr-2"></i>${t('ask')}</a>
       </div></div></div>`}).join('');
   document.querySelectorAll('[data-ics]').forEach(b=>b.onclick=()=>ics(EVENTS.find(e=>e.id===b.dataset.ics)));
 }
