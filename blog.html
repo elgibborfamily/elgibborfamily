@@ -27,18 +27,50 @@ tailwind.config={darkMode:'class',theme:{extend:{
 #mobile-menu.open{max-height:360px;opacity:1}
 :focus-visible{outline:3px solid #C9A24B;outline-offset:3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.animate-ping{animation:none}}
+
+/* Animasi Running Text */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.marquee-content {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 20s linear infinite;
+}
+.marquee-content:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
 </style>
 </head>
 <body class="font-sans text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-church-900 antialiased selection:bg-church-accent selection:text-church-900 transition-colors duration-300">
 
-<div id="topwarn" role="alert" class="fixed top-0 inset-x-0 z-[60] bg-amber-400 text-church-900 text-sm">
-  <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
-    <p><i class="fa-solid fa-triangle-exclamation mr-2"></i><b data-i18n="warnlbl">Perhatian:</b> <span id="warn-text"></span> <a href="#acara" class="underline font-semibold" data-i18n="warnlink">Lihat acara</a></p>
-    <button id="warn-close" class="text-xl leading-none px-2">&times;</button>
+<!-- Banner Peringatan Acara (Running Text) -->
+<div id="topwarn" role="alert" class="fixed top-0 inset-x-0 z-[60] bg-amber-400 text-church-900 text-sm h-10 flex items-center">
+  <div class="w-full max-w-6xl mx-auto px-4 h-full relative flex items-center">
+    <!-- Kontainer Teks Berjalan -->
+    <div class="marquee-container h-full">
+      <div class="marquee-content">
+        <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+        <b data-i18n="warnlbl">Perhatian:</b> 
+        <span id="warn-text" class="mx-1"></span> 
+        <a href="#acara" class="underline font-semibold ml-1" data-i18n="warnlink">Lihat acara</a>
+      </div>
+    </div>
+    <!-- Tombol Tutup -->
+    <button id="warn-close" class="absolute right-4 bg-amber-400 pl-4 py-2 text-2xl leading-none z-10 flex items-center hover:text-church-700 transition-colors">&times;</button>
   </div>
 </div>
 
-<nav id="navbar" class="fixed w-full z-50 top-9 backdrop-blur-md bg-church-900/70 text-white border-b border-white/10">
+<!-- Navbar (Diubah ke top-10 dan ditambahkan transition-all duration-300) -->
+<nav id="navbar" class="fixed w-full z-50 top-10 backdrop-blur-md bg-church-900/70 text-white border-b border-white/10 transition-all duration-300">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
     <a href="index.html" class="font-serif text-lg sm:text-2xl font-bold flex items-center gap-2 sm:gap-3">
       <img src="elgibborfix.jpeg" alt="Logo GPdI EL-GIBBOR" class="h-10 w-10 rounded-xl object-cover ring-2 ring-church-accent/70">
@@ -238,8 +270,8 @@ $('dclose').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('menuBtn').onclick=()=>$('mobile-menu').classList.toggle('open');
 document.querySelectorAll('#mobile-menu a').forEach(a=>a.onclick=()=>$('mobile-menu').classList.remove('open'));
-const noWarn=()=>{sessionStorage.setItem('warnClosed','1');$('topwarn').remove();$('navbar').classList.replace('top-9','top-0')};
-if(sessionStorage.getItem('warnClosed')){$('topwarn').remove();$('navbar').classList.replace('top-9','top-0')}else $('warn-close').onclick=noWarn;
+const noWarn=()=>{sessionStorage.setItem('warnClosed','1');$('topwarn').remove();$('navbar').classList.replace('top-10','top-0')};
+if(sessionStorage.getItem('warnClosed')){$('topwarn').remove();$('navbar').classList.replace('top-10','top-0')}else $('warn-close').onclick=noWarn;
 render();
 </script>
 </body>
