@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="RU4-hAZf8NK6P8TUhHJqsh4w5bW1_R66jjvgrvVyZNQ" />
@@ -39,19 +40,49 @@ tailwind.config={
 .grid-fade{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);mask-image:linear-gradient(to bottom,#000,transparent 75%)}
 :focus-visible{outline:3px solid #C9A24B;outline-offset:3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.animate-ping{animation:none}}
+
+/* Animasi Running Text */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.marquee-content {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 20s linear infinite;
+}
+.marquee-content:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
 </style>
 </head>
 <body class="font-sans text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-church-900 antialiased selection:bg-church-accent selection:text-church-900 transition-colors duration-300">
 
-<!-- Banner peringatan acara -->
-<div id="topwarn" role="alert" class="fixed top-0 inset-x-0 z-[60] bg-amber-400 text-church-900 text-sm">
-  <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
-    <p><i class="fa-solid fa-triangle-exclamation mr-2"></i><b data-i18n="warnlbl">Perhatian:</b> <span id="warn-text"></span> <a href="#acara" class="underline font-semibold" data-i18n="warnlink">Lihat acara</a></p>
-    <button id="warn-close" class="text-xl leading-none px-2">&times;</button>
+<!-- Banner peringatan acara (Running Text) -->
+<div id="topwarn" role="alert" class="fixed top-0 inset-x-0 z-[60] bg-amber-400 text-church-900 text-sm h-10 flex items-center">
+  <div class="w-full max-w-7xl mx-auto px-4 h-full relative flex items-center">
+    <!-- Kontainer Teks Berjalan -->
+    <div class="marquee-container h-full">
+      <div class="marquee-content">
+        <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+        <b data-i18n="warnlbl">Perhatian:</b> 
+        <span id="warn-text" class="mx-1"></span> 
+        <a href="#acara" class="underline font-semibold ml-1" data-i18n="warnlink">Lihat acara</a>
+      </div>
+    </div>
+    <!-- Tombol Tutup -->
+    <button id="warn-close" class="absolute right-4 bg-amber-400 pl-4 py-2 text-2xl leading-none z-10 flex items-center hover:text-church-700 transition-colors">&times;</button>
   </div>
 </div>
 
-<nav id="navbar" class="fixed w-full z-50 top-9 backdrop-blur-md bg-church-900/70 text-white border-b border-white/10 transition-all duration-300">
+<nav id="navbar" class="fixed w-full z-50 top-10 backdrop-blur-md bg-church-900/70 text-white border-b border-white/10 transition-all duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
     <a href="#beranda" class="font-serif text-lg sm:text-2xl font-bold tracking-wide flex items-center gap-2 sm:gap-3">
       <img src="elgibborfix.jpeg" alt="Logo GPdI EL-GIBBOR" class="h-10 w-10 rounded-xl object-cover ring-2 ring-church-accent/70 shadow-md hover:scale-105 transition-transform">
@@ -198,8 +229,6 @@ emailjs.init("GrKceEBJOfiX41s6J");
 
 /* ============================================================
    TERJEMAHAN TEKS STATIS
-   Teks Indonesia dibaca langsung dari HTML (atribut data-i18n).
-   Di sini hanya perlu menulis versi Inggrisnya.
    ============================================================ */
 const EN={
  warnlbl:'Notice:',warnlink:'View events',
@@ -217,7 +246,6 @@ const EN={
  copy:'&copy; 2026 EL-GIBBOR Family. All rights reserved. <br class="sm:hidden">Designed with love.',
  priv:'Privacy Policy',terms:'Terms &amp; Conditions'
 };
-/* Teks yang dibuat lewat JavaScript: [Indonesia, Inggris] */
 const D={
  title:['EL-GIBBOR Family - Selamat Datang','EL-GIBBOR Family - Welcome'],
  sending:['Mengirim...','Sending...'],send:['Kirim Pesan','Send Message'],
@@ -227,7 +255,7 @@ const D={
 };
 
 /* ============================================================
-   DATA KONTEN  —  setiap teks: [Indonesia, Inggris]
+   DATA KONTEN
    ============================================================ */
 const ABOUT=[
  ['fa-eye',['Visi','Vision'],['Menjadi gereja yang hidup dan berkembang, memuliakan Tuhan dalam segala hal, serta melayani dan membawa berkat bagi jemaat dan masyarakat di sekitar kami.','To be a living and growing church that glorifies God in all things, serving and bringing blessing to our congregation and the community around us.']],
@@ -235,7 +263,6 @@ const ABOUT=[
  ['fa-heart',['Nilai Kebersaman','Values of Togetherness'],['Kasih yang tulus, Integritas dalam bertindak, Persaudaraan yang erat, dan Pelayanan yang penuh pengorbanan.','Sincere love, integrity in action, close fellowship, and sacrificial service.']]
 ];
 const U='?w=600&auto=format&fit=crop&q=60';
-/* days: 0=Minggu/Sunday ... 6=Sabtu/Saturday (untuk label "Hari ini") */
 const JADWAL=[
  {t:['Ibadah Raya','Main Worship Service'],days:[0],img:'https://images.unsplash.com/photo-1599818539518-c5d59a0e2a08'+U,hari:['Setiap Hari Minggu','Every Sunday'],jam:[['Waktu : 09.00 WITA','Time: 09.00 WITA']],loc:['Gereja','Church']},
  {t:['Sekolah Minggu','Sunday School'],days:[0],img:'https://plus.unsplash.com/premium_photo-1661284917589-d96587cbe886'+U,hari:['Setiap Hari Minggu','Every Sunday'],jam:[['Waktu : 10.00 WITA','Time: 10.00 WITA']],loc:['Pastori','Parsonage']},
@@ -253,7 +280,6 @@ const PEL=[
  {n:['Diakonia & Sosial','Diaconia & Social Care'],d:['Membantu masyarakat yang membutuhkan melalui sembako, pengobatan gratis, dan kunjungan kasih.','Helping people in need through food packages, free medical care, and visits of love.'],ic:'fa-hand-holding-heart'},
  {n:['Multimedia & Visual','Multimedia & Visual'],d:['Mengatur penyiaran langsung, tata suara, proyektor, dan dokumentasi setiap kegiatan gereja.','Managing live streaming, sound, projector, and documentation of every church activity.'],ic:'fa-camera'}
 ];
-/* warn:true = tampil sebagai peringatan (kuning). iso = tanggal acara untuk hitung mundur */
 const ACARA=[
  {warn:true,iso:'2026-12-13',bln:['Des','Dec'],tgl:'13',thn:'2026',label:['Hari Natal','Christmas Day'],judul:['Mari rayakan dalam Ibadah Natal EL-GIBBOR Family di Gereja Kami!','Come celebrate with us at the EL-GIBBOR Family Christmas Service at our church!'],desk:['Dibuka untuk Umum!','Open to the public!'],cta:['Detail Pendaftaran','Registration Details']},
  {warn:false,bln:['See You!','See You!'],tgl:'-',thn:'-',label:['Seminar','Seminar'],judul:['-','-'],desk:['.','.'],cta:['Detail Pendaftaran','Registration Details']}
@@ -276,7 +302,6 @@ const today=new Date().getDay();
 const daysLeft=iso=>Math.ceil((new Date(iso+'T00:00:00')-new Date().setHours(0,0,0,0))/864e5);
 const row=(ic,txt,b)=>`<li class="flex items-start gap-3"><i class="${ic} text-church-accent mt-1 w-4"></i><p class="${b?'font-semibold text-church-800 dark:text-white':'text-slate-600 dark:text-blue-100/80'}">${txt}</p></li>`;
 
-/* simpan teks Indonesia asli dari HTML */
 const statics=[...document.querySelectorAll('[data-i18n]')];
 statics.forEach(e=>e.dataset.idText=e.innerHTML);
 
@@ -329,14 +354,12 @@ function render(){
   syncIcon();
 }
 
-/* ===== Tombol bahasa ===== */
 $('langBtn').addEventListener('click',()=>{
   lang=lang==='id'?'en':'id';
   localStorage.setItem('lang',lang);
   render();
 });
 
-/* ===== Tema terang / gelap ===== */
 const root=document.documentElement;
 function syncIcon(){$('themeIcon').className='fa-solid '+(root.classList.contains('dark')?'fa-sun':'fa-moon')}
 $('themeBtn').addEventListener('click',()=>{
@@ -346,12 +369,19 @@ $('themeBtn').addEventListener('click',()=>{
 });
 
 /* ===== Banner peringatan ===== */
-if(sessionStorage.getItem('warnClosed')){$('topwarn').remove();$('navbar').classList.replace('top-9','top-0')}
-else $('warn-close').addEventListener('click',()=>{sessionStorage.setItem('warnClosed','1');$('topwarn').remove();$('navbar').classList.replace('top-9','top-0')});
+if(sessionStorage.getItem('warnClosed')){
+  $('topwarn')?.remove();
+  $('navbar').classList.replace('top-10','top-0');
+} else {
+  $('warn-close').addEventListener('click',() => {
+    sessionStorage.setItem('warnClosed','1');
+    $('topwarn').remove();
+    $('navbar').classList.replace('top-10','top-0');
+  });
+}
 
 render();
 
-/* ===== Navbar, menu, reveal ===== */
 addEventListener('scroll',()=>$('navbar').classList.toggle('shadow-xl',scrollY>50));
 const mm=$('mobile-menu');
 $('mobile-menu-btn').addEventListener('click',()=>mm.classList.toggle('open'));
@@ -361,7 +391,6 @@ const io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.
 els.forEach(e=>io.observe(e));
 setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('active')}),100);
 
-/* ===== Formulir EmailJS ===== */
 $('contactForm').addEventListener('submit',function(ev){
   ev.preventDefault();
   const b=$('submitBtn'),ok=$('formSuccess'),er=$('formError');
