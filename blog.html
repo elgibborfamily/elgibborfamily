@@ -218,7 +218,7 @@ function renderEvents(){
        <span class="mx-2">\u00b7</span><i class="fa-solid fa-location-dot text-church-accent mr-1"></i>${L(e.place)}</p>
       <div class="flex flex-wrap gap-3 text-sm font-semibold">
        ${e.iso&&!done?`<button data-ics="${e.id}" class="px-4 py-2 rounded-full bg-church-800 text-white dark:bg-church-accent dark:text-church-900 hover:brightness-125"><i class="fa-regular fa-calendar-plus mr-2"></i>${t('cal')}</button>`:''}
-       <a href="https://wa.me/628195560424?text=${encodeURIComponent(L(e.t))}" target="_blank" rel="noopener" class="px-4 py-2 rounded-full ring-1 ring-church-500/40 text-church-500 dark:text-church-accent hover:bg-church-50 dark:hover:bg-white/10"><i class="fa-brands fa-whatsapp mr-2"></i>${t('ask')}</a>
+       <a href="6285250525600?text=${encodeURIComponent(L(e.t))}" target="_blank" rel="noopener" class="px-4 py-2 rounded-full ring-1 ring-church-500/40 text-church-500 dark:text-church-accent hover:bg-church-50 dark:hover:bg-white/10"><i class="fa-brands fa-whatsapp mr-2"></i>${t('ask')}</a>
       </div></div></div>`}).join('');
   document.querySelectorAll('[data-ics]').forEach(b=>b.onclick=()=>ics(EVENTS.find(e=>e.id===b.dataset.ics)));
 }
