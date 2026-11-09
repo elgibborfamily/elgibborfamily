@@ -161,9 +161,9 @@ const D={title:['Blog & Acara - EL-GIBBOR Family','Blog & Events - EL-GIBBOR Fam
 const CATS=[['all',['Semua','All']],['acara',['Acara','Events']],['renungan',['Renungan','Devotional']],['berita',['Berita','News']],['panduan',['Panduan','Guide']]];
 /* iso:null = tanggal belum ada. time:null = waktu belum ada. warn:true = tampil sebagai peringatan */
 const EVENTS=[
- {id:'natal-2026',warn:true,iso:'2026-12-13',t:['Ibadah Natal EL-GIBBOR Family','EL-GIBBOR Family Christmas Service'],place:['Gereja','Church'],time:null,
+ {id:'natal-2026',warn:true,iso:'2026-12-13',t:['Ibadah Natal EL-GIBBOR Family','EL-GIBBOR Family Christmas Service'],place:['Gereja','Church'],time:['18.00 WITA','18.00 WITA'],
   d:['Mari rayakan Natal bersama keluarga besar EL-GIBBOR Family. Dibuka untuk umum!','Celebrate Christmas with the EL-GIBBOR Family. Open to the public!']},
- {id:'akhir-tahun-2026',warn:false,iso:'2026-12-31',t:['Ibadah Tutup Tahun','Year-End Service'],place:['Gereja','Church'],time:['22.00 - 00.00 WITA'],
+ {id:'akhir-tahun-2026',warn:false,iso:'2026-12-31',t:['Ibadah Tutup Tahun','Year-End Service'],place:['Gereja','Church'],time:['22.00 WITA','22.00 WITA'],
   d:['Menutup tahun dengan ucapan syukur dan doa bersama.','Closing the year with thanksgiving and prayer together.']},
  {id:'seminar',warn:false,iso:null,t:['Seminar','Seminar'],place:['Gereja','Church'],time:null,
   d:['Detail seminar akan diumumkan. Pantau halaman ini.','Seminar details will be announced. Stay tuned to this page.']}
@@ -171,16 +171,13 @@ const EVENTS=[
 const POSTS=[
  {id:'p1',cat:'acara',iso:'2026-11-08',t:['Persiapan Ibadah Natal 2026','Preparing for the 2026 Christmas Service'],
   x:['Ibadah Natal EL-GIBBOR Family dijadwalkan pada 13 Desember 2026 dan terbuka untuk umum.','The EL-GIBBOR Family Christmas Service is scheduled for 13 December 2026 and is open to the public.'],
-  b:[['Kami mengundang jemaat, keluarga, dan sahabat untuk merayakan Natal bersama di gereja. Waktu dan susunan acara akan diumumkan melalui halaman ini.','We invite the congregation, families, and friends to celebrate Christmas together at the church. The time and order of service will be announced on this page.'],
-     ['Jika Anda ingin terlibat dalam pelayanan, hubungi tim Anda masing-masing atau kirim pesan lewat formulir kontak.','If you would like to serve, contact your ministry team or send a message through the contact form.']]},
+  b:[['Kami mengundang jemaat, keluarga, dan sahabat untuk merayakan Natal bersama di gereja.','We invite the congregation, families, and friends to celebrate Christmas together at the church.']]},
+ 
  {id:'p2',cat:'renungan',iso:'2026-11-05',t:['Mengasihi Tuhan dan Sesama','Loving God and Our Neighbor'],
   x:['Renungan singkat tentang kasih sebagai dasar hidup bersama.','A short devotional on love as the foundation of life together.'],
   b:[['Perikop dalam Lukas 10:27 menegaskan dua hal yang tidak terpisahkan: mengasihi Tuhan dengan segenap hati dan mengasihi sesama seperti diri sendiri.','Luke 10:27 holds together two inseparable things: loving God with all our heart and loving our neighbor as ourselves.'],
      ['Minggu ini, pilih satu orang di sekitar Anda dan lakukan satu tindakan kasih yang nyata, sekecil apa pun.','This week, choose one person around you and do one concrete act of love, however small.']]},
- {id:'p3',cat:'berita',iso:'2026-11-02',t:['Diakonia & Sosial: Berbagi Kasih','Diaconia & Social Care: Sharing Love'],
-  x:['Mengenal pelayanan diakonia bagi masyarakat sekitar gereja.','Getting to know the diaconal ministry for the community around the church.'],
-  b:[['Pelayanan Diakonia & Sosial membantu masyarakat yang membutuhkan melalui sembako, pengobatan gratis, dan kunjungan kasih.','The Diaconia & Social Care ministry helps people in need through food packages, free medical care, and visits of love.'],
-     ['Jika Anda ingin menjadi relawan atau mengetahui seseorang yang perlu dibantu, silakan hubungi kami.','If you would like to volunteer, or know someone who needs help, please contact us.']]},
+
  {id:'p4',cat:'panduan',iso:'2026-10-28',t:['Panduan Pengunjung Baru','A Guide for First-Time Visitors'],
   x:['Apa yang perlu diketahui sebelum datang beribadah.','What to know before you come to worship.'],
   b:[['Ibadah Raya diadakan setiap Minggu pukul 09.00 WITA di gereja. Sekolah Minggu pukul 10.00 WITA di Pastori, dan Ibadah Pemuda pukul 12.00 WITA di Rumah Youth.','Main Worship is held every Sunday at 09.00 WITA at the church. Sunday School is at 10.00 WITA at the Parsonage, and the Youth Service at 12.00 WITA at the Youth House.'],
