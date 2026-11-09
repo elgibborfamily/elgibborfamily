@@ -1,708 +1,312 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="RU4-hAZf8NK6P8TUhHJqsh4w5bW1_R66jjvgrvVyZNQ" />
-    <title>EL-GIBBOR Family - Selamat Datang</title>
-
-    <link rel="icon" href="elgibborfix.jpeg" type="image/png" sizes="48x48">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'media',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        church: {
-                            50: '#f0fdfa',
-                            100: '#ccfbf1',
-                            200: '#99f6e4',
-                            300: '#5eead4',
-                            400: '#2dd4bf',
-                            500: '#0564C2',
-                            600: '#6405C2',
-                            700: '#0f766e',
-                            800: '#115e59',
-                            900: '#134e4a',
-                            accent: '#d97706', // Warm gold hex code
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Custom Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .delay-100 { transition-delay: 100ms; }
-        .delay-200 { transition-delay: 200ms; }
-        .delay-300 { transition-delay: 300ms; }
-
-        /* Mobile Menu Transition */
-        #mobile-menu {
-            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-        }
-        #mobile-menu.open {
-            max-height: 400px;
-            opacity: 1;
-        }
-        
-        /* Hero Overlay Gradient */
-        .hero-overlay {
-            background: linear-gradient(to bottom, rgba(17, 24, 39, 0.7), rgba(17, 24, 39, 0.4));
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="RU4-hAZf8NK6P8TUhHJqsh4w5bW1_R66jjvgrvVyZNQ" />
+<title>EL-GIBBOR Family - Selamat Datang</title>
+<link rel="icon" href="elgibborfix.jpeg" type="image/png" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Terapkan tema sebelum halaman tampil (hindari kedip) -->
+<script>
+(function(){
+  var t=localStorage.getItem('theme');
+  if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');
+})();
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={
+  darkMode:'class',
+  theme:{extend:{
+    fontFamily:{sans:['Inter','sans-serif'],serif:['Playfair Display','serif']},
+    colors:{church:{
+      50:'#eef3fb',100:'#d6e2f5',200:'#b0c7ea',300:'#86a7da',400:'#5b86c9',
+      500:'#1d4a8f',600:'#13315F',700:'#0f2a52',800:'#0B1F3F',900:'#071429',
+      accent:'#C9A24B'
+    }}
+  }}
+}
+</script>
+<style>
+.reveal{opacity:0;transform:translateY(28px);transition:all .8s ease-out}
+.reveal.active{opacity:1;transform:none}
+#mobile-menu{transition:max-height .3s ease,opacity .3s ease;max-height:0;opacity:0;overflow:hidden}
+#mobile-menu.open{max-height:420px;opacity:1}
+.hero-bg{background:radial-gradient(60rem 30rem at 80% -10%,rgba(201,162,75,.18),transparent 60%),linear-gradient(180deg,rgba(7,20,41,.88),rgba(11,31,63,.78))}
+.grid-fade{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+:focus-visible{outline:3px solid #C9A24B;outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.animate-ping{animation:none}}
+</style>
 </head>
-<body class="font-sans text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-gray-900 antialiased selection:bg-church-500 selection:text-white transition-colors duration-300">
+<body class="font-sans text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-church-900 antialiased selection:bg-church-accent selection:text-church-900 transition-colors duration-300">
 
-    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center">
-                <!-- Logo -->
-                <div class="flex-shrink-0 flex items-center">
-                    <a href="#beranda" class="font-serif text-2xl font-bold tracking-wider flex items-center gap-3">
-                        <!-- Gambar Logo PNG -->
-                        <img src="elgibborfix.jpeg" 
-                             alt="Logo GPdI EL-GIBBOR"
-                             class="h-11 w-11 object-cover border-2 border-white/80 shadow-md transition-transform duration-300 hover:scale-105">
-                        <!-- Teks Nama Gereja -->
-                        <span>EL-GIBBOR <span class="text-church-accent">Family</span></span>
-                    </a>
-                </div>
-                
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-8 items-center">
-                    <a href="#beranda" class="hover:text-church-accent transition-colors font-medium">Beranda</a>
-                    <a href="#tentang" class="hover:text-church-accent transition-colors font-medium">Tentang Kami</a>
-                    <a href="#jadwal" class="hover:text-church-accent transition-colors font-medium">Jadwal Ibadah</a>
-                    <a href="#pelayanan" class="hover:text-church-accent transition-colors font-medium">Pelayanan</a>
-                    <a href="#acara" class="hover:text-church-accent transition-colors font-medium">Acara</a>
-                    <a href="#kontak" class="bg-church-500 text-white px-5 py-2 rounded-full hover:bg-church-600 transition-colors font-medium shadow-md">Hubungi Kami</a>
-                </div>
+<!-- Banner peringatan acara -->
+<div id="topwarn" role="alert" class="fixed top-0 inset-x-0 z-[60] bg-amber-400 text-church-900 text-sm">
+  <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+    <p><i class="fa-solid fa-triangle-exclamation mr-2"></i><b>Perhatian:</b> <span id="warn-text">Ibadah Natal EL-GIBBOR Family, 13 Desember 2026.</span> <a href="#acara" class="underline font-semibold">Lihat acara</a></p>
+    <button id="warn-close" class="text-xl leading-none px-2" aria-label="Tutup pengumuman">&times;</button>
+  </div>
+</div>
 
-                <!-- Mobile menu button -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="outline-none hover:text-church-accent transition-colors">
-                        <i class="fa-solid fa-bars text-2xl"></i>
-                    </button>
-                </div>
-            </div>
+<nav id="navbar" class="fixed w-full z-50 top-9 backdrop-blur-md bg-church-900/70 text-white border-b border-white/10 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+    <a href="#beranda" class="font-serif text-xl sm:text-2xl font-bold tracking-wide flex items-center gap-3">
+      <img src="elgibborfix.jpeg" alt="Logo GPdI EL-GIBBOR" class="h-10 w-10 rounded-xl object-cover ring-2 ring-church-accent/70 shadow-md hover:scale-105 transition-transform">
+      <span>EL-GIBBOR <span class="text-church-accent">Family</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-7 text-sm">
+      <a href="#beranda" class="hover:text-church-accent transition-colors font-medium">Beranda</a>
+      <a href="#tentang" class="hover:text-church-accent transition-colors font-medium">Tentang Kami</a>
+      <a href="#jadwal" class="hover:text-church-accent transition-colors font-medium">Jadwal Ibadah</a>
+      <a href="#pelayanan" class="hover:text-church-accent transition-colors font-medium">Pelayanan</a>
+      <a href="#acara" class="hover:text-church-accent transition-colors font-medium">Acara</a>
+      <a href="#kontak" class="bg-church-accent text-church-900 px-5 py-2 rounded-full hover:brightness-110 transition font-semibold">Hubungi Kami</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="themeBtn" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="Ganti tema terang atau gelap"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+      <button id="mobile-menu-btn" class="md:hidden w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="Buka menu"><i class="fa-solid fa-bars text-lg"></i></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="md:hidden bg-church-900 border-t border-white/10">
+    <div class="px-4 pt-2 pb-6 space-y-1 flex flex-col">
+      <a href="#beranda" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10">Beranda</a>
+      <a href="#tentang" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10">Tentang Kami</a>
+      <a href="#jadwal" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10">Jadwal Ibadah</a>
+      <a href="#pelayanan" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10">Pelayanan</a>
+      <a href="#acara" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10">Acara</a>
+      <a href="#kontak" class="px-3 py-2 rounded-lg font-semibold text-church-accent">Hubungi Kami</a>
+    </div>
+  </div>
+</nav>
+
+<header id="beranda" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-16">
+  <img src="https://images.unsplash.com/photo-1655392030965-cb7abe657027?w=1600&auto=format&fit=crop&q=60" alt="Gereja Latar Belakang" class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 hero-bg"></div>
+  <div class="absolute inset-0 grid-fade"></div>
+  <div class="relative z-10 text-center px-4 max-w-4xl mx-auto reveal">
+    <span class="inline-flex items-center gap-2 rounded-full border border-church-accent/50 bg-white/5 backdrop-blur px-4 py-1.5 text-church-accent text-sm font-medium mb-6"><i class="fa-solid fa-cross"></i> GPdI EL-GIBBOR Family</span>
+    <h1 class="text-4xl sm:text-5xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight">Selamat Datang di <br class="hidden sm:block">EL-GIBBOR Family</h1>
+    <p class="text-lg sm:text-xl text-blue-100/90 mb-10 max-w-2xl mx-auto font-light">Kami adalah komunitas yang mengasihi Tuhan, mengasihi sesama, dan melayani dunia dengan penuh sukacita. Mari bertumbuh bersama kami.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#jadwal" class="bg-church-accent text-church-900 px-8 py-3.5 rounded-full font-semibold hover:brightness-110 hover:-translate-y-1 transition-all shadow-lg shadow-black/30">Lihat Jadwal Ibadah</a>
+      <a href="#tentang" class="border border-white/60 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white hover:text-church-800 transition-all">Kenali Kami Lebih Dekat</a>
+    </div>
+  </div>
+</header>
+
+<section id="tentang" class="py-24 bg-white dark:bg-church-900 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+    <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4">Tentang Kami</h2>
+    <div class="w-20 h-1 bg-church-accent mx-auto rounded-full mb-10"></div>
+    <p class="text-lg text-slate-600 dark:text-blue-100/80 max-w-3xl mx-auto mb-14">EL-GIBBOR Family hadir sebagai tempat keluarga dan pertumbuhan rohani bagi setiap generasi. Kami percaya bahwa setiap orang berharga di mata Tuhan dan memiliki tujuan yang mulia.</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="about"></div>
+  </div>
+</section>
+
+<section id="jadwal" class="py-24 bg-slate-100 dark:bg-church-800 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+    <div class="text-center mb-14">
+      <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4">Jadwal Ibadah</h2>
+      <div class="w-20 h-1 bg-church-accent mx-auto rounded-full mb-6"></div>
+      <p class="text-lg text-slate-600 dark:text-blue-100/80 max-w-2xl mx-auto">Kami menantikan kehadiran Anda untuk beribadah bersama memuji dan memuliakan nama Tuhan.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="jadwal-grid"></div>
+  </div>
+</section>
+
+<section id="pelayanan" class="py-24 bg-white dark:bg-church-900 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+    <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4">Pelayanan &amp; Komunitas</h2>
+    <div class="w-20 h-1 bg-church-accent mx-auto rounded-full mb-12"></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="pel-grid"></div>
+  </div>
+</section>
+
+<section id="acara" class="py-24 bg-slate-100 dark:bg-church-800 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4">Acara Mendatang</h2>
+        <div class="w-20 h-1 bg-church-accent rounded-full"></div>
+      </div>
+      <a href="#" class="text-church-500 dark:text-church-accent font-medium hover:underline flex items-center gap-2">Lihat Semua Acara <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="event-grid"></div>
+  </div>
+</section>
+
+<section id="kontak" class="py-24 bg-white dark:bg-church-900 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-14">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4">Hubungi Kami</h2>
+        <div class="w-20 h-1 bg-church-accent rounded-full mb-8"></div>
+        <p class="text-slate-600 dark:text-blue-100/80 mb-8">Kami ingin mendengar dari Anda. Apakah Anda memiliki pertanyaan, butuh dukungan doa, atau ingin bergabung dengan pelayanan kami? Silakan hubungi kami.</p>
+        <div class="space-y-6" id="kontak-list"></div>
+        <div class="mt-10 flex gap-3">
+          <a href="#" aria-label="Instagram" class="w-11 h-11 bg-slate-100 dark:bg-church-800 text-church-600 dark:text-blue-100 rounded-full flex items-center justify-center hover:bg-church-800 hover:text-white dark:hover:bg-church-accent dark:hover:text-church-900 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube" class="w-11 h-11 bg-slate-100 dark:bg-church-800 text-church-600 dark:text-blue-100 rounded-full flex items-center justify-center hover:bg-church-800 hover:text-white dark:hover:bg-church-accent dark:hover:text-church-900 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="Facebook" class="w-11 h-11 bg-slate-100 dark:bg-church-800 text-church-600 dark:text-blue-100 rounded-full flex items-center justify-center hover:bg-church-800 hover:text-white dark:hover:bg-church-accent dark:hover:text-church-900 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
         </div>
+      </div>
+      <div class="bg-slate-50 dark:bg-church-800 p-8 rounded-3xl ring-1 ring-slate-200 dark:ring-white/10 shadow-sm">
+        <h3 class="text-2xl font-bold text-church-800 dark:text-white mb-6">Kirim Pesan atau Permohonan Doa</h3>
+        <form id="contactForm" class="space-y-4">
+          <div>
+            <label for="name" class="block text-sm font-medium mb-1">Nama Lengkap</label>
+            <input type="text" id="name" name="from_name" required class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-church-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-church-accent outline-none">
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium mb-1">Email atau No. HP</label>
+            <input type="text" id="email" name="user_contact" required class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-church-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-church-accent outline-none">
+          </div>
+          <div>
+            <label for="message" class="block text-sm font-medium mb-1">Pesan / Pokok Doa</label>
+            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-church-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-church-accent outline-none"></textarea>
+          </div>
+          <button type="submit" id="submitBtn" class="w-full bg-church-800 text-white dark:bg-church-accent dark:text-church-900 font-bold py-3 px-4 rounded-xl hover:brightness-125 transition shadow-md">Kirim Pesan</button>
+        </form>
+        <div id="formSuccess" class="hidden mt-4 p-4 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-xl border border-green-200 dark:border-green-800 flex items-center gap-3"><i class="fa-solid fa-circle-check text-xl"></i><p>Terima kasih! Pesan Anda telah kami terima.</p></div>
+        <div id="formError" class="hidden mt-4 p-4 bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 rounded-xl border border-red-200 dark:border-red-800 flex items-center gap-3"><i class="fa-solid fa-circle-xmark text-xl"></i><p>Gagal mengirim pesan. Silakan periksa koneksi Anda dan coba lagi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="md:hidden bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 shadow-xl absolute w-full left-0 top-full">
-            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
-                <a href="#beranda" class="block px-3 py-2 rounded-md font-medium hover:bg-church-50 dark:hover:bg-gray-800 hover:text-church-600 dark:hover:text-church-400">Beranda</a>
-                <a href="#tentang" class="block px-3 py-2 rounded-md font-medium hover:bg-church-50 dark:hover:bg-gray-800 hover:text-church-600 dark:hover:text-church-400">Tentang Kami</a>
-                <a href="#jadwal" class="block px-3 py-2 rounded-md font-medium hover:bg-church-50 dark:hover:bg-gray-800 hover:text-church-600 dark:hover:text-church-400">Jadwal Ibadah</a>
-                <a href="#pelayanan" class="block px-3 py-2 rounded-md font-medium hover:bg-church-50 dark:hover:bg-gray-800 hover:text-church-600 dark:hover:text-church-400">Pelayanan</a>
-                <a href="#acara" class="block px-3 py-2 rounded-md font-medium hover:bg-church-50 dark:hover:bg-gray-800 hover:text-church-600 dark:hover:text-church-400">Acara</a>
-                <a href="#kontak" class="block px-3 py-2 rounded-md font-medium text-church-600 dark:text-church-400">Hubungi Kami</a>
-            </div>
-        </div>
-    </nav>
+<footer class="bg-church-900 text-white py-12 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+    <div class="flex items-center gap-2">
+      <img src="Logo EL-GIBBOR.png" alt="Logo EL-GIBBOR" class="h-11 w-11 rounded-full object-cover ring-2 ring-church-accent/70 shadow-md hover:scale-105 transition-transform">
+      <span class="font-serif text-xl font-bold">EL-GIBBOR <span class="text-church-accent">Family</span></span>
+    </div>
+    <div class="text-blue-200/70 text-sm text-center md:text-left">&copy; 2026 EL-GIBBOR Family. All rights reserved. <br class="sm:hidden">Didesain dengan penuh kasih.</div>
+    <div class="flex gap-6 text-sm">
+      <a href="#" class="text-blue-200/70 hover:text-white transition-colors">Kebijakan Privasi</a>
+      <a href="#" class="text-blue-200/70 hover:text-white transition-colors">Syarat &amp; Ketentuan</a>
+    </div>
+  </div>
+</footer>
 
-    <header id="beranda" class="relative h-screen flex items-center justify-center overflow-hidden">
-        <!-- Background Image -->
-        <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1655392030965-cb7abe657027?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTZ8fHdvcnNoaXAlMjBiYWNrZ3JvdW5kfGVufDB8fDB8fHww" alt="Gereja Latar Belakang" class="w-full h-full object-cover object-center" />
-            <div class="absolute inset-0 hero-overlay"></div>
-        </div>
-        
-        <!-- Hero Content -->
-        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto reveal">
-            <span class="text-church-accent font-medium tracking-widest uppercase mb-4 block text-sm sm:text-base">EL-GIBBOR Family</span>
-            <h1 class="text-4xl sm:text-5xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight">
-                Selamat Datang di <br/>EL-GIBBOR Family
-            </h1>
-            <p class="text-lg sm:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light">
-                Kami adalah komunitas yang mengasihi Tuhan, mengasihi sesama, dan melayani dunia dengan penuh sukacita. Mari bertumbuh bersama kami.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#jadwal" class="bg-church-500 text-white px-8 py-3.5 rounded-full font-medium hover:bg-church-600 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
-                    Lihat Jadwal Ibadah
-                </a>
-                <a href="#tentang" class="bg-transparent border-2 border-white text-white px-8 py-3.5 rounded-full font-medium hover:bg-white hover:text-gray-900 transition-all">
-                    Kenali Kami Lebih Dekat
-                </a>
-            </div>
-        </div>
-    </header>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+emailjs.init("GrKceEBJOfiX41s6J");
 
-    <section id="tentang" class="py-20 bg-white dark:bg-gray-900 transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
-            <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 dark:text-white mb-4">Tentang Kami</h2>
-            <div class="w-24 h-1 bg-church-500 mx-auto rounded-full mb-12"></div>
-            <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-16">
-                EL-GIBBOR Family hadir sebagai tempat keluarga dan pertumbuhan rohani bagi setiap generasi. Kami percaya bahwa setiap orang berharga di mata Tuhan dan memiliki tujuan yang mulia.
-            </p>
+/* ===== DATA KONTEN (edit di sini) ===== */
+const ABOUT=[
+ ['fa-eye','Visi','Menjadi gereja yang hidup dan berkembang, memuliakan Tuhan dalam segala hal, serta melayani dan membawa berkat bagi jemaat dan masyarakat di sekitar kami.'],
+ ['fa-bullseye','Misi','Mengajak setiap orang untuk mengenal Tuhan secara pribadi dan mendapatkan pertumbuhan rohani yang terus-menerus, sehingga dapat melayani Tuhan dengan penuh kasih dan iman dalam kehidupan sehari-hari.'],
+ ['fa-heart','Nilai Kebersaman','Kasih yang tulus, Integritas dalam bertindak, Persaudaraan yang erat, dan Pelayanan yang penuh pengorbanan.']
+];
+const U='?w=600&auto=format&fit=crop&q=60';
+/* days: 0=Minggu ... 6=Sabtu, dipakai untuk label "Hari ini" */
+const JADWAL=[
+ {t:'Ibadah Raya',days:[0],img:'https://images.unsplash.com/photo-1599818539518-c5d59a0e2a08'+U,hari:'Setiap Hari Minggu',jam:['Waktu : 09.00 WITA'],loc:'Gereja'},
+ {t:'Sekolah Minggu',days:[0],img:'https://plus.unsplash.com/premium_photo-1661284917589-d96587cbe886'+U,hari:'Setiap Hari Minggu',jam:['Waktu : 10.00 WITA'],loc:'Pastori'},
+ {t:'Ibadah Tengah Minggu',days:[3],img:'https://images.unsplash.com/photo-1609253932702-796cbf3d3171'+U,hari:'Setiap Hari Rabu',jam:['Waktu : 19.00 WITA'],loc:'Kel. Bpk ...'},
+ {t:'Doa dan Pelayanan',days:[5,6],img:'https://images.unsplash.com/photo-1609234656388-0ff363383899'+U,hari:'Jumat dan Sabtu',jam:['Jumat, Doa dan Puasa : 12.30 WITA','Sabtu, Doa dan Tim Altar : 18.00 WITA'],loc:'Gereja'},
+ {t:'Ibadah Pemuda',days:[0],img:'https://images.unsplash.com/photo-1563902341721-029085ad9347'+U,hari:'Setiap Hari Minggu',jam:['Waktu : 12.00 WITA'],loc:'Rumah Youth'}
+];
+const PEL=[
+ {n:'PELPAP',d:'Pelayanan Pemuda Pantekosta',img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7GvlbEePc_cJkzpJjFx6uwWUdMbXZuFfatKouI6FcHRc6ci1-bgU3WVrGhexWtdnxif5aizPoiXUu1VySWDCQq1KTn9crlsXrTlXI_bBQMvlzif1kwJWwYOZbHqsCQ41aguDNqihAq40/s1600/LogoPelpap.jpg'},
+ {n:'PELRAP',d:'Pelayanan Remaja Pantekosta',img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYC_-y4XGRLdp5HwO5LFE5tLjMdMNJDmZ_Uo9-U14lTpS-TyFo8LVno5W-O1AkcpPuuAiEL5epAyhSd0m1_CdNgbH5tvsiZ4ACPdZnDTtUuW8qYRnR5OnPZRfTPfS_n4_SQgE6M2UgSkA/s1600/Logo-Pelrap.jpg'},
+ {n:'PELPRIP',d:'Pelayanan Pria Pantekosta.',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGPGy07OCO0_E7ZYW8DPuCwBu49G4nrFruMLgfETVX-5xdusPKoReKUNhx&s=10'},
+ {n:'PELNAP',d:'Pelayanan Anak Pantekosta.',img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuhvI_hIMQB3yinTnDjpx9Vwg5-eEMEfolS78q3qF-c-PDC3I4dbkgQXpBFtPO7JTeat6vO6OKAZAMIGGBGlUjLmv2se4296IbAcdEUbZlpHH8hQqP1X4mIgRWQYn-exvvsJhZe698AhY/s320/Logo-Pelnap.jpg'},
+ {n:'PELWAP',d:'Pelayanan Wanita Pantekosta.',img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwYD3WQvD6hLbOKjLBC3dbLMiNlNcEDfUluL2nHmOv1yWd84BRa9nrcOYoGfXKHaf6EgmiWhVJ-yfp413mXQEzCs7o_y0liFdkdrlndN_5x-gOrb44-PbAspZn1HMF2xgq60V-l7Kk1sM/s1600/Logo-Pelwap.jpg'},
+ {n:'Tim Altar',d:'Melayani melalui musik dan nyanyian untuk membawa jemaat masuk dalam hadirat Tuhan.',ic:'fa-music'},
+ {n:'Diakonia & Sosial',d:'Membantu masyarakat yang membutuhkan melalui sembako, pengobatan gratis, dan kunjungan kasih.',ic:'fa-hand-holding-heart'},
+ {n:'Multimedia & Visual',d:'Mengatur penyiaran langsung, tata suara, proyektor, dan dokumentasi setiap kegiatan gereja.',ic:'fa-camera'}
+];
+/* warn:true = tampil sebagai peringatan (amber). iso = tanggal acara untuk hitung mundur */
+const ACARA=[
+ {warn:true,iso:'2026-12-13',bln:'Dec',tgl:'13',thn:'2026',label:'Christmas Day',judul:'Mari rayakan dalam Ibadah Natal EL-GIBBOR Family di Gereja Kami!',desk:'Dibuka untuk Umum!',cta:'Detail Pendaftaran'},
+ {warn:false,bln:'See You!',tgl:'-',thn:'-',label:'Seminar',judul:'-',desk:'.',cta:'Detail Pendaftaran'}
+];
+const KONTAK=[
+ ['fa-location-dot','Alamat','Jl. Tebalai Indah, Gg. Rambutan, RT. 14 No. 29, Dusun Sumber Mulyo, Muara Kaman Ilir, Kalimantan Timur, 75553'],
+ ['fa-phone','Telepon & WhatsApp','085250525600 (WA)'],
+ ['fa-envelope','Email','gpdielgibbormuarakaman@gmail.com']
+];
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-                <!-- Visi -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 transition-colors">
-                    <div class="w-16 h-16 bg-church-100 dark:bg-gray-700 text-church-500 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
-                        <i class="fa-solid fa-eye"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Visi</h3>
-            <p class="text-gray-600 dark:text-gray-300">Menjadi gereja yang hidup dan berkembang, memuliakan Tuhan dalam segala hal, serta melayani dan membawa berkat bagi jemaat dan masyarakat di sekitar kami.</p>
-                </div>
-                <!-- Misi -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 transition-colors">
-                    <div class="w-16 h-16 bg-church-100 dark:bg-gray-700 text-church-500 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
-                        <i class="fa-solid fa-bullseye"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Misi</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Mengajak setiap orang untuk mengenal Tuhan secara pribadi dan mendapatkan pertumbuhan rohani yang terus-menerus, sehingga dapat melayani Tuhan dengan penuh kasih dan iman dalam kehidupan sehari-hari.</p>
-                </div>
-                <!-- Nilai -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 transition-colors">
-                    <div class="w-16 h-16 bg-church-100 dark:bg-gray-700 text-church-500 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
-                        <i class="fa-solid fa-heart"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Nilai Kebersaman</h3>
-                    <p class="text-gray-600 dark:text-gray-300">Kasih yang tulus, Integritas dalam bertindak, Persaudaraan yang erat, dan Pelayanan yang penuh pengorbanan.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+/* ===== RENDER ===== */
+const $=id=>document.getElementById(id);
+const today=new Date().getDay();
+const row=(ic,txt,b)=>`<li class="flex items-start gap-3"><i class="${ic} text-church-accent mt-1 w-4"></i><p class="${b?'font-semibold text-church-800 dark:text-white':'text-slate-600 dark:text-blue-100/80'}">${txt}</p></li>`;
 
-    <section id="jadwal" class="py-20 bg-gray-50 dark:bg-gray-800 transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 dark:text-white mb-4">Jadwal Ibadah</h2>
-                <div class="w-24 h-1 bg-church-500 mx-auto rounded-full mb-6"></div>
-                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Kami menantikan kehadiran Anda untuk beribadah bersama memuji dan memuliakan nama Tuhan.</p>
-            </div>
+$('about').innerHTML=ABOUT.map(a=>`<div class="bg-slate-50 dark:bg-church-800 p-8 rounded-3xl ring-1 ring-slate-200 dark:ring-white/10 text-left hover:-translate-y-1 transition">
+ <div class="w-14 h-14 bg-church-800 dark:bg-church-accent text-church-accent dark:text-church-900 rounded-2xl flex items-center justify-center mb-5 text-xl"><i class="fa-solid ${a[0]}"></i></div>
+ <h3 class="text-xl font-bold text-church-800 dark:text-white mb-3">${a[1]}</h3><p class="text-slate-600 dark:text-blue-100/80">${a[2]}</p></div>`).join('');
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Ibadah Raya -->
-                <div class="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 group hover:-translate-y-2 transition-all duration-300">
-                    <div class="h-40 bg-church-800 relative overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1599818539518-c5d59a0e2a08?w=600&auto=format&fit=crop&q=60" alt="Ibadah Raya" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-500">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <h3 class="text-2xl font-serif font-bold text-white">Ibadah Raya</h3>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <ul class="space-y-4">
-                            <li class="flex items-start gap-4">
-                                <i class="fa-regular fa-calendar text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="font-bold text-gray-900 dark:text-white">Setiap Hari Minggu</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <i class="fa-regular fa-clock text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="font-medium text-gray-700 dark:text-gray-300">Waktu : 09.00 WITA</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <i class="fa-solid fa-location-dot text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="text-gray-600 dark:text-gray-400">Gereja</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+$('jadwal-grid').innerHTML=JADWAL.map(j=>{const now=j.days.includes(today);return `<div class="bg-white dark:bg-church-900 rounded-3xl overflow-hidden ring-1 ${now?'ring-2 ring-church-accent':'ring-slate-200 dark:ring-white/10'} shadow-sm group hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+ <div class="h-40 bg-church-700 relative overflow-hidden"><img src="${j.img}" alt="${j.t}" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+ <div class="absolute inset-0 bg-gradient-to-t from-church-900/80 to-transparent"></div>
+ ${now?'<span class="absolute top-3 right-3 bg-church-accent text-church-900 text-xs font-bold px-3 py-1 rounded-full">Hari ini</span>':''}
+ <div class="absolute inset-0 flex items-center justify-center px-4 text-center"><h3 class="text-2xl font-serif font-bold text-white">${j.t}</h3></div></div>
+ <ul class="p-6 space-y-3">${row('fa-regular fa-calendar',j.hari,1)}${row('fa-regular fa-clock',j.jam.join('<br>'))}${row('fa-solid fa-location-dot',j.loc)}</ul></div>`}).join('');
 
-                <!-- Sekolah Minggu -->
-                <div class="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 group hover:-translate-y-2 transition-all duration-300">
-                    <div class="h-40 bg-blue-800 relative overflow-hidden">
-                        <img src="https://plus.unsplash.com/premium_photo-1661284917589-d96587cbe886?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NzN8fGFuYWslMjBhbmFrfGVufDB8fDB8fHww" alt="Sekolah Minggu" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-500">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <h3 class="text-2xl font-serif font-bold text-white">Sekolah Minggu</h3>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <ul class="space-y-4">
-                            <li class="flex items-start gap-4">
-                                <i class="fa-regular fa-calendar text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="font-bold text-gray-900 dark:text-white">Setiap Hari Minggu</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <i class="fa-regular fa-clock text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="font-medium text-gray-700 dark:text-gray-300">Waktu : 10.00 WITA</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <i class="fa-solid fa-location-dot text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="text-gray-600 dark:text-gray-400">Pastori</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+$('pel-grid').innerHTML=PEL.map(p=>`<div class="p-6 rounded-3xl ring-1 ring-slate-200 dark:ring-white/10 bg-slate-50 dark:bg-church-800 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+ <div class="w-14 h-14 bg-white dark:bg-church-700 text-church-500 dark:text-church-accent rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl overflow-hidden">${p.img?`<img class="w-full h-full object-cover" src="${p.img}" alt="Logo ${p.n}">`:`<i class="fa-solid ${p.ic}"></i>`}</div>
+ <h3 class="text-lg font-bold text-church-800 dark:text-white mb-2">${p.n}</h3><p class="text-slate-600 dark:text-blue-100/80 text-sm">${p.d}</p></div>`).join('');
 
-                 <!-- Ibadah Tengah Minggu -->
-                <div class="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 group hover:-translate-y-2 transition-all duration-300">
-                    <div class="h-40 bg-blue-800 relative overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1609253932702-796cbf3d3171?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8a2VsdWFyZ2ElMjBiZXNhcnxlbnwwfHwwfHx8MA%3D%3D" alt="Ibadah Tengah Minggu" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-500">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <h3 class="text-2xl font-serif font-bold text-white">Ibadah Tengah Minggu</h3>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <ul class="space-y-4">
-                            <li class="flex items-start gap-4">
-                                <i class="fa-regular fa-calendar text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="font-bold text-gray-900 dark:text-white">Setiap Hari Rabu</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <i class="fa-regular fa-clock text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="font-medium text-gray-700 dark:text-gray-300">Waktu : 19.00 WITA</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <i class="fa-solid fa-location-dot text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="text-gray-600 dark:text-gray-400">Kel. Bpk ...</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+const daysLeft=iso=>Math.ceil((new Date(iso+'T00:00:00')-new Date().setHours(0,0,0,0))/864e5);
+$('event-grid').innerHTML=ACARA.map(a=>{
+  const dl=a.iso?daysLeft(a.iso):null;
+  const badge=a.warn&&dl!==null?(dl>0?`${dl} hari lagi`:dl===0?'Hari ini':'Sudah lewat'):'';
+  return `<div class="bg-white dark:bg-church-900 rounded-3xl overflow-hidden flex flex-col sm:flex-row hover:shadow-xl transition-shadow ${a.warn?'ring-2 ring-amber-400':'ring-1 ring-slate-200 dark:ring-white/10'}">
+  <div class="sm:w-1/3 ${a.warn?'bg-amber-400 text-church-900':'bg-church-700 text-white'} p-6 flex flex-col justify-center items-center text-center">
+    <span class="text-lg font-semibold uppercase">${a.bln}</span><span class="text-5xl font-bold font-serif my-1">${a.tgl}</span><span class="text-sm">${a.thn}</span></div>
+  <div class="p-6 sm:w-2/3 flex flex-col justify-center">
+    ${a.warn?`<div class="mb-3 inline-flex items-center gap-2 self-start rounded-full bg-amber-100 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300 text-xs font-bold px-3 py-1" role="status"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span></span><i class="fa-solid fa-triangle-exclamation"></i> Jangan terlewat${badge?' · '+badge:''}</div>`:''}
+    <div class="text-sm text-church-500 dark:text-church-accent font-bold mb-2 uppercase tracking-wide">${a.label}</div>
+    <h3 class="text-xl font-bold text-church-800 dark:text-white mb-2">${a.judul}</h3>
+    <p class="text-slate-600 dark:text-blue-100/80 mb-4 text-sm">${a.desk}</p>
+    <a href="#" class="text-church-500 dark:text-church-accent font-semibold hover:underline text-sm">${a.cta} &rarr;</a>
+  </div></div>`}).join('');
 
-                <!-- Doa dan Pelayanan -->
-                <div class="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 group hover:-translate-y-2 transition-all duration-300">
-                    <div class="h-40 bg-blue-800 relative overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1609234656388-0ff363383899?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8cGVyc2VrdXR1YW4lMjBkb2F8ZW58MHx8MHx8fDA%3D" alt="Doa dan Pelayanan" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-500">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <h3 class="text-2xl font-serif font-bold text-white">Doa dan Pelayanan</h3>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <ul class="space-y-4">
-                            <li class="flex items-start gap-4">
-                                <i class="fa-regular fa-calendar text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="font-bold text-gray-900 dark:text-white">Jumat dan Sabtu</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <i class="fa-regular fa-clock text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="font-medium text-gray-700 dark:text-gray-300">Jumat, Doa dan Puasa : 12.30 WITA</p>
-                                    <p class="font-medium text-gray-700 dark:text-gray-300">Sabtu, Doa dan Tim Altar : 18.00 WITA</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <i class="fa-solid fa-location-dot text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="text-gray-600 dark:text-gray-400">Gereja</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                
-                 <!-- Ibadah Pemuda -->
-                <div class="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 group hover:-translate-y-2 transition-all duration-300">
-                    <div class="h-40 bg-orange-800 relative overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1563902341721-029085ad9347?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cGVtdWRhJTIwZ2VyZWphfGVufDB8fDB8fHww" alt="Ibadah Pemuda" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-500">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <h3 class="text-2xl font-serif font-bold text-white">Ibadah Pemuda</h3>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <ul class="space-y-4">
-                            <li class="flex items-start gap-4">
-                                <i class="fa-regular fa-calendar text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="font-bold text-gray-900 dark:text-white">Setiap Hari Minggu</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <i class="fa-regular fa-clock text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="font-medium text-gray-700 dark:text-gray-300">Waktu : 12.00 WITA</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <i class="fa-solid fa-location-dot text-church-500 mt-1"></i>
-                                <div>
-                                    <p class="text-gray-600 dark:text-gray-400">Rumah Youth</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-    </section>
+$('kontak-list').innerHTML=KONTAK.map(k=>`<div class="flex items-start gap-4"><div class="w-12 h-12 bg-church-800 dark:bg-church-accent text-church-accent dark:text-church-900 rounded-2xl flex items-center justify-center flex-shrink-0 text-lg"><i class="fa-solid ${k[0]}"></i></div>
+ <div><h4 class="text-lg font-bold text-church-800 dark:text-white">${k[1]}</h4><p class="text-slate-600 dark:text-blue-100/80">${k[2]}</p></div></div>`).join('');
 
-    <section id="pelayanan" class="py-20 bg-white dark:bg-gray-900 transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
-            <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 dark:text-white mb-4">Pelayanan & Komunitas</h2>
-            <div class="w-24 h-1 bg-church-500 mx-auto rounded-full mb-12"></div>
-            
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Pelpap -->
-                <div class="p-6 border border-gray-100 dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white dark:bg-gray-800">
-                    <div class="w-14 h-14 bg-church-50 dark:bg-gray-700 text-church-500 rounded-xl flex items-center justify-center mx-auto mb-4 text-2xl overflow-hidden">
-                        <img class="w-full h-full object-cover" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7GvlbEePc_cJkzpJjFx6uwWUdMbXZuFfatKouI6FcHRc6ci1-bgU3WVrGhexWtdnxif5aizPoiXUu1VySWDCQq1KTn9crlsXrTlXI_bBQMvlzif1kwJWwYOZbHqsCQ41aguDNqihAq40/s1600/LogoPelpap.jpg">
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">PELPAP</h3>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm">Pelayanan Pemuda Pantekosta</p>
-                </div>
+/* Banner peringatan: ambil dari acara pertama bertipe warn */
+(function(){
+  const w=ACARA.find(a=>a.warn);
+  if(w){const dl=daysLeft(w.iso);$('warn-text').textContent=`${w.label}: ${w.judul.replace(/!$/,'')} (${w.tgl} ${w.bln} ${w.thn}${dl>0?', '+dl+' hari lagi':''}).`;}
+  if(!w||sessionStorage.getItem('warnClosed')){$('topwarn').remove();$('navbar').classList.remove('top-9');$('navbar').classList.add('top-0');}
+  else $('warn-close').addEventListener('click',()=>{sessionStorage.setItem('warnClosed','1');$('topwarn').remove();$('navbar').classList.replace('top-9','top-0')});
+})();
 
-                <!-- Pelrap -->
-                <div class="p-6 border border-gray-100 dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white dark:bg-gray-800">
-                    <div class="w-14 h-14 bg-church-50 dark:bg-gray-700 text-church-500 rounded-xl flex items-center justify-center mx-auto mb-4 text-2xl overflow-hidden">
-                        <img class="w-full h-full object-cover" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYC_-y4XGRLdp5HwO5LFE5tLjMdMNJDmZ_Uo9-U14lTpS-TyFo8LVno5W-O1AkcpPuuAiEL5epAyhSd0m1_CdNgbH5tvsiZ4ACPdZnDTtUuW8qYRnR5OnPZRfTPfS_n4_SQgE6M2UgSkA/s1600/Logo-Pelrap.jpg">
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">PELRAP</h3>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm">Pelayanan Remaja Pantekosta</p>
-                </div>
-                
-                <!-- Pelprip -->
-                 <div class="p-6 border border-gray-100 dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white dark:bg-gray-800">
-                    <div class="w-14 h-14 bg-church-50 dark:bg-gray-700 text-church-500 rounded-xl flex items-center justify-center mx-auto mb-4 text-2xl overflow-hidden">
-                        <img class="w-full h-full object-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGPGy07OCO0_E7ZYW8DPuCwBu49G4nrFruMLgfETVX-5xdusPKoReKUNhx&s=10">
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">PELPRIP</h3>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm">Pelayanan Pria Pantekosta.</p>
-                </div>
+/* ===== TEMA TERANG / GELAP ===== */
+const root=document.documentElement,icon=$('themeIcon');
+const syncIcon=()=>{icon.className='fa-solid '+(root.classList.contains('dark')?'fa-sun':'fa-moon')};
+syncIcon();
+$('themeBtn').addEventListener('click',()=>{
+  root.classList.toggle('dark');
+  localStorage.setItem('theme',root.classList.contains('dark')?'dark':'light');
+  syncIcon();
+});
 
-                <!-- Pelnap -->
-                <div class="p-6 border border-gray-100 dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white dark:bg-gray-800">
-                    <div class="w-14 h-14 bg-church-50 dark:bg-gray-700 text-church-500 rounded-xl flex items-center justify-center mx-auto mb-4 text-2xl overflow-hidden">
-                        <img class="w-full h-full object-cover" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuhvI_hIMQB3yinTnDjpx9Vwg5-eEMEfolS78q3qF-c-PDC3I4dbkgQXpBFtPO7JTeat6vO6OKAZAMIGGBGlUjLmv2se4296IbAcdEUbZlpHH8hQqP1X4mIgRWQYn-exvvsJhZe698AhY/s320/Logo-Pelnap.jpg">
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">PELNAP</h3>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm">Pelayanan Anak Pantekosta.</p>
-                </div>
+/* ===== NAVBAR, MENU, REVEAL, FORM ===== */
+addEventListener('scroll',()=>$('navbar').classList.toggle('shadow-xl',scrollY>50));
+const mm=$('mobile-menu');
+$('mobile-menu-btn').addEventListener('click',()=>mm.classList.toggle('open'));
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+const els=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');o.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -50px 0px'});
+els.forEach(e=>io.observe(e));
+setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('active')}),100);
 
-                <!-- PELWAP -->
-                <div class="p-6 border border-gray-100 dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white dark:bg-gray-800">
-                    <div class="w-14 h-14 bg-church-50 dark:bg-gray-700 text-church-500 rounded-xl flex items-center justify-center mx-auto mb-4 text-2xl overflow-hidden">
-                        <img class="w-full h-full object-cover" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwYD3WQvD6hLbOKjLBC3dbLMiNlNcEDfUluL2nHmOv1yWd84BRa9nrcOYoGfXKHaf6EgmiWhVJ-yfp413mXQEzCs7o_y0liFdkdrlndN_5x-gOrb44-PbAspZn1HMF2xgq60V-l7Kk1sM/s1600/Logo-Pelwap.jpg">
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">PELWAP</h3>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm">Pelayanan Wanita Pantekosta.</p>
-                </div>
-                
-                <!-- Pelayanan Musik -->
-                <div class="p-6 border border-gray-100 dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white dark:bg-gray-800">
-                    <div class="w-14 h-14 bg-church-50 dark:bg-gray-700 text-church-500 rounded-xl flex items-center justify-center mx-auto mb-4 text-2xl">
-                        <i class="fa-solid fa-music"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Tim Altar</h3>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm">Melayani melalui musik dan nyanyian untuk membawa jemaat masuk dalam hadirat Tuhan.</p>
-                </div>
-                
-                <!-- Pelayanan Sosial -->
-                <div class="p-6 border border-gray-100 dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white dark:bg-gray-800">
-                    <div class="w-14 h-14 bg-church-50 dark:bg-gray-700 text-church-500 rounded-xl flex items-center justify-center mx-auto mb-4 text-2xl">
-                        <i class="fa-solid fa-hand-holding-heart"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Diakonia & Sosial</h3>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm">Membantu masyarakat yang membutuhkan melalui sembako, pengobatan gratis, dan kunjungan kasih.</p>
-                </div>
-                
-                <!-- Multimedia -->
-                <div class="p-6 border border-gray-100 dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white dark:bg-gray-800">
-                    <div class="w-14 h-14 bg-church-50 dark:bg-gray-700 text-church-500 rounded-xl flex items-center justify-center mx-auto mb-4 text-2xl">
-                        <i class="fa-solid fa-camera"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Multimedia & Visual</h3>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm">Mengatur penyiaran langsung, tata suara, proyektor, dan dokumentasi setiap kegiatan gereja.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="acara" class="py-20 bg-gray-50 dark:bg-gray-800 transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
-                <div>
-                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 dark:text-white mb-4">Acara Mendatang</h2>
-                    <div class="w-24 h-1 bg-church-500 rounded-full"></div>
-                </div>
-                <a href="#" class="text-church-600 dark:text-church-400 hover:text-church-800 dark:hover:text-church-200 font-medium mt-4 md:mt-0 flex items-center gap-2 transition-colors">
-                    Lihat Semua Acara <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Event 1 -->
-                <div class="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-md flex flex-col sm:flex-row hover:shadow-lg transition-shadow border border-transparent dark:border-gray-700">
-                    <div class="sm:w-1/3 bg-church-600 text-white p-6 flex flex-col justify-center items-center text-center">
-                        <span class="text-lg font-medium uppercase">Dec</span>
-                        <span class="text-5xl font-bold font-serif my-1">13</span>
-                        <span class="text-sm">2026</span>
-                    </div>
-                    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
-                        <div class="text-sm text-church-500 dark:text-church-400 font-bold mb-2 uppercase tracking-wide">Christmas Day</div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Mari rayakan dalam Ibadah Natal EL-GIBBOR Family di Gereja Kami!</h3>
-                        <p class="text-gray-600 dark:text-gray-300 mb-4 text-sm">Dibuka untuk Umum!</p>
-                        <a href="#" class="text-church-600 dark:text-church-400 font-medium hover:underline text-sm">Detail Pendaftaran &rarr;</a>
-                    </div>
-                </div>
-
-                <!-- Event 2 -->
-                <div class="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-md flex flex-col sm:flex-row hover:shadow-lg transition-shadow border border-transparent dark:border-gray-700">
-                    <div class="sm:w-1/3 bg-church-600 text-white p-6 flex flex-col justify-center items-center text-center">
-                        <span class="text-lg font-medium uppercase">See You!</span>
-                        <span class="text-5xl font-bold font-serif my-1">-</span>
-                        <span class="text-sm">-</span>
-                    </div>
-                    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
-                        <div class="text-sm text-church-500 dark:text-church-400 font-bold mb-2 uppercase tracking-wide">Seminar</div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">-</h3>
-                        <p class="text-gray-600 dark:text-gray-300 mb-4 text-sm">.</p>
-                        <a href="#" class="text-church-600 dark:text-church-400 font-medium hover:underline text-sm">Detail Pendaftaran &rarr;</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="kontak" class="py-20 bg-white dark:bg-gray-900 transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                <!-- Contact Info -->
-                <div>
-                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 dark:text-white mb-4">Hubungi Kami</h2>
-                    <div class="w-24 h-1 bg-church-500 rounded-full mb-8"></div>
-                    <p class="text-gray-600 dark:text-gray-300 mb-8">Kami ingin mendengar dari Anda. Apakah Anda memiliki pertanyaan, butuh dukungan doa, atau ingin bergabung dengan pelayanan kami? Silakan hubungi kami.</p>
-                    
-                    <div class="space-y-6">
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-church-50 dark:bg-gray-800 text-church-500 rounded-full flex items-center justify-center flex-shrink-0 text-xl">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-lg font-bold text-gray-900 dark:text-white">Alamat</h4>
-                                <p class="text-gray-600 dark:text-gray-400">Jl. Tebalai Indah, Gg. Rambutan, RT. 14 No. 29, Dusun Sumber Mulyo, Muara Kaman Ilir, Kalimantan Timur, 75553</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-church-50 dark:bg-gray-800 text-church-500 rounded-full flex items-center justify-center flex-shrink-0 text-xl">
-                                <i class="fa-solid fa-phone"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-lg font-bold text-gray-900 dark:text-white">Telepon & WhatsApp</h4>
-                                <p class="text-gray-600 dark:text-gray-400">085250525600 (WA)</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-church-50 dark:bg-gray-800 text-church-500 rounded-full flex items-center justify-center flex-shrink-0 text-xl">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-lg font-bold text-gray-900 dark:text-white">Email</h4>
-                                <p class="text-gray-600 dark:text-gray-400">gpdielgibbormuarakaman@gmail.com</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Social Media -->
-                    <div class="mt-10 flex gap-4">
-                        <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-full flex items-center justify-center hover:bg-church-500 dark:hover:bg-church-500 hover:text-white transition-colors">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-full flex items-center justify-center hover:bg-church-500 dark:hover:bg-church-500 hover:text-white transition-colors">
-                            <i class="fa-brands fa-youtube"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-full flex items-center justify-center hover:bg-church-500 dark:hover:bg-church-500 hover:text-white transition-colors">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Contact Form -->
-                <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 transition-colors">
-                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Kirim Pesan atau Permohonan Doa</h3>
-                    
-                    <form id="contactForm" class="space-y-4">
-                        <div>
-                            <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Lengkap</label>
-                            <input type="text" id="name" name="from_name" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-church-500 focus:border-church-500 outline-none transition-shadow">
-                        </div>
-                        <div>
-                            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email atau No. HP</label>
-                            <input type="text" id="email" name="user_contact" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-church-500 focus:border-church-500 outline-none transition-shadow">
-                        </div>
-                        <div>
-                            <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Pesan / Pokok Doa</label>
-                            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-church-500 focus:border-church-500 outline-none transition-shadow"></textarea>
-                        </div>
-                        <button type="submit" id="submitBtn" class="w-full bg-church-500 text-white font-bold py-3 px-4 rounded-xl hover:bg-church-600 transition-colors shadow-md">
-                            Kirim Pesan
-                        </button>
-                    </form>
-                    
-                    <!-- Success Message (Hidden by default) -->
-                    <div id="formSuccess" class="hidden mt-4 p-4 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-xl border border-green-200 dark:border-green-800 flex items-center gap-3">
-                        <i class="fa-solid fa-circle-check text-xl"></i>
-                        <p>Terima kasih! Pesan Anda telah kami terima.</p>
-                    </div>
-
-                    <!-- Error Message (Hidden by default) -->
-                    <div id="formError" class="hidden mt-4 p-4 bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 rounded-xl border border-red-200 dark:border-red-800 flex items-center gap-3">
-                        <i class="fa-solid fa-circle-xmark text-xl"></i>
-                        <p>Gagal mengirim pesan. Silakan periksa koneksi Anda dan coba lagi.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
-                <div class="flex items-center gap-2">
-                    <img src="Logo EL-GIBBOR.png"
-                        class="h-11 w-11 rounded-full object-cover border-2 border-white/80 shadow-md transition-transform duration-300 hover:scale-105">
-                    <span class="font-serif text-xl font-bold">EL-GIBBOR<span class="text-church-accent">Family</span></span>
-                </div>
-                <div class="text-gray-400 text-sm text-center md:text-left">
-                    &copy; 2026 EL-GIBBOR Family. All rights reserved. <br class="sm:hidden">
-                    Didesain dengan penuh kasih.
-                </div>
-                <div class="flex space-x-6 text-sm">
-                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Kebijakan Privasi</a>
-                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Syarat & Ketentuan</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- SDK EmailJS -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    
-    <script>
-        // Inisialisasi EmailJS (Pastikan ganti YOUR_PUBLIC_KEY dengan Public Key milik Anda)
-        (function() {
-            emailjs.init("GrKceEBJOfiX41s6J");
-        })();
-
-        // 1. Navbar Scroll Effect (Sticky & Transparent to Solid)
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                // Hapus kondisi transparan
-                navbar.classList.remove('bg-transparent', 'text-white', 'py-4');
-                // Tambahkan kondisi solid (mendukung dark mode dinamis)
-                navbar.classList.add('bg-white', 'dark:bg-gray-900', 'shadow-md', 'text-gray-900', 'dark:text-white', 'py-2');
-                
-                const doveIcon = document.querySelector('.fa-dove');
-                if (doveIcon) doveIcon.classList.add('text-church-500');
-            } else {
-                // Kembalikan ke posisi transparan di paling atas
-                navbar.classList.remove('bg-white', 'dark:bg-gray-900', 'shadow-md', 'text-gray-900', 'dark:text-white', 'py-2');
-                navbar.classList.add('bg-transparent', 'text-white', 'py-4');
-                
-                const doveIcon = document.querySelector('.fa-dove');
-                if (doveIcon) doveIcon.classList.remove('text-church-500');
-            }
-        });
-
-        // 2. Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('open');
-        });
-
-        const mobileLinks = mobileMenu.querySelectorAll('a');
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.remove('open');
-            });
-        });
-
-        // 3. Scroll Reveal Animation using IntersectionObserver
-        const revealElements = document.querySelectorAll('.reveal');
-        
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            root: null,
-            threshold: 0.15,
-            rootMargin: "0px 0px -50px 0px"
-        });
-
-        revealElements.forEach(el => revealObserver.observe(el));
-        
-        setTimeout(() => {
-            revealElements.forEach(el => {
-                const rect = el.getBoundingClientRect();
-                if (rect.top < window.innerHeight) {
-                    el.classList.add('active');
-                }
-            });
-        }, 100);
-
-        // 4. Handle Contact Form Submission via EmailJS
-        document.getElementById('contactForm').addEventListener('submit', function(event) {
-            event.preventDefault();
-
-            const submitBtn = document.getElementById('submitBtn');
-            const successMsg = document.getElementById('formSuccess');
-            const errorMsg = document.getElementById('formError');
-
-            successMsg.classList.add('hidden');
-            errorMsg.classList.add('hidden');
-            
-            submitBtn.innerText = "Mengirim...";
-            submitBtn.disabled = true;
-
-            emailjs.sendForm('service_gbtne09', 'template_gmdtzjl', this)
-                .then(function() {
-                    successMsg.classList.remove('hidden');
-                    document.getElementById('contactForm').reset();
-                    submitBtn.innerText = "Kirim Pesan";
-                    submitBtn.disabled = false;
-                    
-                    setTimeout(() => {
-                        successMsg.classList.add('hidden');
-                    }, 5000);
-                }, function(error) {
-                    console.error("Detail Error EmailJS:", error);
-                    errorMsg.classList.remove('hidden');
-                    submitBtn.innerText = "Kirim Pesan";
-                    submitBtn.disabled = false;
-                });
-        });
-    </script>
+$('contactForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  const b=$('submitBtn'),ok=$('formSuccess'),er=$('formError');
+  ok.classList.add('hidden');er.classList.add('hidden');
+  b.innerText='Mengirim...';b.disabled=true;
+  emailjs.sendForm('service_gbtne09','template_gmdtzjl',this).then(()=>{
+    ok.classList.remove('hidden');this.reset();setTimeout(()=>ok.classList.add('hidden'),5000);
+  },err=>{console.error('Detail Error EmailJS:',err);er.classList.remove('hidden')})
+  .finally(()=>{b.innerText='Kirim Pesan';b.disabled=false});
+});
+</script>
 </body>
 </html>
