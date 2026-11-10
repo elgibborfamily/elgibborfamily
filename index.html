@@ -367,7 +367,7 @@ function render(){
    <ul class="p-6 space-y-3">${row('fa-regular fa-calendar',L(j.hari),1)}${row('fa-regular fa-clock',j.jam.map(L).join('<br>'))}${row('fa-solid fa-location-dot',L(j.loc))}</ul></div>`}).join('');
 
   $('pel-grid').innerHTML=PEL.map(p=>`<div class="glass glass-hover p-6 rounded-3xl">
-   <div class="w-14 h-14 bg-white/60 dark:bg-white/10 ring-1 ring-white/50 dark:ring-white/10 text-church-500 dark:text-church-accent rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl overflow-hidden">${p.img?`<img class="w-full h-full object-cover" src="${p.img}" alt="Logo ${L(p.n)}">`:`<i class="fa-solid ${p.ic}"></i>`}</div>
+   ${p.img?`<div class="h-14 flex items-center justify-center mx-auto mb-4"><img class="max-h-12 max-w-[70%] w-auto h-auto object-contain drop-shadow-md" src="${p.img}" alt="Logo ${L(p.n)}" loading="lazy"></div>`:`<div class="w-14 h-14 bg-white/60 dark:bg-white/10 ring-1 ring-white/50 dark:ring-white/10 text-church-500 dark:text-church-accent rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fa-solid ${p.ic}"></i></div>`}
    <h3 class="text-lg font-bold text-church-800 dark:text-white mb-2">${L(p.n)}</h3><p class="text-slate-600 dark:text-blue-100/80 text-sm">${L(p.d)}</p></div>`).join('');
 
   $('event-grid').innerHTML=ACARA.map(a=>{
