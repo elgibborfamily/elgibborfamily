@@ -414,6 +414,52 @@ if(sessionStorage.getItem('warnClosed'))closeWarn();
 else $('warn-close').addEventListener('click',()=>{sessionStorage.setItem('warnClosed','1');closeWarn()});
 render();
 
+/* ---------- 4. TEKS BERJALAN (RUNNING TEXT) ---------- */
+function clockText(){
+  const loc = lang === 'id' ? 'id-ID' : 'en-GB';
+  return new Date().toLocaleTimeString(loc, {hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
+}
+function autoItems(){
+  const now = new Date(), h = now.getHours(), loc = lang === 'id' ? 'id-ID' : 'en-US';
+  let greet;
+  if (lang === 'id') greet = h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam';
+  else greet = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  const date = now.toLocaleDateString(loc, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const list = [
+    {text: lang === 'id' ? `${greet}! Selamat datang di portfolio Kevin C I P` : `${greet}! Welcome to Kevin C I P's portfolio`},
+    {text: date + ' • ', clock:true},
+    ...TICKER[lang].map(x => ({text:x})),
+    {text: lang === 'id' ? `${PROJECTS.length} proyek • ${TIMELINE.length} organisasi`
+                         : `${PROJECTS.length} projects • ${TIMELINE.length} organizations`}
+  ];
+  const last = PROJECTS[PROJECTS.length - 1];
+  if (last) list.push({text: (lang === 'id' ? 'Proyek terbaru: ' : 'Latest project: ') + last.title[lang]});
+  return list;
+}
+
+let tickX = 0, tickHalf = 0, tickPaused = false, tickLast = 0;
+const TICK_SPEED = 70; /* piksel per detik */
+function renderTicker(){
+  const track = $('#tickerTrack');
+  if (!track) return;
+  const items = autoItems();
+  const one = items.map(() => `<span class="ticker-item"></span>`).join('');
+  /* satu "setengah" = daftar diulang 3x agar selalu lebih lebar dari layar;
+     track = 2 setengah identik -> loop mulus tanpa putus */
+  const half = `<div class="ticker-half">${one.repeat(3)}</div>`;
+  track.innerHTML = half + half;
+  $$('.ticker-item', track).forEach((el, i) => {
+    const it = items[i % items.length];
+    if (it.clock) {
+      el.append(document.createTextNode(it.text));
+      const c = document.createElement('span'); c.className = 'ticker-clock'; c.textContent = clockText();
+      el.append(c);
+    } else el.textContent = it.text;
+  });
+  tickHalf = track.scrollWidth / 2;
+  if (tickHalf > 0) tickX = tickX % tickHalf; else tickX = 0;
+}
+
 /* ===== Navbar, menu, reveal ===== */
 addEventListener('scroll',()=>$('navbar').classList.toggle('shadow-xl',scrollY>50));
 const mm=$('mobile-menu');
