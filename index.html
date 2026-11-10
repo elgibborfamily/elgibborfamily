@@ -62,37 +62,71 @@ tailwind.config={
   .glass-nav{background:rgba(7,20,41,.95)!important}
 }
 
-/* Running text */
-.marquee-container{overflow:hidden;white-space:nowrap;flex:1;display:flex;align-items:center}
-.marquee-content{display:inline-block;padding-left:100%;animation:marquee 20s linear infinite}
-.marquee-content:hover{animation-play-state:paused}
-@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-@media (prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none}
-  html{scroll-behavior:auto}
-  .animate-ping{animation:none}
-  .marquee-content{animation:none;padding-left:0;white-space:normal}
+/* =====================================================
+   5. SCROLL PROGRESS, TEKS BERJALAN & NAVBAR
+   ===================================================== */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1200;
+  background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 10px var(--cyan)}
+
+header.nav-wrap{position:sticky;top:0;z-index:1000}
+header.nav-wrap .nav-inner{padding:12px 0}
+
+/* ---- Running text / ticker ---- */
+.ticker{
+  display:flex;align-items:center;height:var(--tick-h);overflow:hidden;
+  background:var(--ticker-bg);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--glass-border);font-size:.86rem;
+  transition:background .4s ease,border-color .4s ease;
 }
-</style>
-</head>
-<body class="font-sans text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-church-900 antialiased selection:bg-church-accent selection:text-church-900 transition-colors duration-300">
+.ticker.closed{display:none}
+.ticker-label{
+  flex:none;display:flex;align-items:center;gap:8px;height:100%;padding:0 16px;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;
+  font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:2
+}
+.ticker-view{
+  flex:1;min-width:0;overflow:hidden;white-space:nowrap;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+}
+.ticker-track{display:flex;flex-wrap:nowrap;width:max-content;will-change:transform}
+.ticker-clock{font-variant-numeric:tabular-nums}
+.ticker-half{display:flex;flex:none;flex-wrap:nowrap}
+.ticker-item{display:inline-flex;align-items:center;flex:none;padding:0 22px;color:var(--text);font-weight:500;white-space:nowrap}
+.ticker-item::after{
+  content:"";width:6px;height:6px;border-radius:50%;margin-left:44px;
+  background:var(--cyan);box-shadow:0 0 8px var(--cyan)
+}
+.ticker-close{
+  flex:none;height:100%;width:40px;cursor:pointer;background:none;border:none;color:var(--muted);
+  font-size:.9rem;transition:color .3s;position:relative;z-index:2
+}
+.ticker-close:hover{color:var(--accent)}
 
-<div class="bg-orbs" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
-
-<!-- Banner peringatan (running text) -->
-<div id="topwarn" role="alert" class="fixed top-0 inset-x-0 z-[60] bg-amber-400/90 backdrop-blur-md text-church-900 text-sm h-10 flex items-center">
-  <div class="w-full max-w-7xl mx-auto px-4 h-full relative flex items-center">
-    <div class="marquee-container h-full">
-      <div class="marquee-content">
-        <i class="fa-solid fa-triangle-exclamation mr-2"></i>
-        <b data-i18n="warnlbl">Perhatian: Situs Web ini sedang dalam tahap pengembangan.</b>
-        <span id="warn-text" class="mx-1"></span>
-        <a href="#acara" class="underline font-semibold ml-1" data-i18n="warnlink">Lihat acara</a>
-      </div>
-    </div>
-    <button id="warn-close" class="absolute right-4 bg-amber-400 pl-4 py-2 text-2xl leading-none z-10 flex items-center hover:text-church-700 transition-colors">&times;</button>
-  </div>
-</div>
+nav.navbar{
+  display:flex;align-items:center;justify-content:space-between;
+  height:var(--nav-h);padding:0 24px;border-radius:999px;
+}
+.logo{font-weight:800;font-size:1.2rem;letter-spacing:-.02em;white-space:nowrap}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{
+  padding:8px 14px;border-radius:999px;font-size:.9rem;font-weight:500;color:var(--muted);
+  white-space:nowrap;transition:background .3s,color .3s
+}
+.nav-links a:hover,.nav-links a.active{background:var(--glass-bg-strong);color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang-btn,.theme-btn{
+  cursor:pointer;color:var(--text);font-weight:600;font-size:.8rem;border-radius:999px;
+  background:var(--glass-bg-strong);border:1px solid var(--glass-border);transition:background .3s,transform .3s,box-shadow .3s
+}
+.lang-btn{padding:8px 0;min-width:52px;text-align:center}
+.theme-btn{width:40px;height:36px;font-size:1rem;display:inline-flex;align-items:center;justify-content:center}
+.lang-btn:hover,.theme-btn:hover{box-shadow:var(--glow);transform:translateY(-2px)}
+.theme-btn i{color:var(--accent);transition:transform .5s}
+.theme-btn.spin i{transform:rotate(360deg)}
+.hamburger{display:none;cursor:pointer;background:none;border:none;color:var(--text);font-size:1.4rem;padding:8px}
 
 <nav id="navbar" class="glass-nav fixed w-full z-50 top-10 bg-church-900/50 text-white border-b border-white/15 transition-all duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
