@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 <!-- Terapkan tema sebelum halaman tampil -->
 <script>
 (function(){
@@ -17,6 +18,7 @@
   if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');
 })();
 </script>
+
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config={
@@ -31,14 +33,34 @@ tailwind.config={
   }}
 }
 </script>
+
 <style>
+:root {
+  --tick-h: 36px;
+  --nav-h: 64px;
+  --cyan: #5b86c9;
+  --blue: #1d4a8f;
+  --accent: #FFD700;
+  --text: #0f2a52;
+  --muted: #5b86c9;
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-bg-strong: rgba(255, 255, 255, 0.15);
+  --ticker-bg: rgba(7, 20, 41, 0.9);
+  --glow: 0 0 15px rgba(91, 134, 201, 0.4);
+}
+.dark {
+  --text: #ffffff;
+  --muted: #b0c7ea;
+  --ticker-bg: rgba(7, 20, 41, 0.95);
+}
+
 .reveal{opacity:0;transform:translateY(28px);transition:all .8s ease-out}
 .reveal.active{opacity:1;transform:none}
 #mobile-menu{transition:max-height .3s ease,opacity .3s ease;max-height:0;opacity:0;overflow:hidden}
 #mobile-menu.open{max-height:420px;opacity:1}
 .hero-bg{background:radial-gradient(60rem 30rem at 80% -10%,rgba(201,162,75,.18),transparent 60%),linear-gradient(180deg,rgba(7,20,41,.88),rgba(11,31,63,.78))}
 .grid-fade{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);mask-image:linear-gradient(to bottom,#000,transparent 75%)}
-:focus-visible{outline:3px solid #C9A24B;outline-offset:3px;border-radius:8px}
+:focus-visible{outline:3px solid #FFD700;outline-offset:3px;border-radius:8px}
 
 /* ===== Glassmorphism ===== */
 .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
@@ -63,15 +85,12 @@ tailwind.config={
 }
 
 /* =====================================================
-   5. SCROLL PROGRESS, TEKS BERJALAN & NAVBAR
+   SCROLL PROGRESS & TEKS BERJALAN (TICKER)
    ===================================================== */
 #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1200;
   background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 10px var(--cyan)}
 
-header.nav-wrap{position:sticky;top:0;z-index:1000}
-header.nav-wrap .nav-inner{padding:12px 0}
-
-/* ---- Running text / ticker ---- */
+/* Ticker / Running Text */
 .ticker{
   display:flex;align-items:center;height:var(--tick-h);overflow:hidden;
   background:var(--ticker-bg);
@@ -82,7 +101,7 @@ header.nav-wrap .nav-inner{padding:12px 0}
 .ticker.closed{display:none}
 .ticker-label{
   flex:none;display:flex;align-items:center;gap:8px;height:100%;padding:0 16px;
-  background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;
+  background:linear-gradient(135deg,var(--blue),#13315F);color:#fff;
   font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:2
 }
 .ticker-view{
@@ -93,42 +112,47 @@ header.nav-wrap .nav-inner{padding:12px 0}
 .ticker-track{display:flex;flex-wrap:nowrap;width:max-content;will-change:transform}
 .ticker-clock{font-variant-numeric:tabular-nums}
 .ticker-half{display:flex;flex:none;flex-wrap:nowrap}
-.ticker-item{display:inline-flex;align-items:center;flex:none;padding:0 22px;color:var(--text);font-weight:500;white-space:nowrap}
+.ticker-item{display:inline-flex;align-items:center;flex:none;padding:0 22px;color:#fff;font-weight:500;white-space:nowrap}
 .ticker-item::after{
   content:"";width:6px;height:6px;border-radius:50%;margin-left:44px;
-  background:var(--cyan);box-shadow:0 0 8px var(--cyan)
+  background:var(--accent);box-shadow:0 0 8px var(--accent)
 }
 .ticker-close{
   flex:none;height:100%;width:40px;cursor:pointer;background:none;border:none;color:var(--muted);
   font-size:.9rem;transition:color .3s;position:relative;z-index:2
 }
 .ticker-close:hover{color:var(--accent)}
+</style>
+</head>
 
-nav.navbar{
-  display:flex;align-items:center;justify-content:space-between;
-  height:var(--nav-h);padding:0 24px;border-radius:999px;
-}
-.logo{font-weight:800;font-size:1.2rem;letter-spacing:-.02em;white-space:nowrap}
-.logo span{color:var(--accent)}
-.nav-links{display:flex;gap:4px;align-items:center}
-.nav-links a{
-  padding:8px 14px;border-radius:999px;font-size:.9rem;font-weight:500;color:var(--muted);
-  white-space:nowrap;transition:background .3s,color .3s
-}
-.nav-links a:hover,.nav-links a.active{background:var(--glass-bg-strong);color:var(--text)}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.lang-btn,.theme-btn{
-  cursor:pointer;color:var(--text);font-weight:600;font-size:.8rem;border-radius:999px;
-  background:var(--glass-bg-strong);border:1px solid var(--glass-border);transition:background .3s,transform .3s,box-shadow .3s
-}
-.lang-btn{padding:8px 0;min-width:52px;text-align:center}
-.theme-btn{width:40px;height:36px;font-size:1rem;display:inline-flex;align-items:center;justify-content:center}
-.lang-btn:hover,.theme-btn:hover{box-shadow:var(--glow);transform:translateY(-2px)}
-.theme-btn i{color:var(--accent);transition:transform .5s}
-.theme-btn.spin i{transform:rotate(360deg)}
-.hamburger{display:none;cursor:pointer;background:none;border:none;color:var(--text);font-size:1.4rem;padding:8px}
+<body class="bg-slate-50 text-slate-800 dark:bg-church-900 dark:text-slate-100 transition-colors duration-300">
 
-<nav id="navbar" class="glass-nav fixed w-full z-50 top-10 bg-church-900/50 text-white border-b border-white/15 transition-all duration-300">
+<!-- Background Orbs -->
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- Progress Bar -->
+<div id="progress"></div>
+
+<!-- Running Text (Ticker Banner Top) -->
+<div id="topwarn" class="ticker fixed top-0 left-0 w-full z-[1100]">
+  <div class="ticker-label">
+    <i class="fa-solid fa-bullhorn text-church-accent animate-pulse"></i>
+    <span data-i18n="ticker_title">INFO</span>
+  </div>
+  <div class="ticker-view" id="tickerView">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+  <button id="warn-close" class="ticker-close" title="Tutup">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+</div>
+
+<!-- Navigation Bar -->
+<nav id="navbar" class="glass-nav fixed w-full z-50 top-9 bg-church-900/80 text-white border-b border-white/15 transition-all duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
     <a href="#beranda" class="font-serif text-lg sm:text-2xl font-bold tracking-wide flex items-center gap-2 sm:gap-3">
       <img src="elgibborfix.jpeg" alt="Logo GPdI EL-GIBBOR" class="h-10 w-10 rounded-xl object-cover ring-2 ring-church-accent/70 shadow-md hover:scale-105 transition-transform">
@@ -148,7 +172,7 @@ nav.navbar{
       <button id="mobile-menu-btn" class="md:hidden w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 flex items-center justify-center"><i class="fa-solid fa-bars text-lg"></i></button>
     </div>
   </div>
-  <div id="mobile-menu" class="md:hidden bg-church-900/60 backdrop-blur-xl border-t border-white/10">
+  <div id="mobile-menu" class="md:hidden bg-church-900/90 backdrop-blur-xl border-t border-white/10">
     <div class="px-4 pt-2 pb-6 space-y-1 flex flex-col">
       <a href="#beranda" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_home">Beranda</a>
       <a href="#tentang" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_about">Tentang</a>
@@ -160,8 +184,9 @@ nav.navbar{
   </div>
 </nav>
 
+<!-- Hero Section -->
 <header id="beranda" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-16">
-  <img src="https://images.unsplash.com/photo-1579975096649-e773152b04cb?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="" class="absolute inset-0 w-full h-full object-cover">
+  <img src="https://images.unsplash.com/photo-1579975096649-e773152b04cb?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0" alt="" class="absolute inset-0 w-full h-full object-cover">
   <div class="absolute inset-0 hero-bg"></div>
   <div class="absolute inset-0 grid-fade"></div>
   <div class="relative z-10 text-center px-6 py-12 sm:px-12 sm:py-16 max-w-4xl mx-auto reveal rounded-[2rem] bg-white/5 backdrop-blur-xl border border-white/20 shadow-[0_8px_40px_rgba(0,0,0,.35),inset_0_1px_0_rgba(255,255,255,.2)]">
@@ -176,6 +201,7 @@ nav.navbar{
   </div>
 </header>
 
+<!-- Tentang Section -->
 <section id="tentang" class="py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
     <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4" data-i18n="n_about_t">Tentang Kami</h2>
@@ -185,6 +211,7 @@ nav.navbar{
   </div>
 </section>
 
+<!-- Jadwal Ibadah Section -->
 <section id="jadwal" class="py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
     <div class="text-center mb-14">
@@ -196,6 +223,7 @@ nav.navbar{
   </div>
 </section>
 
+<!-- Pelayanan Section -->
 <section id="pelayanan" class="py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
     <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4" data-i18n="serv_t">Pelayanan &amp; Komunitas</h2>
@@ -204,6 +232,7 @@ nav.navbar{
   </div>
 </section>
 
+<!-- Acara Section -->
 <section id="acara" class="py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
     <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
@@ -217,6 +246,7 @@ nav.navbar{
   </div>
 </section>
 
+<!-- Kontak Section -->
 <section id="kontak" class="py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-14">
@@ -234,7 +264,6 @@ nav.navbar{
       <div class="glass p-8 rounded-3xl">
         <h3 class="text-2xl font-bold text-church-800 dark:text-white mb-6" data-i18n="form_t">Kirim Pesan atau Permohonan Doa</h3>
         <form id="contactForm" class="space-y-4" novalidate>
-          <!-- Jebakan untuk bot: manusia tidak melihat kolom ini -->
           <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] w-px h-px opacity-0">
           <div>
             <label for="name" class="block text-sm font-medium mb-1" data-i18n="f_name">Nama Lengkap</label>
@@ -257,6 +286,7 @@ nav.navbar{
   </div>
 </section>
 
+<!-- Footer -->
 <footer class="bg-church-900/70 backdrop-blur-xl text-white py-12 border-t border-white/15">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
     <div class="flex items-center gap-2">
@@ -274,231 +304,342 @@ nav.navbar{
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script>
 /* ============================================================
-   PENGATURAN EMAIL  —  ubah di sini saja
-   CHURCH_EMAIL dipakai untuk: tampilan di bagian Kontak DAN
-   tujuan pengiriman formulir (parameter to_email).
+   PENGATURAN EMAILJS
    ============================================================ */
-const CHURCH_EMAIL='info@elgibborfamily.my.id';
-const EJS={key:'GrKceEBJOfiX41s6J',service:'service_gbtne09',template:'template_gmdtzjl'};
+const CHURCH_EMAIL = 'info@elgibborfamily.my.id';
+const EJS = { key: 'GrKceEBJOfiX41s6J', service: 'service_gbtne09', template: 'template_gmdtzjl' };
 emailjs.init(EJS.key);
 
-/* ===== TEKS STATIS: Indonesia dibaca dari HTML, Inggris di sini ===== */
-const EN={
- warnlbl:'Notice: This website is under development.',warnlink:'View events',
- n_home:'Home',n_about:'About',n_about_t:'About Us',n_sched:'Worship Schedule',n_blog:'Blog',n_serv:'Ministries',contact:'Contact Us',contact_t:'Contact Us',
- h1:'Welcome to <br class="hidden sm:block">EL-GIBBOR Family',
- hero_p:'We are a church that loves God, loves others, and serves the world with joy. Come and grow with us.',
- btn1:'View Worship Schedule',btn_blog:'Blog &amp; Events',btn2:'Get to Know Us Better',
- about_p:'EL-GIBBOR Family is a place of family and spiritual growth for every generation. We believe every person is precious in God\u2019s eyes and has a noble purpose.',
- sched_p:'We look forward to worshipping with you as we praise and glorify the name of the Lord.',
- serv_t:'Ministries &amp; Community',ev_t:'Upcoming Events',all:'View All Events',
- c_p:'We would love to hear from you. Do you have a question, need prayer support, or want to join our ministry? Please get in touch.',
- form_t:'Send a Message or Prayer Request',f_name:'Full Name',f_contact:'Email or Phone Number',f_msg:'Message / Prayer Request',
- send:'Send Message',ok:'Thank you! Your message has been sent to our church team.',
- copy:'&copy; 2026 EL-GIBBOR Family. All rights reserved. <br class="sm:hidden">Designed with love.',
- priv:'Privacy Policy',terms:'Terms &amp; Conditions'
-};
-/* Teks dari JavaScript: [Indonesia, English] */
-const D={
- title:['EL-GIBBOR Family - Selamat Datang','EL-GIBBOR Family - Welcome'],
- sending:['Mengirim...','Sending...'],send:['Kirim Pesan','Send Message'],
- theme:['Ganti tema terang atau gelap','Switch light or dark theme'],
- menu:['Buka menu','Open menu'],close:['Tutup pengumuman','Close announcement'],lang:['Ganti bahasa','Switch language'],
- today:['Hari ini','Today'],left:['hari lagi','days left'],past:['Sudah lewat','Past'],miss:['Jangan terlewat','Don\u2019t miss it'],
- err:['Gagal mengirim pesan. Silakan periksa koneksi Anda dan coba lagi.','Failed to send the message. Please check your connection and try again.'],
- bad:['Masukkan alamat email atau nomor HP yang valid.','Please enter a valid email address or phone number.'],
- wait:['Mohon tunggu sebentar sebelum mengirim pesan lagi.','Please wait a moment before sending another message.']
+/* ===== TEKS STATIS ===== */
+const EN = {
+  ticker_title: 'ANNOUNCEMENT',
+  warnlbl: 'Notice: Special announcement.',
+  n_home: 'Home', n_about: 'About', n_about_t: 'About Us', n_sched: 'Worship Schedule', n_blog: 'Blog', n_serv: 'Ministries', contact: 'Contact Us', contact_t: 'Contact Us',
+  h1: 'Welcome to <br class="hidden sm:block">EL-GIBBOR Family',
+  hero_p: 'We are a church that loves God, loves others, and serves the world with joy. Come and grow with us.',
+  btn1: 'View Worship Schedule', btn_blog: 'Blog &amp; Events', btn2: 'Get to Know Us Better',
+  about_p: 'EL-GIBBOR Family is a place of family and spiritual growth for every generation. We believe every person is precious in God’s eyes and has a noble purpose.',
+  sched_p: 'We look forward to worshipping with you as we praise and glorify the name of the Lord.',
+  serv_t: 'Ministries &amp; Community', ev_t: 'Upcoming Events', all: 'View All Events',
+  c_p: 'We would love to hear from you. Do you have a question, need prayer support, or want to join our ministry? Please get in touch.',
+  form_t: 'Send a Message or Prayer Request', f_name: 'Full Name', f_contact: 'Email or Phone Number', f_msg: 'Message / Prayer Request',
+  send: 'Send Message', ok: 'Thank you! Your message has been sent to our church team.',
+  copy: '&copy; 2026 EL-GIBBOR Family. All rights reserved. <br class="sm:hidden">Designed with love.',
+  priv: 'Privacy Policy', terms: 'Terms &amp; Conditions'
 };
 
-/* ===== DATA KONTEN: [Indonesia, English] ===== */
-const ABOUT=[
- ['fa-eye',['Visi','Vision'],['Menjadi gereja yang berpusat pada Kristus, dipenuhi kuasa Roh Kudus, dan membawa transformasi nyata bagi masyarakat sekitarnya.','To be a Christ-centred church, filled with the power of the Holy Spirit, and bringing about real transformation to the surrounding community.']],
- ['fa-bullseye',['Misi','Mission'],['Mengajak setiap orang untuk mengenal Tuhan secara pribadi dan mendapatkan pertumbuhan rohani, sehingga dapat melayani Tuhan dengan penuh kasih dan iman dalam kehidupan sehari-hari.','To encourage everyone to get to know God personally and to experience spiritual growth, so that they may serve God with love and faith in their daily lives.']],
- ['fa-heart',['Nilai Kebersaman','Values of Togetherness'],['Menjadi keluarga rohani yang bersatu dalam kasih, saling menopang, bergotong royong melayani Tuhan, dan hangat serta terbuka bagi semua orang.','To be a spiritual family united in love, supporting one another, working together to serve the Lord, and warm and welcoming to everyone.']]
-];
-const U='?w=600&auto=format&fit=crop&q=60';
-const JADWAL=[
- {t:['Ibadah Raya','Main Worship Service'],days:[0],img:'https://images.unsplash.com/photo-1599818539518-c5d59a0e2a08'+U,hari:['Setiap Hari Minggu','Every Sunday'],jam:[['Waktu : 09.00 WITA','Time: 09.00 WITA']],loc:['Gereja','Church']},
- {t:['Sekolah Minggu','Sunday School'],days:[0],img:'https://plus.unsplash.com/premium_photo-1661284917589-d96587cbe886'+U,hari:['Setiap Hari Minggu','Every Sunday'],jam:[['Waktu : 10.00 WITA','Time: 10.00 WITA']],loc:['Pastori','Parsonage']},
- {t:['Ibadah Tengah Minggu','Midweek Service'],days:[3],img:'https://images.unsplash.com/photo-1609253932702-796cbf3d3171'+U,hari:['Setiap Hari Rabu','Every Wednesday'],jam:[['Waktu : 19.00 WITA','Time: 19.00 WITA']],loc:['Kel. Bpk ...','Mr. ...\u2019s family home']},
- {t:['Doa dan Pelayanan','Prayer and Ministry'],days:[5,6],img:'https://images.unsplash.com/photo-1609234656388-0ff363383899'+U,hari:['Jumat dan Sabtu','Friday and Saturday'],jam:[['Jumat, Doa dan Puasa : 12.30 WITA','Friday, Prayer and Fasting: 12.30 WITA'],['Sabtu, Doa dan Tim Altar : 18.00 WITA','Saturday, Prayer and Altar Team: 18.00 WITA']],loc:['Gereja','Church']},
- {t:['Ibadah Pemuda','Youth Service'],days:[0],img:'https://images.unsplash.com/photo-1563902341721-029085ad9347'+U,hari:['Setiap Hari Minggu','Every Sunday'],jam:[['Waktu : 12.00 WITA','Time: 12.00 WITA']],loc:['Rumah Youth','Youth House']}
-];
-const PEL=[
- {n:['PELPAP','PELPAP'],d:['Pelayanan Pemuda Pantekosta','Pentecostal Youth Ministry'],img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7GvlbEePc_cJkzpJjFx6uwWUdMbXZuFfatKouI6FcHRc6ci1-bgU3WVrGhexWtdnxif5aizPoiXUu1VySWDCQq1KTn9crlsXrTlXI_bBQMvlzif1kwJWwYOZbHqsCQ41aguDNqihAq40/s1600/LogoPelpap.jpg'},
- {n:['PELRAP','PELRAP'],d:['Pelayanan Remaja Pantekosta','Pentecostal Teen Ministry'],img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYC_-y4XGRLdp5HwO5LFE5tLjMdMNJDmZ_Uo9-U14lTpS-TyFo8LVno5W-O1AkcpPuuAiEL5epAyhSd0m1_CdNgbH5tvsiZ4ACPdZnDTtUuW8qYRnR5OnPZRfTPfS_n4_SQgE6M2UgSkA/s1600/Logo-Pelrap.jpg'},
- {n:['PELPRIP','PELPRIP'],d:['Pelayanan Pria Pantekosta.','Pentecostal Men\u2019s Ministry.'],img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGPGy07OCO0_E7ZYW8DPuCwBu49G4nrFruMLgfETVX-5xdusPKoReKUNhx&s=10'},
- {n:['PELNAP','PELNAP'],d:['Pelayanan Anak Pantekosta.','Pentecostal Children\u2019s Ministry.'],img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuhvI_hIMQB3yinTnDjpx9Vwg5-eEMEfolS78q3qF-c-PDC3I4dbkgQXpBFtPO7JTeat6vO6OKAZAMIGGBGlUjLmv2se4296IbAcdEUbZlpHH8hQqP1X4mIgRWQYn-exvvsJhZe698AhY/s320/Logo-Pelnap.jpg'},
- {n:['PELWAP','PELWAP'],d:['Pelayanan Wanita Pantekosta.','Pentecostal Women\u2019s Ministry.'],img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwYD3WQvD6hLbOKjLBC3dbLMiNlNcEDfUluL2nHmOv1yWd84BRa9nrcOYoGfXKHaf6EgmiWhVJ-yfp413mXQEzCs7o_y0liFdkdrlndN_5x-gOrb44-PbAspZn1HMF2xgq60V-l7Kk1sM/s1600/Logo-Pelwap.jpg'},
- {n:['Tim Altar','Altar Team'],d:['Melayani melalui musik dan nyanyian untuk membawa jemaat masuk dalam hadirat Tuhan.','Serving through music and singing to lead the congregation into God\u2019s presence.'],ic:'fa-music'},
- {n:['Sosial','Social Care'],d:['Membantu masyarakat yang membutuhkan melalui sembako, dan kunjungan kasih.','Helping people in need through food packages, and visits of love.'],ic:'fa-hand-holding-heart'},
- {n:['Multimedia & Visual','Multimedia & Visual'],d:['Mengatur penyiaran langsung, tata suara, proyektor, dan dokumentasi setiap kegiatan gereja.','Managing live streaming, sound, projector, and documentation of every church activity.'],ic:'fa-camera'}
-];
-const ACARA=[
- {warn:true,iso:'2026-12-13',bln:['Des','Dec'],tgl:'13',thn:'2026',label:['Hari Natal','Christmas Day'],judul:['Mari rayakan dalam Ibadah Natal EL-GIBBOR Family di Gereja Kami!','Come celebrate with us at the EL-GIBBOR Family Christmas Service at our church!'],desk:['Dibuka untuk Umum!','Open to the public!'],cta:['Detail Informasi','Information Details']},
- {warn:false,bln:['See You!','See You!'],tgl:'-',thn:'-',label:['Seminar','Seminar'],judul:['-','-'],desk:['.','.'],cta:['Detail Informasi','Information Details']}
-];
-/* [ikon, judul, teks, tautan (opsional)] */
-const KONTAK=[
- ['fa-location-dot',['Alamat','Address'],['Jl. Tebalai Indah, Gg. Rambutan, RT. 14 No. 29, Dusun Sumber Mulyo, Muara Kaman Ilir, Kalimantan Timur, 75553','Jl. Tebalai Indah, Gg. Rambutan, RT. 14 No. 29, Dusun Sumber Mulyo, Muara Kaman Ilir, East Kalimantan, 75553']],
- ['fa-phone',['Telepon','Phone'],['085250525600 (Telp)','085250525600 (Phone)'],'tel:+6285250525600'],
- ['fa-envelope',['Email','Email'],[CHURCH_EMAIL,CHURCH_EMAIL],'mailto:'+CHURCH_EMAIL]
+const D = {
+  title: ['EL-GIBBOR Family - Selamat Datang', 'EL-GIBBOR Family - Welcome'],
+  sending: ['Mengirim...', 'Sending...'], send: ['Kirim Pesan', 'Send Message'],
+  theme: ['Ganti tema terang atau gelap', 'Switch light or dark theme'],
+  menu: ['Buka menu', 'Open menu'], close: ['Tutup pengumuman', 'Close announcement'], lang: ['Ganti bahasa', 'Switch language'],
+  today: ['Hari ini', 'Today'], left: ['hari lagi', 'days left'], past: ['Sudah lewat', 'Past'], miss: ['Jangan terlewat', 'Don’t miss it'],
+  err: ['Gagal mengirim pesan. Silakan periksa koneksi Anda dan coba lagi.', 'Failed to send the message. Please check your connection and try again.'],
+  bad: ['Masukkan alamat email atau nomor HP yang valid.', 'Please enter a valid email address or phone number.'],
+  wait: ['Mohon tunggu sebentar sebelum mengirim pesan lagi.', 'Please wait a moment before sending another message.']
+};
+
+/* ===== DATA CONTENT ===== */
+const ABOUT = [
+  ['fa-eye', ['Visi', 'Vision'], ['Menjadi gereja yang berpusat pada Kristus, dipenuhi kuasa Roh Kudus, dan membawa transformasi nyata bagi masyarakat sekitarnya.', 'To be a Christ-centred church, filled with the power of the Holy Spirit, and bringing about real transformation to the surrounding community.']],
+  ['fa-bullseye', ['Misi', 'Mission'], ['Mengajak setiap orang untuk mengenal Tuhan secara pribadi dan mendapatkan pertumbuhan rohani, sehingga dapat melayani Tuhan dengan penuh kasih dan iman dalam kehidupan sehari-hari.', 'To encourage everyone to get to know God personally and to experience spiritual growth, so that they may serve God with love and faith in their daily lives.']],
+  ['fa-heart', ['Nilai Kebersaman', 'Values of Togetherness'], ['Menjadi keluarga rohani yang bersatu dalam kasih, saling menopang, bergotong royong melayani Tuhan, dan hangat serta terbuka bagi semua orang.', 'To be a spiritual family united in love, supporting one another, working together to serve the Lord, and warm and welcoming to everyone.']]
 ];
 
-/* ===== MESIN BAHASA & RENDER ===== */
-const $=id=>document.getElementById(id);
-let lang=localStorage.getItem('lang')==='en'?'en':'id',errKey='err';
-const I=()=>lang==='en'?1:0,L=x=>x[I()],t=k=>D[k][I()];
-const today=new Date().getDay();
-const daysLeft=iso=>Math.ceil((new Date(iso+'T00:00:00')-new Date().setHours(0,0,0,0))/864e5);
-const row=(ic,txt,b)=>`<li class="flex items-start gap-3"><i class="${ic} text-church-accent mt-1 w-4"></i><p class="${b?'font-semibold text-church-800 dark:text-white':'text-slate-600 dark:text-blue-100/80'}">${txt}</p></li>`;
-const statics=[...document.querySelectorAll('[data-i18n]')];
-statics.forEach(e=>e.dataset.idText=e.innerHTML);
+const U = '?w=600&auto=format&fit=crop&q=60';
+const JADWAL = [
+  {t:['Ibadah Raya','Main Worship Service'],days:[0],img:'https://images.unsplash.com/photo-1599818539518-c5d59a0e2a08'+U,hari:['Setiap Hari Minggu','Every Sunday'],jam:[['Waktu : 09.00 WITA','Time: 09.00 WITA']],loc:['Gereja','Church']},
+  {t:['Sekolah Minggu','Sunday School'],days:[0],img:'https://plus.unsplash.com/premium_photo-1661284917589-d96587cbe886'+U,hari:['Setiap Hari Minggu','Every Sunday'],jam:[['Waktu : 10.00 WITA','Time: 10.00 WITA']],loc:['Pastori','Parsonage']},
+  {t:['Ibadah Tengah Minggu','Midweek Service'],days:[3],img:'https://images.unsplash.com/photo-1609253932702-796cbf3d3171'+U,hari:['Setiap Hari Rabu','Every Wednesday'],jam:[['Waktu : 19.00 WITA','Time: 19.00 WITA']],loc:['Kel. Bpk ...','Mr. ...’s family home']},
+  {t:['Doa dan Pelayanan','Prayer and Ministry'],days:[5,6],img:'https://images.unsplash.com/photo-1609234656388-0ff363383899'+U,hari:['Jumat dan Sabtu','Friday and Saturday'],jam:[['Jumat, Doa dan Puasa : 12.30 WITA','Friday, Prayer and Fasting: 12.30 WITA'],['Sabtu, Doa dan Tim Altar : 18.00 WITA','Saturday, Prayer and Altar Team: 18.00 WITA']],loc:['Gereja','Church']},
+  {t:['Ibadah Pemuda','Youth Service'],days:[0],img:'https://images.unsplash.com/photo-1563902341721-029085ad9347'+U,hari:['Setiap Hari Minggu','Every Sunday'],jam:[['Waktu : 12.00 WITA','Time: 12.00 WITA']],loc:['Rumah Youth','Youth House']}
+];
+
+const PEL = [
+  {n:['PELPAP','PELPAP'],d:['Pelayanan Pemuda Pantekosta','Pentecostal Youth Ministry'],img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7GvlbEePc_cJkzpJjFx6uwWUdMbXZuFfatKouI6FcHRc6ci1-bgU3WVrGhexWtdnxif5aizPoiXUu1VySWDCQq1KTn9crlsXrTlXI_bBQMvlzif1kwJWwYOZbHqsCQ41aguDNqihAq40/s1600/LogoPelpap.jpg'},
+  {n:['PELRAP','PELRAP'],d:['Pelayanan Remaja Pantekosta','Pentecostal Teen Ministry'],img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYC_-y4XGRLdp5HwO5LFE5tLjMdMNJDmZ_Uo9-U14lTpS-TyFo8LVno5W-O1AkcpPuuAiEL5epAyhSd0m1_CdNgbH5tvsiZ4ACPdZnDTtUuW8qYRnR5OnPZRfTPfS_n4_SQgE6M2UgSkA/s1600/Logo-Pelrap.jpg'},
+  {n:['PELPRIP','PELPRIP'],d:['Pelayanan Pria Pantekosta.','Pentecostal Men’s Ministry.'],img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGPGy07OCO0_E7ZYW8DPuCwBu49G4nrFruMLgfETVX-5xdusPKoReKUNhx&s=10'},
+  {n:['PELNAP','PELNAP'],d:['Pelayanan Anak Pantekosta.','Pentecostal Children’s Ministry.'],img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuhvI_hIMQB3yinTnDjpx9Vwg5-eEMEfolS78q3qF-c-PDC3I4dbkgQXpBFtPO7JTeat6vO6OKAZAMIGGBGlUjLmv2se4296IbAcdEUbZlpHH8hQqP1X4mIgRWQYn-exvvsJhZe698AhY/s320/Logo-Pelnap.jpg'},
+  {n:['PELWAP','PELWAP'],d:['Pelayanan Wanita Pantekosta.','Pentecostal Women’s Ministry.'],img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwYD3WQvD6hLbOKjLBC3dbLMiNlNcEDfUluL2nHmOv1yWd84BRa9nrcOYoGfXKHaf6EgmiWhVJ-yfp413mXQEzCs7o_y0liFdkdrlndN_5x-gOrb44-PbAspZn1HMF2xgq60V-l7Kk1sM/s1600/Logo-Pelwap.jpg'},
+  {n:['Tim Altar','Altar Team'],d:['Melayani melalui musik dan nyanyian untuk membawa jemaat masuk dalam hadirat Tuhan.','Serving through music and singing to lead the congregation into God’s presence.'],ic:'fa-music'},
+  {n:['Sosial','Social Care'],d:['Membantu masyarakat yang membutuhkan melalui sembako, dan kunjungan kasih.','Helping people in need through food packages, and visits of love.'],ic:'fa-hand-holding-heart'},
+  {n:['Multimedia & Visual','Multimedia & Visual'],d:['Mengatur penyiaran langsung, tata suara, proyektor, dan dokumentasi setiap kegiatan gereja.','Managing live streaming, sound, projector, and documentation of every church activity.'],ic:'fa-camera'}
+];
+
+const ACARA = [
+  {warn:true,iso:'2026-12-13',bln:['Des','Dec'],tgl:'13',thn:'2026',label:['Hari Natal','Christmas Day'],judul:['Mari rayakan dalam Ibadah Natal EL-GIBBOR Family di Gereja Kami!','Come celebrate with us at the EL-GIBBOR Family Christmas Service at our church!'],desk:['Dibuka untuk Umum!','Open to the public!'],cta:['Detail Informasi','Information Details']},
+  {warn:false,bln:['See You!','See You!'],tgl:'-',thn:'-',label:['Seminar','Seminar'],judul:['-','-'],desk:['.','.'],cta:['Detail Informasi','Information Details']}
+];
+
+const KONTAK = [
+  ['fa-location-dot',['Alamat','Address'],['Jl. Tebalai Indah, Gg. Rambutan, RT. 14 No. 29, Dusun Sumber Mulyo, Muara Kaman Ilir, Kalimantan Timur, 75553','Jl. Tebalai Indah, Gg. Rambutan, RT. 14 No. 29, Dusun Sumber Mulyo, Muara Kaman Ilir, East Kalimantan, 75553']],
+  ['fa-phone',['Telepon','Phone'],['085250525600 (Telp)','085250525600 (Phone)'],'tel:+6285250525600'],
+  ['fa-envelope',['Email','Email'],[CHURCH_EMAIL,CHURCH_EMAIL],'mailto:'+CHURCH_EMAIL]
+];
+
+/* ===== TICKER DATA (TEKS BERJALAN GEREJA) ===== */
+const TICKER = {
+  id: [
+    "Selamat Datang di GPdI EL-GIBBOR Family Muara Kaman",
+    "Ibadah Raya: Setiap Hari Minggu Pukul 09.00 WITA",
+    "Sekolah Minggu: Setiap Hari Minggu Pukul 10.00 WITA",
+    "Mari Rayakan Ibadah Natal bersama kami pada 13 Desember 2026",
+    "Tuhan Yesus Memberkati Kita Semua"
+  ],
+  en: [
+    "Welcome to GPdI EL-GIBBOR Family Muara Kaman",
+    "Main Worship Service: Every Sunday at 09.00 WITA",
+    "Sunday School: Every Sunday at 10.00 WITA",
+    "Come and celebrate Christmas Service with us on December 13, 2026",
+    "May God Bless Us All"
+  ]
+};
+
+/* ===== HELPER FUNCTIONS & RENDERING ===== */
+const $ = id => document.getElementById(id);
+const $$ = (sel, ctx = document) => ctx.querySelectorAll(sel);
+let lang = localStorage.getItem('lang') === 'en' ? 'en' : 'id', errKey = 'err';
+const I = () => lang === 'en' ? 1 : 0, L = x => x[I()], t = k => D[k][I()];
+const today = new Date().getDay();
+const daysLeft = iso => Math.ceil((new Date(iso+'T00:00:00') - new Date().setHours(0,0,0,0)) / 864e5);
+const row = (ic, txt, b) => `<li class="flex items-start gap-3"><i class="${ic} text-church-accent mt-1 w-4"></i><p class="${b ? 'font-semibold text-church-800 dark:text-white' : 'text-slate-600 dark:text-blue-100/80'}">${txt}</p></li>`;
+
+const statics = [...document.querySelectorAll('[data-i18n]')];
+statics.forEach(e => e.dataset.idText = e.innerHTML);
 
 function render(){
-  document.documentElement.lang=lang;document.title=t('title');
-  statics.forEach(e=>{e.innerHTML=lang==='en'?EN[e.dataset.i18n]:e.dataset.idText});
-  $('themeBtn').setAttribute('aria-label',t('theme'));
-  $('mobile-menu-btn').setAttribute('aria-label',t('menu'));
-  $('langBtn').setAttribute('aria-label',t('lang'));
-  if($('warn-close'))$('warn-close').setAttribute('aria-label',t('close'));
-  $('errTxt').textContent=t(errKey);
-  $('lid').className=lang==='id'?'text-church-accent':'opacity-60';
-  $('len').className=lang==='en'?'text-church-accent':'opacity-60';
+  document.documentElement.lang = lang;
+  document.title = t('title');
+  statics.forEach(e => { e.innerHTML = lang === 'en' ? EN[e.dataset.i18n] : e.dataset.idText; });
 
-  $('about').innerHTML=ABOUT.map(a=>`<div class="glass glass-hover p-8 rounded-3xl text-left">
+  $('themeBtn').setAttribute('aria-label', t('theme'));
+  $('mobile-menu-btn').setAttribute('aria-label', t('menu'));
+  $('langBtn').setAttribute('aria-label', t('lang'));
+  if($('warn-close')) $('warn-close').setAttribute('aria-label', t('close'));
+  $('errTxt').textContent = t(errKey);
+  $('lid').className = lang === 'id' ? 'text-church-accent' : 'opacity-60';
+  $('len').className = lang === 'en' ? 'text-church-accent' : 'opacity-60';
+
+  $('about').innerHTML = ABOUT.map(a => `<div class="glass glass-hover p-8 rounded-3xl text-left">
    <div class="w-14 h-14 bg-church-800 dark:bg-church-accent text-church-accent dark:text-church-900 rounded-2xl flex items-center justify-center mb-5 text-xl shadow-lg"><i class="fa-solid ${a[0]}"></i></div>
    <h3 class="text-xl font-bold text-church-800 dark:text-white mb-3">${L(a[1])}</h3><p class="text-slate-600 dark:text-blue-100/80">${L(a[2])}</p></div>`).join('');
 
-  $('jadwal-grid').innerHTML=JADWAL.map(j=>{const now=j.days.includes(today);return `<div class="glass glass-hover ${now?'ring-2 ring-church-accent':''} rounded-3xl overflow-hidden group">
-   <div class="h-40 bg-church-700 relative overflow-hidden"><img src="${j.img}" alt="${L(j.t)}" loading="lazy" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
-   <div class="absolute inset-0 bg-gradient-to-t from-church-900/80 to-transparent"></div>
-   ${now?`<span class="absolute top-3 right-3 bg-church-accent text-church-900 text-xs font-bold px-3 py-1 rounded-full">${t('today')}</span>`:''}
-   <div class="absolute inset-0 flex items-center justify-center px-4 text-center"><h3 class="text-2xl font-serif font-bold text-white">${L(j.t)}</h3></div></div>
-   <ul class="p-6 space-y-3">${row('fa-regular fa-calendar',L(j.hari),1)}${row('fa-regular fa-clock',j.jam.map(L).join('<br>'))}${row('fa-solid fa-location-dot',L(j.loc))}</ul></div>`}).join('');
+  $('jadwal-grid').innerHTML = JADWAL.map(j => {
+    const now = j.days.includes(today);
+    return `<div class="glass glass-hover ${now ? 'ring-2 ring-church-accent' : ''} rounded-3xl overflow-hidden group">
+    <div class="h-40 bg-church-700 relative overflow-hidden"><img src="${j.img}" alt="${L(j.t)}" loading="lazy" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+    <div class="absolute inset-0 bg-gradient-to-t from-church-900/80 to-transparent"></div>
+    ${now ? `<span class="absolute top-3 right-3 bg-church-accent text-church-900 text-xs font-bold px-3 py-1 rounded-full">${t('today')}</span>` : ''}
+    <div class="absolute inset-0 flex items-center justify-center px-4 text-center"><h3 class="text-2xl font-serif font-bold text-white">${L(j.t)}</h3></div></div>
+    <ul class="p-6 space-y-3">${row('fa-regular fa-calendar', L(j.hari), 1)}${row('fa-regular fa-clock', j.jam.map(L).join('<br>'))}${row('fa-solid fa-location-dot', L(j.loc))}</ul></div>`;
+  }).join('');
 
-  $('pel-grid').innerHTML=PEL.map(p=>`<div class="glass glass-hover p-6 rounded-3xl">
-   ${p.img?`<div class="h-14 flex items-center justify-center mx-auto mb-4"><img class="max-h-12 max-w-[70%] w-auto h-auto object-contain drop-shadow-md" src="${p.img}" alt="Logo ${L(p.n)}" loading="lazy"></div>`:`<div class="w-14 h-14 bg-white/60 dark:bg-white/10 ring-1 ring-white/50 dark:ring-white/10 text-church-500 dark:text-church-accent rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fa-solid ${p.ic}"></i></div>`}
+  $('pel-grid').innerHTML = PEL.map(p => `<div class="glass glass-hover p-6 rounded-3xl">
+   ${p.img ? `<div class="h-14 flex items-center justify-center mx-auto mb-4"><img class="max-h-12 max-w-[70%] w-auto h-auto object-contain drop-shadow-md" src="${p.img}" alt="Logo ${L(p.n)}" loading="lazy"></div>` : `<div class="w-14 h-14 bg-white/60 dark:bg-white/10 ring-1 ring-white/50 dark:ring-white/10 text-church-500 dark:text-church-accent rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fa-solid ${p.ic}"></i></div>`}
    <h3 class="text-lg font-bold text-church-800 dark:text-white mb-2">${L(p.n)}</h3><p class="text-slate-600 dark:text-blue-100/80 text-sm">${L(p.d)}</p></div>`).join('');
 
-  $('event-grid').innerHTML=ACARA.map(a=>{
-    const dl=a.iso?daysLeft(a.iso):null;
-    const badge=a.warn&&dl!==null?(dl>0?`${dl} ${t('left')}`:dl===0?t('today'):t('past')):'';
-    return `<div class="glass glass-hover rounded-3xl overflow-hidden flex flex-col sm:flex-row ${a.warn?'ring-2 ring-amber-400':''}">
-    <div class="sm:w-1/3 ${a.warn?'bg-amber-400/90 text-church-900':'bg-church-700/80 text-white'} p-6 flex flex-col justify-center items-center text-center">
+  $('event-grid').innerHTML = ACARA.map(a => {
+    const dl = a.iso ? daysLeft(a.iso) : null;
+    const badge = a.warn && dl !== null ? (dl > 0 ? `${dl} ${t('left')}` : dl === 0 ? t('today') : t('past')) : '';
+    return `<div class="glass glass-hover rounded-3xl overflow-hidden flex flex-col sm:flex-row ${a.warn ? 'ring-2 ring-amber-400' : ''}">
+    <div class="sm:w-1/3 ${a.warn ? 'bg-amber-400/90 text-church-900' : 'bg-church-700/80 text-white'} p-6 flex flex-col justify-center items-center text-center">
       <span class="text-lg font-semibold uppercase">${L(a.bln)}</span><span class="text-5xl font-bold font-serif my-1">${a.tgl}</span><span class="text-sm">${a.thn}</span></div>
     <div class="p-6 sm:w-2/3 flex flex-col justify-center">
-      ${a.warn?`<div class="mb-3 inline-flex items-center gap-2 self-start rounded-full bg-amber-100/80 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300 text-xs font-bold px-3 py-1" role="status"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span></span><i class="fa-solid fa-triangle-exclamation"></i> ${t('miss')}${badge?' \u00b7 '+badge:''}</div>`:''}
+      ${a.warn ? `<div class="mb-3 inline-flex items-center gap-2 self-start rounded-full bg-amber-100/80 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300 text-xs font-bold px-3 py-1" role="status"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span></span><i class="fa-solid fa-triangle-exclamation"></i> ${t('miss')}${badge ? ' \u00b7 ' + badge : ''}</div>` : ''}
       <div class="text-sm text-church-500 dark:text-church-accent font-bold mb-2 uppercase tracking-wide">${L(a.label)}</div>
       <h3 class="text-xl font-bold text-church-800 dark:text-white mb-2">${L(a.judul)}</h3>
       <p class="text-slate-600 dark:text-blue-100/80 mb-4 text-sm">${L(a.desk)}</p>
       <a href="blog.html" class="text-church-500 dark:text-church-accent font-semibold hover:underline text-sm">${L(a.cta)} &rarr;</a>
-    </div></div>`}).join('');
+    </div></div>`;
+  }).join('');
 
-  $('kontak-list').innerHTML=KONTAK.map(k=>{const txt=L(k[2]);return `<div class="flex items-start gap-4"><div class="w-12 h-12 bg-church-800 dark:bg-church-accent text-church-accent dark:text-church-900 rounded-2xl flex items-center justify-center flex-shrink-0 text-lg shadow-lg"><i class="fa-solid ${k[0]}"></i></div>
-   <div class="min-w-0"><h4 class="text-lg font-bold text-church-800 dark:text-white">${L(k[1])}</h4><p class="text-slate-600 dark:text-blue-100/80 break-words">${k[3]?`<a href="${k[3]}" class="hover:underline">${txt}</a>`:txt}</p></div></div>`}).join('');
+  $('kontak-list').innerHTML = KONTAK.map(k => {
+    const txt = L(k[2]);
+    return `<div class="flex items-start gap-4"><div class="w-12 h-12 bg-church-800 dark:bg-church-accent text-church-accent dark:text-church-900 rounded-2xl flex items-center justify-center flex-shrink-0 text-lg shadow-lg"><i class="fa-solid ${k[0]}"></i></div>
+   <div class="min-w-0"><h4 class="text-lg font-bold text-church-800 dark:text-white">${L(k[1])}</h4><p class="text-slate-600 dark:text-blue-100/80 break-words">${k[3] ? `<a href="${k[3]}" class="hover:underline">${txt}</a>` : txt}</p></div></div>`;
+  }).join('');
 
-  const w=ACARA.find(a=>a.warn);
-  if(w&&$('warn-text')){const dl=daysLeft(w.iso);
-    $('warn-text').textContent=`${L(w.label)}: ${L(w.judul).replace(/!$/,'')} (${w.tgl} ${L(w.bln)} ${w.thn}${dl>0?', '+dl+' '+t('left'):''}).`}
+  renderTicker();
   syncIcon();
 }
 
-/* ===== Bahasa, tema, banner ===== */
-$('langBtn').addEventListener('click',()=>{lang=lang==='id'?'en':'id';localStorage.setItem('lang',lang);render()});
-const root=document.documentElement;
-function syncIcon(){$('themeIcon').className='fa-solid '+(root.classList.contains('dark')?'fa-sun':'fa-moon')}
-$('themeBtn').addEventListener('click',()=>{root.classList.toggle('dark');localStorage.setItem('theme',root.classList.contains('dark')?'dark':'light');syncIcon()});
-const closeWarn=()=>{$('topwarn')?.remove();$('navbar').classList.replace('top-10','top-0')};
-if(sessionStorage.getItem('warnClosed'))closeWarn();
-else $('warn-close').addEventListener('click',()=>{sessionStorage.setItem('warnClosed','1');closeWarn()});
-render();
-
-/* ---------- 4. TEKS BERJALAN (RUNNING TEXT) ---------- */
+/* ============================================================
+   MESIN TEKS BERJALAN (RUNNING TEXT TICKER)
+   ============================================================ */
 function clockText(){
   const loc = lang === 'id' ? 'id-ID' : 'en-GB';
   return new Date().toLocaleTimeString(loc, {hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
 }
+
 function autoItems(){
   const now = new Date(), h = now.getHours(), loc = lang === 'id' ? 'id-ID' : 'en-US';
-  let greet;
-  if (lang === 'id') greet = h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam';
-  else greet = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
-  const date = now.toLocaleDateString(loc, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
-  const list = [
-    {text: lang === 'id' ? `${greet}! Selamat datang di portfolio Kevin C I P` : `${greet}! Welcome to Kevin C I P's portfolio`},
-    {text: date + ' • ', clock:true},
-    ...TICKER[lang].map(x => ({text:x})),
-    {text: lang === 'id' ? `${PROJECTS.length} proyek • ${TIMELINE.length} organisasi`
-                         : `${PROJECTS.length} projects • ${TIMELINE.length} organizations`}
+  let greet = lang === 'id' ? (h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam')
+                            : (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening');
+  const dateStr = now.toLocaleDateString(loc, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  
+  return [
+    {text: `${greet}! ${TICKER[lang][0]}`},
+    {text: dateStr + ' • ', clock: true},
+    ...TICKER[lang].slice(1).map(x => ({text: x}))
   ];
-  const last = PROJECTS[PROJECTS.length - 1];
-  if (last) list.push({text: (lang === 'id' ? 'Proyek terbaru: ' : 'Latest project: ') + last.title[lang]});
-  return list;
 }
 
 let tickX = 0, tickHalf = 0, tickPaused = false, tickLast = 0;
-const TICK_SPEED = 70; /* piksel per detik */
+const TICK_SPEED = 50; 
+
 function renderTicker(){
-  const track = $('#tickerTrack');
+  const track = $('tickerTrack');
   if (!track) return;
   const items = autoItems();
   const one = items.map(() => `<span class="ticker-item"></span>`).join('');
-  /* satu "setengah" = daftar diulang 3x agar selalu lebih lebar dari layar;
-     track = 2 setengah identik -> loop mulus tanpa putus */
-  const half = `<div class="ticker-half">${one.repeat(3)}</div>`;
+  const half = `<div class="ticker-half">${one}</div>`;
   track.innerHTML = half + half;
+
   $$('.ticker-item', track).forEach((el, i) => {
     const it = items[i % items.length];
+    el.innerHTML = '';
     if (it.clock) {
-      el.append(document.createTextNode(it.text));
-      const c = document.createElement('span'); c.className = 'ticker-clock'; c.textContent = clockText();
-      el.append(c);
-    } else el.textContent = it.text;
+      el.appendChild(document.createTextNode(it.text));
+      const c = document.createElement('span'); 
+      c.className = 'ticker-clock font-mono text-church-accent ml-1 font-semibold'; 
+      c.textContent = clockText();
+      el.appendChild(c);
+    } else {
+      el.textContent = it.text;
+    }
   });
+
   tickHalf = track.scrollWidth / 2;
   if (tickHalf > 0) tickX = tickX % tickHalf; else tickX = 0;
 }
 
-/* ===== Navbar, menu, reveal ===== */
-addEventListener('scroll',()=>$('navbar').classList.toggle('shadow-xl',scrollY>50));
-const mm=$('mobile-menu');
-$('mobile-menu-btn').addEventListener('click',()=>mm.classList.toggle('open'));
-mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
-const els=document.querySelectorAll('.reveal');
-const io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');o.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -50px 0px'});
-els.forEach(e=>io.observe(e));
-setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('active')}),100);
+function stepTicker(now){
+  if (!tickLast) tickLast = now;
+  const dt = (now - tickLast) / 1000;
+  tickLast = now;
 
-/* ============================================================
-   FORMULIR: terkirim langsung dari halaman (tanpa membuka aplikasi email)
-   ke CHURCH_EMAIL lewat EmailJS.
-   ============================================================ */
-function showErr(k){errKey=k;$('errTxt').textContent=t(k);$('formError').classList.remove('hidden');$('formSuccess').classList.add('hidden')}
-$('contactForm').addEventListener('submit',function(ev){
+  if (!tickPaused && tickHalf > 0) {
+    tickX += TICK_SPEED * dt;
+    if (tickX >= tickHalf) tickX -= tickHalf;
+    const track = $('tickerTrack');
+    if (track) track.style.transform = `translate3d(${-tickX}px, 0, 0)`;
+  }
+
+  const clocks = document.querySelectorAll('.ticker-clock');
+  if (clocks.length > 0) {
+    const ct = clockText();
+    clocks.forEach(c => { if (c.textContent !== ct) c.textContent = ct; });
+  }
+
+  requestAnimationFrame(stepTicker);
+}
+
+const tickView = $('tickerView');
+if (tickView) {
+  tickView.addEventListener('mouseenter', () => tickPaused = true);
+  tickView.addEventListener('mouseleave', () => tickPaused = false);
+}
+requestAnimationFrame(stepTicker);
+
+/* ===== BAHASA, TEMA, DAN BANNER ===== */
+$('langBtn').addEventListener('click', () => {
+  lang = lang === 'id' ? 'en' : 'id';
+  localStorage.setItem('lang', lang);
+  render();
+});
+
+const root = document.documentElement;
+function syncIcon(){ $('themeIcon').className = 'fa-solid ' + (root.classList.contains('dark') ? 'fa-sun' : 'fa-moon'); }
+
+$('themeBtn').addEventListener('click', () => {
+  root.classList.toggle('dark');
+  localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+  syncIcon();
+});
+
+const closeWarn = () => {
+  const topwarn = $('topwarn');
+  if (topwarn) topwarn.remove();
+  const navbar = $('navbar');
+  if (navbar) {
+    navbar.classList.remove('top-9');
+    navbar.classList.add('top-0');
+  }
+};
+
+if (sessionStorage.getItem('warnClosed')) {
+  closeWarn();
+} else {
+  const warnBtn = $('warn-close');
+  if (warnBtn) {
+    warnBtn.addEventListener('click', () => {
+      sessionStorage.setItem('warnClosed', '1');
+      closeWarn();
+    });
+  }
+}
+
+render();
+
+/* ===== NAVBAR MOBILE & SCROLL EFFECT ===== */
+addEventListener('scroll', () => $('navbar').classList.toggle('shadow-xl', scrollY > 50));
+const mm = $('mobile-menu');
+$('mobile-menu-btn').addEventListener('click', () => mm.classList.toggle('open'));
+mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mm.classList.remove('open')));
+
+const els = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((es, o) => es.forEach(e => {
+  if (e.isIntersecting) {
+    e.target.classList.add('active');
+    o.unobserve(e.target);
+  }
+}), { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+els.forEach(e => io.observe(e));
+setTimeout(() => els.forEach(e => { if (e.getBoundingClientRect().top < innerHeight) e.classList.add('active'); }), 100);
+
+/* ===== FORMULIR KONTAK ===== */
+function showErr(k){ errKey = k; $('errTxt').textContent = t(k); $('formError').classList.remove('hidden'); $('formSuccess').classList.add('hidden'); }
+
+$('contactForm').addEventListener('submit', function(ev){
   ev.preventDefault();
-  const b=$('submitBtn'),ok=$('formSuccess'),er=$('formError');
-  ok.classList.add('hidden');er.classList.add('hidden');
-  if($('hp').value)return;                                   /* terisi = bot, abaikan */
-  const name=this.from_name.value.trim(),contact=this.user_contact.value.trim(),msg=this.message.value.trim();
-  const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact),isTel=/^\+?[\d\s().-]{8,}$/.test(contact);
-  if(!isMail&&!isTel)return showErr('bad');
-  if(Date.now()-(+localStorage.getItem('lastSent')||0)<30000)return showErr('wait');   /* jeda 30 detik */
-  b.innerText=t('sending');b.disabled=true;
-  emailjs.send(EJS.service,EJS.template,{
-    to_email:CHURCH_EMAIL,                                   /* tujuan: email gereja yang sama dengan di bagian Kontak */
-    from_name:name,
-    user_contact:contact,
-    reply_to:isMail?contact:'',                              /* jika pengirim memakai email, gereja bisa langsung membalas */
-    message:msg,
-    sent_at:new Date().toLocaleString(lang==='en'?'en-GB':'id-ID'),
-    lang:lang.toUpperCase()
-  }).then(()=>{
-    localStorage.setItem('lastSent',Date.now());
-    ok.classList.remove('hidden');this.reset();
-    setTimeout(()=>ok.classList.add('hidden'),6000);
-  },err=>{console.error('Detail Error EmailJS:',err);showErr('err')})
-  .finally(()=>{b.innerText=t('send');b.disabled=false});
+  const b = $('submitBtn'), ok = $('formSuccess'), er = $('formError');
+  ok.classList.add('hidden'); er.classList.add('hidden');
+  
+  if ($('hp').value) return; // bot trap
+  
+  const name = this.from_name.value.trim();
+  const contact = this.user_contact.value.trim();
+  const msg = this.message.value.trim();
+
+  const isMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+  const isTel = /^\+?[\d\s().-]{8,}$/.test(contact);
+
+  if (!isMail && !isTel) return showErr('bad');
+  if (Date.now() - (+localStorage.getItem('lastSent') || 0) < 30000) return showErr('wait');
+
+  b.innerText = t('sending');
+  b.disabled = true;
+
+  emailjs.send(EJS.service, EJS.template, {
+    to_email: CHURCH_EMAIL,
+    from_name: name,
+    user_contact: contact,
+    reply_to: isMail ? contact : '',
+    message: msg,
+    sent_at: new Date().toLocaleString(lang === 'en' ? 'en-GB' : 'id-ID'),
+    lang: lang.toUpperCase()
+  }).then(() => {
+    localStorage.setItem('lastSent', Date.now());
+    ok.classList.remove('hidden');
+    this.reset();
+    setTimeout(() => ok.classList.add('hidden'), 6000);
+  }, err => {
+    console.error('Detail Error EmailJS:', err);
+    showErr('err');
+  }).finally(() => {
+    b.innerText = t('send');
+    b.disabled = false;
+  });
 });
 </script>
 </body>
