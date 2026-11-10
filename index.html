@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<!-- Terapkan tema & bahasa sebelum halaman tampil -->
+<!-- Terapkan tema sebelum halaman tampil -->
 <script>
 (function(){
   var t=localStorage.getItem('theme');
@@ -39,9 +39,8 @@ tailwind.config={
 .hero-bg{background:radial-gradient(60rem 30rem at 80% -10%,rgba(201,162,75,.18),transparent 60%),linear-gradient(180deg,rgba(7,20,41,.88),rgba(11,31,63,.78))}
 .grid-fade{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);mask-image:linear-gradient(to bottom,#000,transparent 75%)}
 :focus-visible{outline:3px solid #C9A24B;outline-offset:3px;border-radius:8px}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.animate-ping{animation:none}}
 
-/* ===== Glassmorphism (warna tetap memakai palet church) ===== */
+/* ===== Glassmorphism ===== */
 .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .orb{position:absolute;border-radius:9999px;filter:blur(90px);opacity:.45}
 .dark .orb{opacity:.35}
@@ -49,24 +48,12 @@ tailwind.config={
 .orb-2{width:28rem;height:28rem;background:#FFD700;top:35%;right:-8rem;opacity:.22}
 .dark .orb-2{opacity:.14}
 .orb-3{width:32rem;height:32rem;background:#5b86c9;bottom:-10rem;left:20%}
-.glass{
-  background:rgba(255,255,255,.55);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
-  border:1px solid rgba(255,255,255,.65);
-  box-shadow:0 8px 32px rgba(15,42,82,.12),inset 0 1px 0 rgba(255,255,255,.75);
-}
-.dark .glass{
-  background:rgba(255,255,255,.06);
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);
-}
+.glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.65);box-shadow:0 8px 32px rgba(15,42,82,.12),inset 0 1px 0 rgba(255,255,255,.75)}
+.dark .glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
 .glass-hover{transition:transform .3s ease,box-shadow .3s ease,background .3s ease}
 .glass-hover:hover{transform:translateY(-4px);background:rgba(255,255,255,.72);box-shadow:0 14px 40px rgba(15,42,82,.18),inset 0 1px 0 rgba(255,255,255,.85)}
 .dark .glass-hover:hover{background:rgba(255,255,255,.1);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
-.glass-nav{
-  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
-  box-shadow:0 4px 30px rgba(0,0,0,.18),inset 0 -1px 0 rgba(255,255,255,.08);
-}
+.glass-nav{-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:0 4px 30px rgba(0,0,0,.18),inset 0 -1px 0 rgba(255,255,255,.08)}
 .glass-input{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .dark .glass-input{background:rgba(255,255,255,.05)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
@@ -75,46 +62,34 @@ tailwind.config={
   .glass-nav{background:rgba(7,20,41,.95)!important}
 }
 
-/* Animasi Running Text */
-.marquee-container {
-  overflow: hidden;
-  white-space: nowrap;
-  flex: 1;
-  display: flex;
-  align-items: center;
-}
-.marquee-content {
-  display: inline-block;
-  padding-left: 100%;
-  animation: marquee 20s linear infinite;
-}
-.marquee-content:hover {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-100%); }
+/* Running text */
+.marquee-container{overflow:hidden;white-space:nowrap;flex:1;display:flex;align-items:center}
+.marquee-content{display:inline-block;padding-left:100%;animation:marquee 20s linear infinite}
+.marquee-content:hover{animation-play-state:paused}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+  .animate-ping{animation:none}
+  .marquee-content{animation:none;padding-left:0;white-space:normal}
 }
 </style>
 </head>
 <body class="font-sans text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-church-900 antialiased selection:bg-church-accent selection:text-church-900 transition-colors duration-300">
 
-<!-- Latar bercahaya untuk efek kaca -->
 <div class="bg-orbs" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
 
-<!-- Banner peringatan acara (Running Text) -->
+<!-- Banner peringatan (running text) -->
 <div id="topwarn" role="alert" class="fixed top-0 inset-x-0 z-[60] bg-amber-400/90 backdrop-blur-md text-church-900 text-sm h-10 flex items-center">
   <div class="w-full max-w-7xl mx-auto px-4 h-full relative flex items-center">
-    <!-- Kontainer Teks Berjalan -->
     <div class="marquee-container h-full">
       <div class="marquee-content">
         <i class="fa-solid fa-triangle-exclamation mr-2"></i>
-        <b data-i18n="warnlbl">Perhatian: Situs Web ini sedang dalam tahap pengembangan.</b> 
-        <span id="warn-text" class="mx-1"></span> 
+        <b data-i18n="warnlbl">Perhatian: Situs Web ini sedang dalam tahap pengembangan.</b>
+        <span id="warn-text" class="mx-1"></span>
         <a href="#acara" class="underline font-semibold ml-1" data-i18n="warnlink">Lihat acara</a>
       </div>
     </div>
-    <!-- Tombol Tutup -->
     <button id="warn-close" class="absolute right-4 bg-amber-400 pl-4 py-2 text-2xl leading-none z-10 flex items-center hover:text-church-700 transition-colors">&times;</button>
   </div>
 </div>
@@ -133,20 +108,18 @@ tailwind.config={
       <a href="#pelayanan" class="hover:text-church-accent transition-colors font-medium" data-i18n="n_serv">Pelayanan</a>
       <a href="#kontak" class="bg-church-accent text-church-900 px-5 py-2 rounded-full hover:brightness-110 transition font-semibold" data-i18n="contact">Hubungi Kami</a>
     </div>
-    
     <div class="flex items-center gap-2">
       <button id="langBtn" class="h-10 px-3 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 flex items-center gap-1 text-xs font-bold transition"><i class="fa-solid fa-globe mr-1"></i><span id="lid">ID</span><span class="opacity-40">/</span><span id="len">EN</span></button>
       <button id="themeBtn" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 flex items-center justify-center transition"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
       <button id="mobile-menu-btn" class="md:hidden w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 flex items-center justify-center"><i class="fa-solid fa-bars text-lg"></i></button>
     </div>
   </div>
-  
   <div id="mobile-menu" class="md:hidden bg-church-900/60 backdrop-blur-xl border-t border-white/10">
     <div class="px-4 pt-2 pb-6 space-y-1 flex flex-col">
       <a href="#beranda" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_home">Beranda</a>
-      <a href="#tentang" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_about">Tentang Kami</a>
+      <a href="#tentang" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_about">Tentang</a>
       <a href="#jadwal" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_sched">Jadwal Ibadah</a>
-      <a href="blog.html" class="hover:text-church-accent transition-colors font-medium" data-i18n="n_blog">Blog</a>
+      <a href="blog.html" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_blog">Blog</a>
       <a href="#pelayanan" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_serv">Pelayanan</a>
       <a href="#kontak" class="px-3 py-2 rounded-lg font-semibold text-church-accent" data-i18n="contact">Hubungi Kami</a>
     </div>
@@ -163,22 +136,22 @@ tailwind.config={
     <p class="text-lg sm:text-xl text-blue-100/90 mb-10 max-w-2xl mx-auto font-light" data-i18n="hero_p">Kami adalah Gereja yang mengasihi Tuhan, mengasihi sesama, dan melayani dunia dengan penuh sukacita. Mari bertumbuh bersama kami.</p>
     <div class="flex flex-col sm:flex-row gap-4 justify-center">
       <a href="#jadwal" class="bg-church-accent text-church-900 px-8 py-3.5 rounded-full font-semibold hover:brightness-110 hover:-translate-y-1 transition-all shadow-lg shadow-black/30" data-i18n="btn1">Lihat Jadwal Ibadah</a>
-      <a href="blog.html" class="bg-church-accent text-church-900 px-8 py-3.5 rounded-full font-semibold hover:brightness-110 hover:-translate-y-1 transition-all shadow-lg shadow-black/30" data-i18n="btn1">Blog & Events</a>
+      <a href="blog.html" class="bg-church-accent text-church-900 px-8 py-3.5 rounded-full font-semibold hover:brightness-110 hover:-translate-y-1 transition-all shadow-lg shadow-black/30" data-i18n="btn_blog">Blog &amp; Acara</a>
       <a href="#tentang" class="border border-white/60 bg-white/5 backdrop-blur text-white px-8 py-3.5 rounded-full font-medium hover:bg-white hover:text-church-800 transition-all" data-i18n="btn2">Kenali Kami Lebih Dekat</a>
     </div>
   </div>
 </header>
 
-<section id="tentang" class="py-24 transition-colors duration-300">
+<section id="tentang" class="py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
-    <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4" data-i18n="n_about">Tentang Kami</h2>
+    <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4" data-i18n="n_about_t">Tentang Kami</h2>
     <div class="w-20 h-1 bg-church-accent mx-auto rounded-full mb-10"></div>
     <p class="text-lg text-slate-600 dark:text-blue-100/80 max-w-3xl mx-auto mb-14" data-i18n="about_p">EL-GIBBOR Family hadir sebagai tempat keluarga dan pertumbuhan rohani bagi setiap generasi. Kami percaya bahwa setiap orang berharga di mata Tuhan dan memiliki tujuan yang mulia.</p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="about"></div>
   </div>
 </section>
 
-<section id="jadwal" class="py-24 transition-colors duration-300">
+<section id="jadwal" class="py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
     <div class="text-center mb-14">
       <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4" data-i18n="n_sched">Jadwal Ibadah</h2>
@@ -189,7 +162,7 @@ tailwind.config={
   </div>
 </section>
 
-<section id="pelayanan" class="py-24 transition-colors duration-300">
+<section id="pelayanan" class="py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
     <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4" data-i18n="serv_t">Pelayanan &amp; Komunitas</h2>
     <div class="w-20 h-1 bg-church-accent mx-auto rounded-full mb-12"></div>
@@ -197,7 +170,7 @@ tailwind.config={
   </div>
 </section>
 
-<section id="acara" class="py-24 transition-colors duration-300">
+<section id="acara" class="py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
     <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
       <div>
@@ -210,39 +183,41 @@ tailwind.config={
   </div>
 </section>
 
-<section id="kontak" class="py-24 transition-colors duration-300">
+<section id="kontak" class="py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-14">
       <div>
-        <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4" data-i18n="contact">Hubungi Kami</h2>
+        <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4" data-i18n="contact_t">Hubungi Kami</h2>
         <div class="w-20 h-1 bg-church-accent rounded-full mb-8"></div>
         <p class="text-slate-600 dark:text-blue-100/80 mb-8" data-i18n="c_p">Kami ingin mendengar dari Anda. Apakah Anda memiliki pertanyaan, butuh dukungan doa, atau ingin bergabung dengan pelayanan kami? Silakan hubungi kami.</p>
         <div class="space-y-6" id="kontak-list"></div>
         <div class="mt-10 flex gap-3">
-          <a href="#" aria-label="Whatsapp" class="glass w-11 h-11 text-church-600 dark:text-blue-100 rounded-full flex items-center justify-center hover:bg-church-800 hover:text-white dark:hover:bg-church-accent dark:hover:text-church-900 transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://wa.me/6285250525600" target="_blank" rel="noopener" aria-label="WhatsApp" class="glass w-11 h-11 text-church-600 dark:text-blue-100 rounded-full flex items-center justify-center hover:bg-church-800 hover:text-white dark:hover:bg-church-accent dark:hover:text-church-900 transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
           <a href="#" aria-label="YouTube" class="glass w-11 h-11 text-church-600 dark:text-blue-100 rounded-full flex items-center justify-center hover:bg-church-800 hover:text-white dark:hover:bg-church-accent dark:hover:text-church-900 transition-colors"><i class="fa-brands fa-youtube"></i></a>
           <a href="#" aria-label="Facebook" class="glass w-11 h-11 text-church-600 dark:text-blue-100 rounded-full flex items-center justify-center hover:bg-church-800 hover:text-white dark:hover:bg-church-accent dark:hover:text-church-900 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
         </div>
       </div>
       <div class="glass p-8 rounded-3xl">
         <h3 class="text-2xl font-bold text-church-800 dark:text-white mb-6" data-i18n="form_t">Kirim Pesan atau Permohonan Doa</h3>
-        <form id="contactForm" class="space-y-4">
+        <form id="contactForm" class="space-y-4" novalidate>
+          <!-- Jebakan untuk bot: manusia tidak melihat kolom ini -->
+          <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] w-px h-px opacity-0">
           <div>
             <label for="name" class="block text-sm font-medium mb-1" data-i18n="f_name">Nama Lengkap</label>
-            <input type="text" id="name" name="from_name" required class="glass-input w-full px-4 py-3 rounded-xl border border-white/60 dark:border-white/15 text-slate-900 dark:text-white focus:ring-2 focus:ring-church-accent outline-none">
+            <input type="text" id="name" name="from_name" required maxlength="100" autocomplete="name" class="glass-input w-full px-4 py-3 rounded-xl border border-white/60 dark:border-white/15 text-slate-900 dark:text-white focus:ring-2 focus:ring-church-accent outline-none">
           </div>
           <div>
             <label for="email" class="block text-sm font-medium mb-1" data-i18n="f_contact">Email atau No. HP</label>
-            <input type="text" id="email" name="user_contact" required class="glass-input w-full px-4 py-3 rounded-xl border border-white/60 dark:border-white/15 text-slate-900 dark:text-white focus:ring-2 focus:ring-church-accent outline-none">
+            <input type="text" id="email" name="user_contact" required maxlength="100" class="glass-input w-full px-4 py-3 rounded-xl border border-white/60 dark:border-white/15 text-slate-900 dark:text-white focus:ring-2 focus:ring-church-accent outline-none">
           </div>
           <div>
             <label for="message" class="block text-sm font-medium mb-1" data-i18n="f_msg">Pesan / Pokok Doa</label>
-            <textarea id="message" name="message" rows="4" required class="glass-input w-full px-4 py-3 rounded-xl border border-white/60 dark:border-white/15 text-slate-900 dark:text-white focus:ring-2 focus:ring-church-accent outline-none"></textarea>
+            <textarea id="message" name="message" rows="4" required maxlength="2000" class="glass-input w-full px-4 py-3 rounded-xl border border-white/60 dark:border-white/15 text-slate-900 dark:text-white focus:ring-2 focus:ring-church-accent outline-none"></textarea>
           </div>
-          <button type="submit" id="submitBtn" class="w-full bg-church-800 text-white dark:bg-church-accent dark:text-church-900 font-bold py-3 px-4 rounded-xl hover:brightness-125 transition shadow-md" data-i18n="send">Kirim Pesan</button>
+          <button type="submit" id="submitBtn" class="w-full bg-church-800 text-white dark:bg-church-accent dark:text-church-900 font-bold py-3 px-4 rounded-xl hover:brightness-125 transition shadow-md disabled:opacity-60 disabled:cursor-wait" data-i18n="send">Kirim Pesan</button>
         </form>
-        <div id="formSuccess" class="hidden mt-4 p-4 bg-green-50/80 dark:bg-green-900/30 backdrop-blur text-green-700 dark:text-green-400 rounded-xl border border-green-200 dark:border-green-800 flex items-center gap-3"><i class="fa-solid fa-circle-check text-xl"></i><p data-i18n="ok">Terima kasih! Pesan Anda telah kami terima.</p></div>
-        <div id="formError" class="hidden mt-4 p-4 bg-red-50/80 dark:bg-red-900/30 backdrop-blur text-red-700 dark:text-red-400 rounded-xl border border-red-200 dark:border-red-800 flex items-center gap-3"><i class="fa-solid fa-circle-xmark text-xl"></i><p data-i18n="err">Gagal mengirim pesan. Silakan periksa koneksi Anda dan coba lagi.</p></div>
+        <div id="formSuccess" role="status" class="hidden mt-4 p-4 bg-green-50/80 dark:bg-green-900/30 backdrop-blur text-green-700 dark:text-green-400 rounded-xl border border-green-200 dark:border-green-800 flex items-center gap-3"><i class="fa-solid fa-circle-check text-xl"></i><p data-i18n="ok">Terima kasih! Pesan Anda telah kami terima.</p></div>
+        <div id="formError" role="alert" class="hidden mt-4 p-4 bg-red-50/80 dark:bg-red-900/30 backdrop-blur text-red-700 dark:text-red-400 rounded-xl border border-red-200 dark:border-red-800 flex items-center gap-3"><i class="fa-solid fa-circle-xmark text-xl"></i><p id="errTxt"></p></div>
       </div>
     </div>
   </div>
@@ -251,7 +226,7 @@ tailwind.config={
 <footer class="bg-church-900/70 backdrop-blur-xl text-white py-12 border-t border-white/15">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
     <div class="flex items-center gap-2">
-      <img src="elgibborfix.jpeg" alt="Logo EL-GIBBOR" class="h-11 w-11 object-cover ring-2 ring-church-accent/70 shadow-md hover:scale-105 transition-transform">
+      <img src="elgibborfix.jpeg" alt="Logo EL-GIBBOR" class="h-11 w-11 rounded-xl object-cover ring-2 ring-church-accent/70 shadow-md hover:scale-105 transition-transform">
       <span class="font-serif text-xl font-bold">EL-GIBBOR <span class="text-church-accent">Family</span></span>
     </div>
     <div class="text-blue-200/70 text-sm text-center md:text-left" data-i18n="copy">&copy; 2026 EL-GIBBOR Family. All rights reserved. <br class="sm:hidden">Didesain dengan penuh kasih.</div>
@@ -264,38 +239,44 @@ tailwind.config={
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script>
-emailjs.init("GrKceEBJOfiX41s6J");
-
 /* ============================================================
-   TERJEMAHAN TEKS STATIS
+   PENGATURAN EMAIL  —  ubah di sini saja
+   CHURCH_EMAIL dipakai untuk: tampilan di bagian Kontak DAN
+   tujuan pengiriman formulir (parameter to_email).
    ============================================================ */
+const CHURCH_EMAIL='info@elgibborfamily.my.id';
+const EJS={key:'GrKceEBJOfiX41s6J',service:'service_gbtne09',template:'template_gmdtzjl'};
+emailjs.init(EJS.key);
+
+/* ===== TEKS STATIS: Indonesia dibaca dari HTML, Inggris di sini ===== */
 const EN={
- warnlbl:'Notice:',warnlink:'View events',
- n_home:'Home',n_about:'About Us',n_sched:'Worship Schedule',n_blog:'Blog',n_serv:'Ministries',n_events:'Events',contact:'Contact Us',
+ warnlbl:'Notice: This website is under development.',warnlink:'View events',
+ n_home:'Home',n_about:'About',n_about_t:'About Us',n_sched:'Worship Schedule',n_blog:'Blog',n_serv:'Ministries',contact:'Contact Us',contact_t:'Contact Us',
  h1:'Welcome to <br class="hidden sm:block">EL-GIBBOR Family',
- hero_p:'We are a community that loves God, loves others, and serves the world with joy. Come and grow with us.',
- btn1:'View Worship Schedule',btn2:'Get to Know Us Better',
+ hero_p:'We are a church that loves God, loves others, and serves the world with joy. Come and grow with us.',
+ btn1:'View Worship Schedule',btn_blog:'Blog &amp; Events',btn2:'Get to Know Us Better',
  about_p:'EL-GIBBOR Family is a place of family and spiritual growth for every generation. We believe every person is precious in God\u2019s eyes and has a noble purpose.',
  sched_p:'We look forward to worshipping with you as we praise and glorify the name of the Lord.',
  serv_t:'Ministries &amp; Community',ev_t:'Upcoming Events',all:'View All Events',
  c_p:'We would love to hear from you. Do you have a question, need prayer support, or want to join our ministry? Please get in touch.',
  form_t:'Send a Message or Prayer Request',f_name:'Full Name',f_contact:'Email or Phone Number',f_msg:'Message / Prayer Request',
- send:'Send Message',ok:'Thank you! We have received your message.',
- err:'Failed to send the message. Please check your connection and try again.',
+ send:'Send Message',ok:'Thank you! Your message has been sent to our church team.',
  copy:'&copy; 2026 EL-GIBBOR Family. All rights reserved. <br class="sm:hidden">Designed with love.',
  priv:'Privacy Policy',terms:'Terms &amp; Conditions'
 };
+/* Teks dari JavaScript: [Indonesia, English] */
 const D={
  title:['EL-GIBBOR Family - Selamat Datang','EL-GIBBOR Family - Welcome'],
  sending:['Mengirim...','Sending...'],send:['Kirim Pesan','Send Message'],
  theme:['Ganti tema terang atau gelap','Switch light or dark theme'],
  menu:['Buka menu','Open menu'],close:['Tutup pengumuman','Close announcement'],lang:['Ganti bahasa','Switch language'],
- today:['Hari ini','Today'],left:['hari lagi','days left'],past:['Sudah lewat','Past'],miss:['Jangan terlewat','Don\u2019t miss it']
+ today:['Hari ini','Today'],left:['hari lagi','days left'],past:['Sudah lewat','Past'],miss:['Jangan terlewat','Don\u2019t miss it'],
+ err:['Gagal mengirim pesan. Silakan periksa koneksi Anda dan coba lagi.','Failed to send the message. Please check your connection and try again.'],
+ bad:['Masukkan alamat email atau nomor HP yang valid.','Please enter a valid email address or phone number.'],
+ wait:['Mohon tunggu sebentar sebelum mengirim pesan lagi.','Please wait a moment before sending another message.']
 };
 
-/* ============================================================
-   DATA KONTEN
-   ============================================================ */
+/* ===== DATA KONTEN: [Indonesia, English] ===== */
 const ABOUT=[
  ['fa-eye',['Visi','Vision'],['Menjadi gereja yang berpusat pada Kristus, dipenuhi kuasa Roh Kudus, dan membawa transformasi nyata bagi masyarakat sekitarnya.','To be a Christ-centred church, filled with the power of the Holy Spirit, and bringing about real transformation to the surrounding community.']],
  ['fa-bullseye',['Misi','Mission'],['Mengajak setiap orang untuk mengenal Tuhan secara pribadi dan mendapatkan pertumbuhan rohani, sehingga dapat melayani Tuhan dengan penuh kasih dan iman dalam kehidupan sehari-hari.','To encourage everyone to get to know God personally and to experience spiritual growth, so that they may serve God with love and faith in their daily lives.']],
@@ -323,35 +304,31 @@ const ACARA=[
  {warn:true,iso:'2026-12-13',bln:['Des','Dec'],tgl:'13',thn:'2026',label:['Hari Natal','Christmas Day'],judul:['Mari rayakan dalam Ibadah Natal EL-GIBBOR Family di Gereja Kami!','Come celebrate with us at the EL-GIBBOR Family Christmas Service at our church!'],desk:['Dibuka untuk Umum!','Open to the public!'],cta:['Detail Informasi','Information Details']},
  {warn:false,bln:['See You!','See You!'],tgl:'-',thn:'-',label:['Seminar','Seminar'],judul:['-','-'],desk:['.','.'],cta:['Detail Informasi','Information Details']}
 ];
+/* [ikon, judul, teks, tautan (opsional)] */
 const KONTAK=[
  ['fa-location-dot',['Alamat','Address'],['Jl. Tebalai Indah, Gg. Rambutan, RT. 14 No. 29, Dusun Sumber Mulyo, Muara Kaman Ilir, Kalimantan Timur, 75553','Jl. Tebalai Indah, Gg. Rambutan, RT. 14 No. 29, Dusun Sumber Mulyo, Muara Kaman Ilir, East Kalimantan, 75553']],
- ['fa-phone',['Telepon','Phone'],['085250525600 (Telp)','085250525600 (Phone)']],
- ['fa-envelope',['Email','Email'],['info@elgibborfamily.my.id','info@elgibborfamily.my.id']]
+ ['fa-phone',['Telepon','Phone'],['085250525600 (Telp)','085250525600 (Phone)'],'tel:+6285250525600'],
+ ['fa-envelope',['Email','Email'],[CHURCH_EMAIL,CHURCH_EMAIL],'mailto:'+CHURCH_EMAIL]
 ];
 
-/* ============================================================
-   MESIN BAHASA & RENDER
-   ============================================================ */
+/* ===== MESIN BAHASA & RENDER ===== */
 const $=id=>document.getElementById(id);
-let lang=localStorage.getItem('lang')==='en'?'en':'id';
-const I=()=>lang==='en'?1:0;
-const L=x=>x[I()];
-const t=k=>D[k][I()];
+let lang=localStorage.getItem('lang')==='en'?'en':'id',errKey='err';
+const I=()=>lang==='en'?1:0,L=x=>x[I()],t=k=>D[k][I()];
 const today=new Date().getDay();
 const daysLeft=iso=>Math.ceil((new Date(iso+'T00:00:00')-new Date().setHours(0,0,0,0))/864e5);
 const row=(ic,txt,b)=>`<li class="flex items-start gap-3"><i class="${ic} text-church-accent mt-1 w-4"></i><p class="${b?'font-semibold text-church-800 dark:text-white':'text-slate-600 dark:text-blue-100/80'}">${txt}</p></li>`;
-
 const statics=[...document.querySelectorAll('[data-i18n]')];
 statics.forEach(e=>e.dataset.idText=e.innerHTML);
 
 function render(){
-  document.documentElement.lang=lang;
-  document.title=t('title');
+  document.documentElement.lang=lang;document.title=t('title');
   statics.forEach(e=>{e.innerHTML=lang==='en'?EN[e.dataset.i18n]:e.dataset.idText});
   $('themeBtn').setAttribute('aria-label',t('theme'));
   $('mobile-menu-btn').setAttribute('aria-label',t('menu'));
-  if($('warn-close'))$('warn-close').setAttribute('aria-label',t('close'));
   $('langBtn').setAttribute('aria-label',t('lang'));
+  if($('warn-close'))$('warn-close').setAttribute('aria-label',t('close'));
+  $('errTxt').textContent=t(errKey);
   $('lid').className=lang==='id'?'text-church-accent':'opacity-60';
   $('len').className=lang==='en'?'text-church-accent':'opacity-60';
 
@@ -360,7 +337,7 @@ function render(){
    <h3 class="text-xl font-bold text-church-800 dark:text-white mb-3">${L(a[1])}</h3><p class="text-slate-600 dark:text-blue-100/80">${L(a[2])}</p></div>`).join('');
 
   $('jadwal-grid').innerHTML=JADWAL.map(j=>{const now=j.days.includes(today);return `<div class="glass glass-hover ${now?'ring-2 ring-church-accent':''} rounded-3xl overflow-hidden group">
-   <div class="h-40 bg-church-700 relative overflow-hidden"><img src="${j.img}" alt="${L(j.t)}" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+   <div class="h-40 bg-church-700 relative overflow-hidden"><img src="${j.img}" alt="${L(j.t)}" loading="lazy" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
    <div class="absolute inset-0 bg-gradient-to-t from-church-900/80 to-transparent"></div>
    ${now?`<span class="absolute top-3 right-3 bg-church-accent text-church-900 text-xs font-bold px-3 py-1 rounded-full">${t('today')}</span>`:''}
    <div class="absolute inset-0 flex items-center justify-center px-4 text-center"><h3 class="text-2xl font-serif font-bold text-white">${L(j.t)}</h3></div></div>
@@ -384,43 +361,26 @@ function render(){
       <a href="blog.html" class="text-church-500 dark:text-church-accent font-semibold hover:underline text-sm">${L(a.cta)} &rarr;</a>
     </div></div>`}).join('');
 
-  $('kontak-list').innerHTML=KONTAK.map(k=>`<div class="flex items-start gap-4"><div class="w-12 h-12 bg-church-800 dark:bg-church-accent text-church-accent dark:text-church-900 rounded-2xl flex items-center justify-center flex-shrink-0 text-lg shadow-lg"><i class="fa-solid ${k[0]}"></i></div>
-   <div><h4 class="text-lg font-bold text-church-800 dark:text-white">${L(k[1])}</h4><p class="text-slate-600 dark:text-blue-100/80">${L(k[2])}</p></div></div>`).join('');
+  $('kontak-list').innerHTML=KONTAK.map(k=>{const txt=L(k[2]);return `<div class="flex items-start gap-4"><div class="w-12 h-12 bg-church-800 dark:bg-church-accent text-church-accent dark:text-church-900 rounded-2xl flex items-center justify-center flex-shrink-0 text-lg shadow-lg"><i class="fa-solid ${k[0]}"></i></div>
+   <div class="min-w-0"><h4 class="text-lg font-bold text-church-800 dark:text-white">${L(k[1])}</h4><p class="text-slate-600 dark:text-blue-100/80 break-words">${k[3]?`<a href="${k[3]}" class="hover:underline">${txt}</a>`:txt}</p></div></div>`}).join('');
 
   const w=ACARA.find(a=>a.warn);
   if(w&&$('warn-text')){const dl=daysLeft(w.iso);
-    $('warn-text').textContent=`${L(w.label)}: ${L(w.judul).replace(/!$/,'')} (${w.tgl} ${L(w.bln)} ${w.thn}${dl>0?', '+dl+' '+t('left'):''}).`;}
+    $('warn-text').textContent=`${L(w.label)}: ${L(w.judul).replace(/!$/,'')} (${w.tgl} ${L(w.bln)} ${w.thn}${dl>0?', '+dl+' '+t('left'):''}).`}
   syncIcon();
 }
 
-$('langBtn').addEventListener('click',()=>{
-  lang=lang==='id'?'en':'id';
-  localStorage.setItem('lang',lang);
-  render();
-});
-
+/* ===== Bahasa, tema, banner ===== */
+$('langBtn').addEventListener('click',()=>{lang=lang==='id'?'en':'id';localStorage.setItem('lang',lang);render()});
 const root=document.documentElement;
 function syncIcon(){$('themeIcon').className='fa-solid '+(root.classList.contains('dark')?'fa-sun':'fa-moon')}
-$('themeBtn').addEventListener('click',()=>{
-  root.classList.toggle('dark');
-  localStorage.setItem('theme',root.classList.contains('dark')?'dark':'light');
-  syncIcon();
-});
-
-/* ===== Banner peringatan ===== */
-if(sessionStorage.getItem('warnClosed')){
-  $('topwarn')?.remove();
-  $('navbar').classList.replace('top-10','top-0');
-} else {
-  $('warn-close').addEventListener('click',() => {
-    sessionStorage.setItem('warnClosed','1');
-    $('topwarn').remove();
-    $('navbar').classList.replace('top-10','top-0');
-  });
-}
-
+$('themeBtn').addEventListener('click',()=>{root.classList.toggle('dark');localStorage.setItem('theme',root.classList.contains('dark')?'dark':'light');syncIcon()});
+const closeWarn=()=>{$('topwarn')?.remove();$('navbar').classList.replace('top-10','top-0')};
+if(sessionStorage.getItem('warnClosed'))closeWarn();
+else $('warn-close').addEventListener('click',()=>{sessionStorage.setItem('warnClosed','1');closeWarn()});
 render();
 
+/* ===== Navbar, menu, reveal ===== */
 addEventListener('scroll',()=>$('navbar').classList.toggle('shadow-xl',scrollY>50));
 const mm=$('mobile-menu');
 $('mobile-menu-btn').addEventListener('click',()=>mm.classList.toggle('open'));
@@ -430,14 +390,34 @@ const io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.
 els.forEach(e=>io.observe(e));
 setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('active')}),100);
 
+/* ============================================================
+   FORMULIR: terkirim langsung dari halaman (tanpa membuka aplikasi email)
+   ke CHURCH_EMAIL lewat EmailJS.
+   ============================================================ */
+function showErr(k){errKey=k;$('errTxt').textContent=t(k);$('formError').classList.remove('hidden');$('formSuccess').classList.add('hidden')}
 $('contactForm').addEventListener('submit',function(ev){
   ev.preventDefault();
   const b=$('submitBtn'),ok=$('formSuccess'),er=$('formError');
   ok.classList.add('hidden');er.classList.add('hidden');
+  if($('hp').value)return;                                   /* terisi = bot, abaikan */
+  const name=this.from_name.value.trim(),contact=this.user_contact.value.trim(),msg=this.message.value.trim();
+  const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact),isTel=/^\+?[\d\s().-]{8,}$/.test(contact);
+  if(!isMail&&!isTel)return showErr('bad');
+  if(Date.now()-(+localStorage.getItem('lastSent')||0)<30000)return showErr('wait');   /* jeda 30 detik */
   b.innerText=t('sending');b.disabled=true;
-  emailjs.sendForm('service_gbtne09','template_gmdtzjl',this).then(()=>{
-    ok.classList.remove('hidden');this.reset();setTimeout(()=>ok.classList.add('hidden'),5000);
-  },err=>{console.error('Detail Error EmailJS:',err);er.classList.remove('hidden')})
+  emailjs.send(EJS.service,EJS.template,{
+    to_email:CHURCH_EMAIL,                                   /* tujuan: email gereja yang sama dengan di bagian Kontak */
+    from_name:name,
+    user_contact:contact,
+    reply_to:isMail?contact:'',                              /* jika pengirim memakai email, gereja bisa langsung membalas */
+    message:msg,
+    sent_at:new Date().toLocaleString(lang==='en'?'en-GB':'id-ID'),
+    lang:lang.toUpperCase()
+  }).then(()=>{
+    localStorage.setItem('lastSent',Date.now());
+    ok.classList.remove('hidden');this.reset();
+    setTimeout(()=>ok.classList.add('hidden'),6000);
+  },err=>{console.error('Detail Error EmailJS:',err);showErr('err')})
   .finally(()=>{b.innerText=t('send');b.disabled=false});
 });
 </script>
