@@ -24,9 +24,48 @@ tailwind.config={darkMode:'class',theme:{extend:{
 .hero-bg{background:radial-gradient(50rem 24rem at 85% -10%,rgba(201,162,75,.2),transparent 60%),linear-gradient(180deg,#071429,#0B1F3F)}
 .grid-fade{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 80%);mask-image:linear-gradient(to bottom,#000,transparent 80%)}
 #mobile-menu{transition:max-height .3s ease,opacity .3s ease;max-height:0;opacity:0;overflow:hidden}
-#mobile-menu.open{max-height:360px;opacity:1}
+#mobile-menu.open{max-height:420px;opacity:1}
 :focus-visible{outline:3px solid #C9A24B;outline-offset:3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.animate-ping{animation:none}}
+
+/* ===== Glassmorphism (warna tetap memakai palet church) ===== */
+.bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:9999px;filter:blur(90px);opacity:.45}
+.dark .orb{opacity:.35}
+.orb-1{width:34rem;height:34rem;background:#1d4a8f;top:-8rem;left:-10rem}
+.orb-2{width:28rem;height:28rem;background:#C9A24B;top:35%;right:-8rem;opacity:.22}
+.dark .orb-2{opacity:.14}
+.orb-3{width:32rem;height:32rem;background:#5b86c9;bottom:-10rem;left:20%}
+.glass{
+  background:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 8px 32px rgba(15,42,82,.12),inset 0 1px 0 rgba(255,255,255,.75);
+}
+.dark .glass{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.glass-hover{transition:transform .3s ease,box-shadow .3s ease,background .3s ease}
+.glass-hover:hover{transform:translateY(-4px);background:rgba(255,255,255,.72);box-shadow:0 14px 40px rgba(15,42,82,.18),inset 0 1px 0 rgba(255,255,255,.85)}
+.dark .glass-hover:hover{background:rgba(255,255,255,.1);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.glass-nav{
+  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+  box-shadow:0 4px 30px rgba(0,0,0,.18),inset 0 -1px 0 rgba(255,255,255,.08);
+}
+.glass-input{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dark .glass-input{background:rgba(255,255,255,.05)}
+.glass-dlg{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.7)}
+.dark .glass-dlg{background:rgba(11,31,63,.8);border:1px solid rgba(255,255,255,.15)}
+dialog::backdrop{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass{background:rgba(255,255,255,.92)}
+  .dark .glass{background:rgba(15,42,82,.92)}
+  .glass-nav{background:rgba(7,20,41,.95)!important}
+  .glass-dlg{background:#fff}
+  .dark .glass-dlg{background:#0B1F3F}
+}
 
 /* Animasi Running Text */
 .marquee-container {
@@ -52,8 +91,11 @@ tailwind.config={darkMode:'class',theme:{extend:{
 </head>
 <body class="font-sans text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-church-900 antialiased selection:bg-church-accent selection:text-church-900 transition-colors duration-300">
 
+<!-- Latar bercahaya untuk efek kaca -->
+<div class="bg-orbs" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+
 <!-- Banner Peringatan Acara (Running Text) -->
-<div id="topwarn" role="alert" class="fixed top-0 inset-x-0 z-[60] bg-amber-400 text-church-900 text-sm h-10 flex items-center">
+<div id="topwarn" role="alert" class="fixed top-0 inset-x-0 z-[60] bg-amber-400/90 backdrop-blur-md text-church-900 text-sm h-10 flex items-center">
   <div class="w-full max-w-6xl mx-auto px-4 h-full relative flex items-center">
     <!-- Kontainer Teks Berjalan -->
     <div class="marquee-container h-full">
@@ -69,32 +111,36 @@ tailwind.config={darkMode:'class',theme:{extend:{
   </div>
 </div>
 
-<!-- Navbar (Diubah ke top-10 dan ditambahkan transition-all duration-300) -->
-<nav id="navbar" class="fixed w-full z-50 top-10 backdrop-blur-md bg-church-900/70 text-white border-b border-white/10 transition-all duration-300">
+<!-- Navbar (sama dengan index: kaca, tautan lengkap) -->
+<nav id="navbar" class="glass-nav fixed w-full z-50 top-10 bg-church-900/50 text-white border-b border-white/15 transition-all duration-300">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
-    <a href="index.html" class="font-serif text-lg sm:text-2xl font-bold flex items-center gap-2 sm:gap-3">
-      <img src="elgibborfix.jpeg" alt="Logo GPdI EL-GIBBOR" class="h-10 w-10 rounded-xl object-cover ring-2 ring-church-accent/70">
+    <a href="index.html" class="font-serif text-lg sm:text-2xl font-bold tracking-wide flex items-center gap-2 sm:gap-3">
+      <img src="elgibborfix.jpeg" alt="Logo GPdI EL-GIBBOR" class="h-10 w-10 rounded-xl object-cover ring-2 ring-church-accent/70 shadow-md hover:scale-105 transition-transform">
       <span>EL-GIBBOR <span class="text-church-accent">Family</span></span>
     </a>
-    <div class="hidden md:flex items-center gap-7 text-sm font-medium">
-      <a href="index.html" class="hover:text-church-accent" data-i18n="n_home">Beranda</a>
-      <a href="index.html#jadwal" class="hover:text-church-accent" data-i18n="n_sched">Jadwal Ibadah</a>
-      <a href="#acara" class="hover:text-church-accent" data-i18n="n_events">Acara</a>
-      <a href="#blog" class="text-church-accent" data-i18n="n_blog">Blog</a>
-      <a href="index.html#kontak" class="bg-church-accent text-church-900 px-5 py-2 rounded-full font-semibold hover:brightness-110" data-i18n="contact">Hubungi Kami</a>
+    <div class="hidden lg:flex items-center gap-6 text-sm">
+      <a href="index.html" class="hover:text-church-accent transition-colors font-medium" data-i18n="n_home">Beranda</a>
+      <a href="index.html#tentang" class="hover:text-church-accent transition-colors font-medium" data-i18n="n_about">Tentang</a>
+      <a href="index.html#jadwal" class="hover:text-church-accent transition-colors font-medium" data-i18n="n_sched">Jadwal Ibadah</a>
+      <a href="#acara" class="hover:text-church-accent transition-colors font-medium" data-i18n="n_events">Acara</a>
+      <a href="#blog" class="text-church-accent font-medium" data-i18n="n_blog">Blog</a>
+      <a href="index.html#pelayanan" class="hover:text-church-accent transition-colors font-medium" data-i18n="n_serv">Pelayanan</a>
+      <a href="index.html#kontak" class="bg-church-accent text-church-900 px-5 py-2 rounded-full hover:brightness-110 transition font-semibold" data-i18n="contact">Hubungi Kami</a>
     </div>
     <div class="flex items-center gap-2">
-      <button id="langBtn" class="h-10 px-3 rounded-full bg-white/10 hover:bg-white/20 flex items-center gap-1 text-xs font-bold"><i class="fa-solid fa-globe mr-1"></i><span id="lid">ID</span><span class="opacity-40">/</span><span id="len">EN</span></button>
-      <button id="themeBtn" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
-      <button id="menuBtn" class="md:hidden w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-bars"></i></button>
+      <button id="langBtn" class="h-10 px-3 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 flex items-center gap-1 text-xs font-bold transition"><i class="fa-solid fa-globe mr-1"></i><span id="lid">ID</span><span class="opacity-40">/</span><span id="len">EN</span></button>
+      <button id="themeBtn" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 flex items-center justify-center transition"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+      <button id="menuBtn" class="lg:hidden w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 flex items-center justify-center"><i class="fa-solid fa-bars"></i></button>
     </div>
   </div>
-  <div id="mobile-menu" class="md:hidden bg-church-900 border-t border-white/10">
-    <div class="px-4 py-3 flex flex-col">
-      <a href="index.html" class="px-3 py-2 rounded-lg hover:bg-white/10" data-i18n="n_home">Beranda</a>
-      <a href="index.html#jadwal" class="px-3 py-2 rounded-lg hover:bg-white/10" data-i18n="n_sched">Jadwal Ibadah</a>
-      <a href="#acara" class="px-3 py-2 rounded-lg hover:bg-white/10" data-i18n="n_events">Acara</a>
-      <a href="#blog" class="px-3 py-2 rounded-lg hover:bg-white/10" data-i18n="n_blog">Blog</a>
+  <div id="mobile-menu" class="lg:hidden bg-church-900/60 backdrop-blur-xl border-t border-white/10">
+    <div class="px-4 pt-2 pb-6 space-y-1 flex flex-col">
+      <a href="index.html" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_home">Beranda</a>
+      <a href="index.html#tentang" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_about">Tentang</a>
+      <a href="index.html#jadwal" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_sched">Jadwal Ibadah</a>
+      <a href="#acara" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_events">Acara</a>
+      <a href="#blog" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_blog">Blog</a>
+      <a href="index.html#pelayanan" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_serv">Pelayanan</a>
       <a href="index.html#kontak" class="px-3 py-2 rounded-lg font-semibold text-church-accent" data-i18n="contact">Hubungi Kami</a>
     </div>
   </div>
@@ -103,13 +149,15 @@ tailwind.config={darkMode:'class',theme:{extend:{
 <header class="relative hero-bg text-white pt-36 pb-20 overflow-hidden">
   <div class="absolute inset-0 grid-fade"></div>
   <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
-    <span class="inline-flex items-center gap-2 rounded-full border border-church-accent/50 bg-white/5 px-4 py-1.5 text-church-accent text-sm font-medium mb-5"><i class="fa-solid fa-newspaper"></i> Blog &amp; Acara</span>
-    <h1 class="text-4xl sm:text-6xl font-serif font-bold mb-4" data-i18n="h1">Kabar, Renungan &amp; Acara</h1>
-    <p class="text-lg text-blue-100/90 max-w-2xl font-light" data-i18n="hero_p">Ikuti kabar terbaru jemaat, renungan, dan seluruh jadwal acara EL-GIBBOR Family dalam satu tempat.</p>
+    <div class="rounded-[2rem] bg-white/5 backdrop-blur-xl border border-white/20 shadow-[0_8px_40px_rgba(0,0,0,.35),inset_0_1px_0_rgba(255,255,255,.2)] px-6 py-10 sm:px-12 sm:py-14">
+      <span class="inline-flex items-center gap-2 rounded-full border border-church-accent/50 bg-white/5 backdrop-blur px-4 py-1.5 text-church-accent text-sm font-medium mb-5"><i class="fa-solid fa-newspaper"></i> Blog &amp; Acara</span>
+      <h1 class="text-4xl sm:text-6xl font-serif font-bold mb-4" data-i18n="h1">Kabar, Renungan &amp; Acara</h1>
+      <p class="text-lg text-blue-100/90 max-w-2xl font-light" data-i18n="hero_p">Ikuti kabar terbaru jemaat, renungan, dan seluruh jadwal acara EL-GIBBOR Family dalam satu tempat.</p>
+    </div>
   </div>
 </header>
 
-<section id="acara" class="py-20 bg-white dark:bg-church-900 scroll-mt-16">
+<section id="acara" class="py-20 scroll-mt-16">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-3" data-i18n="ev_t">Kalender Acara</h2>
     <div class="w-20 h-1 bg-church-accent rounded-full mb-4"></div>
@@ -118,28 +166,28 @@ tailwind.config={darkMode:'class',theme:{extend:{
   </div>
 </section>
 
-<section id="blog" class="py-20 bg-slate-100 dark:bg-church-800 scroll-mt-16">
+<section id="blog" class="py-20 scroll-mt-16">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-3" data-i18n="bl_t">Artikel &amp; Berita</h2>
     <div class="w-20 h-1 bg-church-accent rounded-full mb-8"></div>
     <div class="flex flex-col md:flex-row gap-4 md:items-center justify-between mb-8">
       <div id="chips" class="flex flex-wrap gap-2" role="tablist"></div>
       <label class="relative md:w-72"><span class="sr-only">Search</span><i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-        <input id="q" type="search" class="w-full pl-11 pr-4 py-2.5 rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-church-900 text-slate-900 dark:text-white focus:ring-2 focus:ring-church-accent outline-none"></label>
+        <input id="q" type="search" class="glass-input w-full pl-11 pr-4 py-2.5 rounded-full border border-white/60 dark:border-white/15 text-slate-900 dark:text-white focus:ring-2 focus:ring-church-accent outline-none"></label>
     </div>
     <div id="posts" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     <p id="empty" class="hidden text-center py-10 text-slate-500 dark:text-blue-100/70" data-i18n="empty">Tidak ada artikel yang cocok.</p>
   </div>
 </section>
 
-<dialog id="dlg" class="rounded-3xl w-[92%] max-w-2xl p-0 bg-white dark:bg-church-900 text-slate-700 dark:text-slate-200 backdrop:bg-black/60 shadow-2xl">
+<dialog id="dlg" class="glass-dlg rounded-3xl w-[92%] max-w-2xl p-0 text-slate-700 dark:text-slate-200 shadow-2xl">
   <article class="p-7 sm:p-9 max-h-[85vh] overflow-y-auto">
-    <button id="dclose" class="float-right w-10 h-10 rounded-full bg-slate-100 dark:bg-church-800 hover:bg-slate-200 dark:hover:bg-church-700" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <button id="dclose" class="float-right w-10 h-10 rounded-full bg-white/50 dark:bg-white/10 ring-1 ring-white/50 dark:ring-white/10 hover:bg-white/80 dark:hover:bg-white/20" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
     <div id="dbody"></div>
   </article>
 </dialog>
 
-<footer class="bg-church-900 text-white py-10 border-t border-white/10">
+<footer class="bg-church-900/70 backdrop-blur-xl text-white py-10 border-t border-white/15">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-blue-200/70">
     <span>&copy; 2026 EL-GIBBOR Family. All rights reserved.</span>
     <a href="index.html" class="hover:text-white"><i class="fa-solid fa-arrow-left mr-2"></i><span data-i18n="back">Kembali ke beranda</span></a>
@@ -148,7 +196,7 @@ tailwind.config={darkMode:'class',theme:{extend:{
 
 <script>
 /* ===== TEKS STATIS: Indonesia dibaca dari HTML, Inggris di sini ===== */
-const EN={warnlbl:'Notice:',warnlink:'View events',n_home:'Home',n_sched:'Worship Schedule',n_events:'Events',n_blog:'Blog',contact:'Contact Us',
+const EN={warnlbl:'Notice:',warnlink:'View events',n_home:'Home',n_about:'About Us',n_sched:'Worship Schedule',n_events:'Events',n_blog:'Blog',n_serv:'Ministries',contact:'Contact Us',
  h1:'News, Devotionals &amp; Events',hero_p:'Follow the latest congregation news, devotionals, and the full schedule of EL-GIBBOR Family events in one place.',
  ev_t:'Events Calendar',ev_p:'Save the dates to your calendar so you never miss them.',bl_t:'Articles &amp; News',empty:'No matching articles.',back:'Back to home'};
 const D={title:['Blog & Acara - EL-GIBBOR Family','Blog & Events - EL-GIBBOR Family'],search:['Cari artikel...','Search articles...'],
@@ -205,11 +253,11 @@ function renderEvents(){
     const s=status(e),w=s.k==='warn',done=s.k==='done';
     const [y,m,dd]=e.iso?e.iso.split('-'):[0,0,0];
     const mon=e.iso?new Date(e.iso+'T00:00:00').toLocaleDateString(lang==='en'?'en-GB':'id-ID',{month:'short'}):'';
-    return `<div class="rounded-3xl overflow-hidden bg-slate-50 dark:bg-church-800 flex flex-col sm:flex-row ${w?'ring-2 ring-amber-400':'ring-1 ring-slate-200 dark:ring-white/10'} ${done?'opacity-60':''}">
-     <div class="sm:w-40 ${w?'bg-amber-400 text-church-900':'bg-church-800 dark:bg-church-700 text-white'} p-5 flex sm:flex-col items-center justify-center gap-2 text-center">
+    return `<div class="glass glass-hover rounded-3xl overflow-hidden flex flex-col sm:flex-row ${w?'ring-2 ring-amber-400':''} ${done?'opacity-60':''}">
+     <div class="sm:w-40 ${w?'bg-amber-400/90 text-church-900':'bg-church-800/85 dark:bg-church-700/80 text-white'} p-5 flex sm:flex-col items-center justify-center gap-2 text-center">
       ${e.iso?`<span class="uppercase font-semibold">${mon}</span><span class="text-5xl font-bold font-serif leading-none">${+dd}</span><span class="text-sm">${y}</span>`:`<i class="fa-regular fa-calendar text-4xl"></i>`}</div>
      <div class="p-6 flex-1">
-      <span class="inline-flex items-center gap-2 text-xs font-bold rounded-full px-3 py-1 mb-3 ${w?'bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300':done?'bg-slate-200 dark:bg-white/10':'bg-church-100 text-church-600 dark:bg-white/10 dark:text-blue-100'}" ${w?'role="status"':''}>
+      <span class="inline-flex items-center gap-2 text-xs font-bold rounded-full px-3 py-1 mb-3 ${w?'bg-amber-100/80 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300':done?'bg-slate-200/80 dark:bg-white/10':'bg-church-100/80 text-church-600 dark:bg-white/10 dark:text-blue-100'}" ${w?'role="status"':''}>
        ${w?`<span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span></span><i class="fa-solid fa-triangle-exclamation"></i> ${t('miss')} \u00b7 `:''}${s.txt}</span>
       <h3 class="text-xl font-bold text-church-800 dark:text-white mb-2">${L(e.t)}</h3>
       <p class="text-slate-600 dark:text-blue-100/80 mb-3">${L(e.d)}</p>
@@ -218,7 +266,7 @@ function renderEvents(){
        <span class="mx-2">\u00b7</span><i class="fa-solid fa-location-dot text-church-accent mr-1"></i>${L(e.place)}</p>
       <div class="flex flex-wrap gap-3 text-sm font-semibold">
        ${e.iso&&!done?`<button data-ics="${e.id}" class="px-4 py-2 rounded-full bg-church-800 text-white dark:bg-church-accent dark:text-church-900 hover:brightness-125"><i class="fa-regular fa-calendar-plus mr-2"></i>${t('cal')}</button>`:''}
-       <a href="6285250525600?text=${encodeURIComponent(L(e.t))}" target="_blank" rel="noopener" class="px-4 py-2 rounded-full ring-1 ring-church-500/40 text-church-500 dark:text-church-accent hover:bg-church-50 dark:hover:bg-white/10"><i class="fa-brands fa-whatsapp mr-2"></i>${t('ask')}</a>
+       <a href="https://wa.me/6285250525600?text=${encodeURIComponent(L(e.t))}" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-white/40 dark:bg-white/5 ring-1 ring-church-500/40 text-church-500 dark:text-church-accent hover:bg-church-50 dark:hover:bg-white/10"><i class="fa-brands fa-whatsapp mr-2"></i>${t('ask')}</a>
       </div></div></div>`}).join('');
   document.querySelectorAll('[data-ics]').forEach(b=>b.onclick=()=>ics(EVENTS.find(e=>e.id===b.dataset.ics)));
 }
@@ -229,12 +277,12 @@ function ics(e){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download=e.id+'.ics';a.click();
 }
 function renderPosts(){
-  $('chips').innerHTML=CATS.map(c=>`<button role="tab" aria-selected="${cat===c[0]}" data-c="${c[0]}" class="px-4 py-2 rounded-full text-sm font-semibold transition ${cat===c[0]?'bg-church-800 text-white dark:bg-church-accent dark:text-church-900':'bg-white dark:bg-church-900 ring-1 ring-slate-200 dark:ring-white/10 hover:ring-church-accent'}">${L(c[1])}</button>`).join('');
+  $('chips').innerHTML=CATS.map(c=>`<button role="tab" aria-selected="${cat===c[0]}" data-c="${c[0]}" class="px-4 py-2 rounded-full text-sm font-semibold transition ${cat===c[0]?'bg-church-800 text-white dark:bg-church-accent dark:text-church-900':'glass-input ring-1 ring-white/60 dark:ring-white/10 hover:ring-church-accent'}">${L(c[1])}</button>`).join('');
   document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderPosts()});
   const q=$('q').value.trim().toLowerCase();
   const list=POSTS.filter(p=>(cat==='all'||p.cat===cat)&&(L(p.t)+' '+L(p.x)).toLowerCase().includes(q)).sort((a,b)=>b.iso.localeCompare(a.iso));
   $('empty').classList.toggle('hidden',list.length>0);
-  $('posts').innerHTML=list.map(p=>`<article class="flex flex-col rounded-3xl bg-white dark:bg-church-900 ring-1 ring-slate-200 dark:ring-white/10 p-6 hover:-translate-y-1 hover:shadow-xl transition">
+  $('posts').innerHTML=list.map(p=>`<article class="glass glass-hover flex flex-col rounded-3xl p-6">
    <div class="flex items-center justify-between text-xs mb-4"><span class="font-bold uppercase tracking-wide text-church-500 dark:text-church-accent">${catName(p.cat)}</span><time class="text-slate-500 dark:text-blue-100/70">${fmt(p.iso)}</time></div>
    <h3 class="text-xl font-serif font-bold text-church-800 dark:text-white mb-3">${L(p.t)}</h3>
    <p class="text-slate-600 dark:text-blue-100/80 text-sm mb-5 flex-1">${L(p.x)}</p>
@@ -267,6 +315,7 @@ $('dclose').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('menuBtn').onclick=()=>$('mobile-menu').classList.toggle('open');
 document.querySelectorAll('#mobile-menu a').forEach(a=>a.onclick=()=>$('mobile-menu').classList.remove('open'));
+addEventListener('scroll',()=>$('navbar').classList.toggle('shadow-xl',scrollY>50));
 const noWarn=()=>{sessionStorage.setItem('warnClosed','1');$('topwarn').remove();$('navbar').classList.replace('top-10','top-0')};
 if(sessionStorage.getItem('warnClosed')){$('topwarn').remove();$('navbar').classList.replace('top-10','top-0')}else $('warn-close').onclick=noWarn;
 render();
