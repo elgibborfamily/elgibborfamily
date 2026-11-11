@@ -9,51 +9,62 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Terapkan tema sebelum halaman tampil -->
 <script>
 (function(){var t=localStorage.getItem('theme');
 if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');})();
 </script>
+
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config={darkMode:'class',theme:{extend:{
  fontFamily:{sans:['Inter','sans-serif'],serif:['Playfair Display','serif']},
- colors:{church:{50:'#eef3fb',100:'#d6e2f5',200:'#b0c7ea',300:'#86a7da',400:'#5b86c9',500:'#1d4a8f',600:'#13315F',700:'#0f2a52',800:'#0B1F3F',900:'#071429',accent:'#C9A24B'}}
+ colors:{church:{50:'#eef3fb',100:'#d6e2f5',200:'#b0c7ea',300:'#86a7da',400:'#5b86c9',500:'#1d4a8f',600:'#13315F',700:'#0f2a52',800:'#0B1F3F',900:'#071429',accent:'#FFD700'}}
 }}}
 </script>
+
 <style>
+:root {
+  --tick-h: 36px;
+  --nav-h: 64px;
+  --cyan: #5b86c9;
+  --blue: #1d4a8f;
+  --accent: #FFD700;
+  --text: #0f2a52;
+  --muted: #5b86c9;
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-bg-strong: rgba(255, 255, 255, 0.15);
+  --ticker-bg: rgba(7, 20, 41, 0.9);
+  --glow: 0 0 15px rgba(91, 134, 201, 0.4);
+}
+.dark {
+  --text: #ffffff;
+  --muted: #b0c7ea;
+  --ticker-bg: rgba(7, 20, 41, 0.95);
+}
+
 .hero-bg{background:radial-gradient(50rem 24rem at 85% -10%,rgba(201,162,75,.2),transparent 60%),linear-gradient(180deg,#071429,#0B1F3F)}
 .grid-fade{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 80%);mask-image:linear-gradient(to bottom,#000,transparent 80%)}
 #mobile-menu{transition:max-height .3s ease,opacity .3s ease;max-height:0;opacity:0;overflow:hidden}
 #mobile-menu.open{max-height:420px;opacity:1}
-:focus-visible{outline:3px solid #C9A24B;outline-offset:3px;border-radius:8px}
+:focus-visible{outline:3px solid #FFD700;outline-offset:3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.animate-ping{animation:none}}
 
-/* ===== Glassmorphism (warna tetap memakai palet church) ===== */
+/* ===== Glassmorphism ===== */
 .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .orb{position:absolute;border-radius:9999px;filter:blur(90px);opacity:.45}
 .dark .orb{opacity:.35}
 .orb-1{width:34rem;height:34rem;background:#1d4a8f;top:-8rem;left:-10rem}
-.orb-2{width:28rem;height:28rem;background:#C9A24B;top:35%;right:-8rem;opacity:.22}
+.orb-2{width:28rem;height:28rem;background:#FFD700;top:35%;right:-8rem;opacity:.22}
 .dark .orb-2{opacity:.14}
 .orb-3{width:32rem;height:32rem;background:#5b86c9;bottom:-10rem;left:20%}
-.glass{
-  background:rgba(255,255,255,.55);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
-  border:1px solid rgba(255,255,255,.65);
-  box-shadow:0 8px 32px rgba(15,42,82,.12),inset 0 1px 0 rgba(255,255,255,.75);
-}
-.dark .glass{
-  background:rgba(255,255,255,.06);
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);
-}
+.glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.65);box-shadow:0 8px 32px rgba(15,42,82,.12),inset 0 1px 0 rgba(255,255,255,.75)}
+.dark .glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
 .glass-hover{transition:transform .3s ease,box-shadow .3s ease,background .3s ease}
 .glass-hover:hover{transform:translateY(-4px);background:rgba(255,255,255,.72);box-shadow:0 14px 40px rgba(15,42,82,.18),inset 0 1px 0 rgba(255,255,255,.85)}
 .dark .glass-hover:hover{background:rgba(255,255,255,.1);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
-.glass-nav{
-  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
-  box-shadow:0 4px 30px rgba(0,0,0,.18),inset 0 -1px 0 rgba(255,255,255,.08);
-}
+.glass-nav{-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:0 4px 30px rgba(0,0,0,.18),inset 0 -1px 0 rgba(255,255,255,.08)}
 .glass-input{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .dark .glass-input{background:rgba(255,255,255,.05)}
 .glass-dlg{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.7)}
@@ -67,52 +78,69 @@ dialog::backdrop{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);bac
   .dark .glass-dlg{background:#0B1F3F}
 }
 
-/* Animasi Running Text */
-.marquee-container {
-  overflow: hidden;
-  white-space: nowrap;
-  flex: 1;
-  display: flex;
-  align-items: center;
+/* =====================================================
+   SCROLL PROGRESS & TEKS BERJALAN (TICKER)
+   ===================================================== */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1200;
+  background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 10px var(--cyan)}
+
+.ticker{
+  display:flex;align-items:center;height:var(--tick-h);overflow:hidden;
+  background:var(--ticker-bg);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--glass-border);font-size:.86rem;
+  transition:background .4s ease,border-color .4s ease;
 }
-.marquee-content {
-  display: inline-block;
-  padding-left: 100%;
-  animation: marquee 20s linear infinite;
+.ticker.closed{display:none}
+.ticker-label{
+  flex:none;display:flex;align-items:center;gap:8px;height:100%;padding:0 16px;
+  background:linear-gradient(135deg,var(--blue),#13315F);color:#fff;
+  font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:2
 }
-.marquee-content:hover {
-  animation-play-state: paused;
+.ticker-view{
+  flex:1;min-width:0;overflow:hidden;white-space:nowrap;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
 }
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-100%); }
+.ticker-track{display:flex;flex-wrap:nowrap;width:max-content;will-change:transform}
+.ticker-clock{font-variant-numeric:tabular-nums}
+.ticker-half{display:flex;flex:none;flex-wrap:nowrap}
+.ticker-item{display:inline-flex;align-items:center;flex:none;padding:0 22px;color:#fff;font-weight:500;white-space:nowrap}
+.ticker-item::after{
+  content:"";width:6px;height:6px;border-radius:50%;margin-left:44px;
+  background:var(--accent);box-shadow:0 0 8px var(--accent)
 }
+.ticker-close{
+  flex:none;height:100%;width:40px;cursor:pointer;background:none;border:none;color:var(--muted);
+  font-size:.9rem;transition:color .3s;position:relative;z-index:2
+}
+.ticker-close:hover{color:var(--accent)}
 </style>
 </head>
-<body class="font-sans text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-church-900 antialiased selection:bg-church-accent selection:text-church-900 transition-colors duration-300">
+<body class="bg-slate-50 text-slate-800 dark:bg-church-900 dark:text-slate-100 transition-colors duration-300">
 
 <!-- Latar bercahaya untuk efek kaca -->
 <div class="bg-orbs" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
 
-<!-- Banner Peringatan Acara (Running Text) -->
-<div id="topwarn" role="alert" class="fixed top-0 inset-x-0 z-[60] bg-amber-400/90 backdrop-blur-md text-church-900 text-sm h-10 flex items-center">
-  <div class="w-full max-w-6xl mx-auto px-4 h-full relative flex items-center">
-    <!-- Kontainer Teks Berjalan -->
-    <div class="marquee-container h-full">
-      <div class="marquee-content">
-        <i class="fa-solid fa-triangle-exclamation mr-2"></i>
-        <b data-i18n="warnlbl">Perhatian: Situs Web ini sedang dalam tahap pengembangan.</b> 
-        <span id="warn-text" class="mx-1"></span> 
-        <a href="#acara" class="underline font-semibold ml-1" data-i18n="warnlink">Lihat acara</a>
-      </div>
-    </div>
-    <!-- Tombol Tutup -->
-    <button id="warn-close" class="absolute right-4 bg-amber-400 pl-4 py-2 text-2xl leading-none z-10 flex items-center hover:text-church-700 transition-colors">&times;</button>
+<!-- Progress Bar -->
+<div id="progress"></div>
+
+<!-- Running Text (Ticker Banner Top) -->
+<div id="topwarn" class="ticker fixed top-0 left-0 w-full z-[1100]">
+  <div class="ticker-label">
+    <i class="fa-solid fa-bullhorn text-church-accent animate-pulse"></i>
+    <span data-i18n="ticker_title">INFO</span>
   </div>
+  <div class="ticker-view" id="tickerView">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+  <button id="warn-close" class="ticker-close" title="Tutup">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
 </div>
 
 <!-- Navbar (sama dengan index: kaca, tautan lengkap) -->
-<nav id="navbar" class="glass-nav fixed w-full z-50 top-10 bg-church-900/50 text-white border-b border-white/15 transition-all duration-300">
+<nav id="navbar" class="glass-nav fixed w-full z-50 top-9 bg-church-900/80 text-white border-b border-white/15 transition-all duration-300">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
     <a href="index.html" class="font-serif text-lg sm:text-2xl font-bold tracking-wide flex items-center gap-2 sm:gap-3">
       <img src="elgibborfix.jpeg" alt="Logo GPdI EL-GIBBOR" class="h-10 w-10 rounded-xl object-cover ring-2 ring-church-accent/70 shadow-md hover:scale-105 transition-transform">
@@ -133,7 +161,7 @@ dialog::backdrop{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);bac
       <button id="menuBtn" class="lg:hidden w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 flex items-center justify-center"><i class="fa-solid fa-bars"></i></button>
     </div>
   </div>
-  <div id="mobile-menu" class="lg:hidden bg-church-900/60 backdrop-blur-xl border-t border-white/10">
+  <div id="mobile-menu" class="lg:hidden bg-church-900/90 backdrop-blur-xl border-t border-white/10">
     <div class="px-4 pt-2 pb-6 space-y-1 flex flex-col">
       <a href="index.html" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_home">Beranda</a>
       <a href="index.html#tentang" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_about">Tentang</a>
@@ -157,7 +185,7 @@ dialog::backdrop{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);bac
   </div>
 </header>
 
-<section id="acara" class="py-20 scroll-mt-16">
+<section id="acara" class="py-20 scroll-mt-24">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-3" data-i18n="ev_t">Kalender Acara</h2>
     <div class="w-20 h-1 bg-church-accent rounded-full mb-4"></div>
@@ -166,7 +194,7 @@ dialog::backdrop{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);bac
   </div>
 </section>
 
-<section id="blog" class="py-20 scroll-mt-16">
+<section id="blog" class="py-20 scroll-mt-24">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-3" data-i18n="bl_t">Artikel &amp; Berita</h2>
     <div class="w-20 h-1 bg-church-accent rounded-full mb-8"></div>
@@ -196,7 +224,7 @@ dialog::backdrop{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);bac
 
 <script>
 /* ===== TEKS STATIS: Indonesia dibaca dari HTML, Inggris di sini ===== */
-const EN={warnlbl:'Notice:',warnlink:'View events',n_home:'Home',n_about:'About Us',n_sched:'Worship Schedule',n_events:'Events',n_blog:'Blog',n_serv:'Ministries',contact:'Contact Us',
+const EN={ticker_title:'ANNOUNCEMENT',n_home:'Home',n_about:'About',n_sched:'Worship Schedule',n_events:'Events',n_blog:'Blog',n_serv:'Ministries',contact:'Contact Us',
  h1:'News, Devotionals &amp; Events',hero_p:'Follow the latest congregation news, devotionals, and the full schedule of EL-GIBBOR Family events in one place.',
  ev_t:'Events Calendar',ev_p:'Save the dates to your calendar so you never miss them.',bl_t:'Articles &amp; News',empty:'No matching articles.',back:'Back to home'};
 const D={title:['Blog & Acara - EL-GIBBOR Family','Blog & Events - EL-GIBBOR Family'],search:['Cari artikel...','Search articles...'],
@@ -220,7 +248,7 @@ const POSTS=[
  {id:'p1',cat:'acara',iso:'2026-11-08',t:['Persiapan Ibadah Natal 2026','Preparing for the 2026 Christmas Service'],
   x:['Ibadah Natal EL-GIBBOR Family dijadwalkan pada 13 Desember 2026 dan terbuka untuk umum.','The EL-GIBBOR Family Christmas Service is scheduled for 13 December 2026 and is open to the public.'],
   b:[['Kami mengundang jemaat, keluarga, dan sahabat untuk merayakan Natal bersama di gereja.','We invite the congregation, families, and friends to celebrate Christmas together at the church.']]},
- 
+
  {id:'p2',cat:'renungan',iso:'2026-11-05',t:['Mengasihi Tuhan dan Sesama','Loving God and Our Neighbor'],
   x:['Renungan singkat tentang kasih sebagai dasar hidup bersama.','A short devotional on love as the foundation of life together.'],
   b:[['Perikop dalam Lukas 10:27 menegaskan dua hal yang tidak terpisahkan: mengasihi Tuhan dengan segenap hati dan mengasihi sesama seperti diri sendiri.','Luke 10:27 holds together two inseparable things: loving God with all our heart and loving our neighbor as ourselves.'],
@@ -232,8 +260,27 @@ const POSTS=[
      ['Ibadah Tengah Minggu setiap Rabu pukul 19.00 WITA. Kami senang menyambut Anda, datang sebagaimana adanya.','Midweek Service is every Wednesday at 19.00 WITA. We are glad to welcome you; come as you are.']]}
 ];
 
+/* ===== TICKER DATA (sama dengan index) ===== */
+const TICKER={
+  id:[
+    "Selamat Datang di GPdI EL-GIBBOR Family Muara Kaman",
+    "Ibadah Raya: Setiap Hari Minggu Pukul 09.00 WITA",
+    "Sekolah Minggu: Setiap Hari Minggu Pukul 10.00 WITA",
+    "Mari Rayakan Ibadah Natal bersama kami pada 13 Desember 2026",
+    "Tuhan Yesus Memberkati Kita Semua"
+  ],
+  en:[
+    "Welcome to GPdI EL-GIBBOR Family Muara Kaman",
+    "Main Worship Service: Every Sunday at 09.00 WITA",
+    "Sunday School: Every Sunday at 10.00 WITA",
+    "Come and celebrate Christmas Service with us on December 13, 2026",
+    "May God Bless Us All"
+  ]
+};
+
 /* ===== MESIN ===== */
 const $=id=>document.getElementById(id);
+const $$=(sel,ctx=document)=>ctx.querySelectorAll(sel);
 let lang=localStorage.getItem('lang')==='en'?'en':'id',cat='all';
 const I=()=>lang==='en'?1:0,L=x=>x[I()],t=k=>D[k][I()];
 const daysLeft=iso=>Math.ceil((new Date(iso+'T00:00:00')-new Date().setHours(0,0,0,0))/864e5);
@@ -301,11 +348,79 @@ function render(){
   $('q').placeholder=t('search');$('themeBtn').setAttribute('aria-label',t('theme'));$('langBtn').setAttribute('aria-label',t('lang'));
   if($('warn-close'))$('warn-close').setAttribute('aria-label',t('close'));
   $('lid').className=lang==='id'?'text-church-accent':'opacity-60';$('len').className=lang==='en'?'text-church-accent':'opacity-60';
-  renderEvents();renderPosts();
-  const w=EVENTS.find(e=>e.warn&&e.iso&&daysLeft(e.iso)>=0);
-  if(w&&$('warn-text')){const d=daysLeft(w.iso);$('warn-text').textContent=`${L(w.t)} \u2014 ${fmt(w.iso)}${d>0?' ('+d+' '+t('left')+')':''}.`}
+  renderEvents();renderPosts();renderTicker();
   syncIcon();
 }
+
+/* ============================================================
+   MESIN TEKS BERJALAN (sama dengan index)
+   ============================================================ */
+function clockText(){
+  const loc=lang==='id'?'id-ID':'en-GB';
+  return new Date().toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+}
+function autoItems(){
+  const now=new Date(),h=now.getHours(),loc=lang==='id'?'id-ID':'en-US';
+  const greet=lang==='id'?(h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam')
+                         :(h<12?'Good morning':h<18?'Good afternoon':'Good evening');
+  const dateStr=now.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  return [
+    {text:`${greet}! ${TICKER[lang][0]}`},
+    {text:dateStr+' \u2022 ',clock:true},
+    ...TICKER[lang].slice(1).map(x=>({text:x}))
+  ];
+}
+let tickX=0,tickHalf=0,tickPaused=false,tickLast=0;
+const TICK_SPEED=matchMedia('(prefers-reduced-motion: reduce)').matches?0:50;
+
+function renderTicker(){
+  const track=$('tickerTrack');
+  if(!track)return;
+  const items=autoItems();
+  const one=items.map(()=>`<span class="ticker-item"></span>`).join('');
+  const half=`<div class="ticker-half">${one}</div>`;
+  track.innerHTML=half+half;
+  $$('.ticker-item',track).forEach((el,i)=>{
+    const it=items[i%items.length];
+    el.innerHTML='';
+    if(it.clock){
+      el.appendChild(document.createTextNode(it.text));
+      const c=document.createElement('span');
+      c.className='ticker-clock font-mono text-church-accent ml-1 font-semibold';
+      c.textContent=clockText();
+      el.appendChild(c);
+    }else{
+      el.textContent=it.text;
+    }
+  });
+  tickHalf=track.scrollWidth/2;
+  if(tickHalf>0)tickX=tickX%tickHalf;else tickX=0;
+}
+function stepTicker(now){
+  if(!tickLast)tickLast=now;
+  const dt=(now-tickLast)/1000;
+  tickLast=now;
+  if(!tickPaused&&tickHalf>0){
+    tickX+=TICK_SPEED*dt;
+    if(tickX>=tickHalf)tickX-=tickHalf;
+    const track=$('tickerTrack');
+    if(track)track.style.transform=`translate3d(${-tickX}px,0,0)`;
+  }
+  const clocks=document.querySelectorAll('.ticker-clock');
+  if(clocks.length>0){
+    const ct=clockText();
+    clocks.forEach(c=>{if(c.textContent!==ct)c.textContent=ct});
+  }
+  requestAnimationFrame(stepTicker);
+}
+const tickView=$('tickerView');
+if(tickView){
+  tickView.addEventListener('mouseenter',()=>tickPaused=true);
+  tickView.addEventListener('mouseleave',()=>tickPaused=false);
+}
+requestAnimationFrame(stepTicker);
+
+/* ===== Tema, bahasa, banner ===== */
 const root=document.documentElement;
 function syncIcon(){$('themeIcon').className='fa-solid '+(root.classList.contains('dark')?'fa-sun':'fa-moon')}
 $('themeBtn').onclick=()=>{root.classList.toggle('dark');localStorage.setItem('theme',root.classList.contains('dark')?'dark':'light');syncIcon()};
@@ -315,9 +430,25 @@ $('dclose').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('menuBtn').onclick=()=>$('mobile-menu').classList.toggle('open');
 document.querySelectorAll('#mobile-menu a').forEach(a=>a.onclick=()=>$('mobile-menu').classList.remove('open'));
-addEventListener('scroll',()=>$('navbar').classList.toggle('shadow-xl',scrollY>50));
-const noWarn=()=>{sessionStorage.setItem('warnClosed','1');$('topwarn').remove();$('navbar').classList.replace('top-10','top-0')};
-if(sessionStorage.getItem('warnClosed')){$('topwarn').remove();$('navbar').classList.replace('top-10','top-0')}else $('warn-close').onclick=noWarn;
+
+/* Scroll: bayangan navbar + progress bar */
+addEventListener('scroll',()=>{
+  $('navbar').classList.toggle('shadow-xl',scrollY>50);
+  const h=document.documentElement.scrollHeight-innerHeight;
+  $('progress').style.width=(h>0?scrollY/h*100:0)+'%';
+});
+
+const closeWarn=()=>{
+  const topwarn=$('topwarn');
+  if(topwarn)topwarn.remove();
+  const navbar=$('navbar');
+  if(navbar){navbar.classList.remove('top-9');navbar.classList.add('top-0')}
+};
+if(sessionStorage.getItem('warnClosed')){closeWarn()}
+else{
+  const warnBtn=$('warn-close');
+  if(warnBtn)warnBtn.addEventListener('click',()=>{sessionStorage.setItem('warnClosed','1');closeWarn()});
+}
 render();
 </script>
 </body>
