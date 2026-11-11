@@ -313,7 +313,7 @@ function renderEvents(){
        <span class="mx-2">\u00b7</span><i class="fa-solid fa-location-dot text-church-accent mr-1"></i>${L(e.place)}</p>
       <div class="flex flex-wrap gap-3 text-sm font-semibold">
        ${e.iso&&!done?`<button data-ics="${e.id}" class="px-4 py-2 rounded-full bg-church-800 text-white dark:bg-church-accent dark:text-church-900 hover:brightness-125"><i class="fa-regular fa-calendar-plus mr-2"></i>${t('cal')}</button>`:''}
-       <a href="https://wa.me/62?text=${encodeURIComponent(L(e.t))}" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-white/40 dark:bg-white/5 ring-1 ring-church-500/40 text-church-500 dark:text-church-accent hover:bg-church-50 dark:hover:bg-white/10"><i class="fa-brands fa-whatsapp mr-2"></i>${t('ask')}</a>
+       <a href="https://wa.me/6285250525600?text=${encodeURIComponent(L(e.t))}" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-white/40 dark:bg-white/5 ring-1 ring-church-500/40 text-church-500 dark:text-church-accent hover:bg-church-50 dark:hover:bg-white/10"><i class="fa-brands fa-whatsapp mr-2"></i>${t('ask')}</a>
       </div></div></div>`}).join('');
   document.querySelectorAll('[data-ics]').forEach(b=>b.onclick=()=>ics(EVENTS.find(e=>e.id===b.dataset.ics)));
 }
@@ -371,13 +371,14 @@ function autoItems(){
   ];
 }
 let tickX=0,tickHalf=0,tickPaused=false,tickLast=0;
-const TICK_SPEED=matchMedia('(prefers-reduced-motion: reduce)').matches?0:50;
+const TICK_SPEED=50; /* piksel per detik, sama dengan index */
 
 function renderTicker(){
   const track=$('tickerTrack');
   if(!track)return;
   const items=autoItems();
-  const one=items.map(()=>`<span class="ticker-item"></span>`).join('');
+  const build=n=>{
+  const one=items.map(()=>`<span class="ticker-item"></span>`).join('').repeat(n);
   const half=`<div class="ticker-half">${one}</div>`;
   track.innerHTML=half+half;
   $$('.ticker-item',track).forEach((el,i)=>{
@@ -393,6 +394,10 @@ function renderTicker(){
       el.textContent=it.text;
     }
   });
+  };
+  build(1);
+  const w=track.scrollWidth/2,vw=$('tickerView').clientWidth;
+  if(w>0&&w<vw)build(Math.ceil(vw/w)+1);   /* layar lebar: ulangi isi supaya tidak ada celah kosong */
   tickHalf=track.scrollWidth/2;
   if(tickHalf>0)tickX=tickX%tickHalf;else tickX=0;
 }
@@ -419,6 +424,9 @@ if(tickView){
   tickView.addEventListener('mouseleave',()=>tickPaused=false);
 }
 requestAnimationFrame(stepTicker);
+let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(renderTicker,200)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(renderTicker);   /* ukur ulang setelah font Inter dimuat */
+document.addEventListener('visibilitychange',()=>{tickLast=0});                      /* hindari lompatan saat kembali ke tab */
 
 /* ===== Tema, bahasa, banner ===== */
 const root=document.documentElement;
