@@ -539,7 +539,7 @@ function renderEvents() {
 
           <div class="flex flex-wrap gap-2.5 text-xs font-bold uppercase tracking-wider">
             ${e.iso && !done ? `<button data-ics="${e.id}" class="px-4 py-2 rounded bg-zinc-950 text-white dark:bg-white dark:text-black hover:bg-church-accent hover:text-black dark:hover:bg-church-accent transition"><i class="fa-regular fa-calendar-plus mr-1.5"></i>${t('cal')}</button>` : ''}
-            <a href="https://wa.me/6285250525600?text=${encodeURIComponent(L(e.t))}" target="_blank" rel="noopener" class="px-4 py-2 rounded border border-zinc-300 dark:border-white/20 text-zinc-900 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black transition"><i class="fa-brands fa-whatsapp mr-1.5"></i>${t('ask')}</a>
+            <a href="https://wa.me/628?text=${encodeURIComponent(L(e.t))}" target="_blank" rel="noopener" class="px-4 py-2 rounded border border-zinc-300 dark:border-white/20 text-zinc-900 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black transition"><i class="fa-brands fa-whatsapp mr-1.5"></i>${t('ask')}</a>
           </div>
         </div>
       </div>
