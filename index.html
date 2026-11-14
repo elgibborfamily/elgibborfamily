@@ -8,136 +8,149 @@
 <link rel="icon" href="elgibborfix.jpeg" type="image/png" sizes="48x48">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-<!-- Terapkan tema sebelum halaman tampil -->
+<!-- Terapkan tema otomatis berdasarkan jam (18.00 - 05.59 = Gelap, 06.00 - 17.59 = Terang) -->
 <script>
 (function(){
-  var t=localStorage.getItem('theme');
-  if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');
+  var manual = sessionStorage.getItem('themeOverride');
+  var h = new Date().getHours();
+  var isNight = (h >= 18 || h < 6);
+  var isDark = manual ? (manual === 'dark') : isNight;
+  if (isDark) document.documentElement.classList.add('dark');
+  else document.documentElement.classList.remove('dark');
 })();
 </script>
 
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-tailwind.config={
-  darkMode:'class',
-  theme:{extend:{
-    fontFamily:{sans:['Inter','sans-serif'],serif:['Playfair Display','serif']},
-    colors:{church:{
-      50:'#eef3fb',100:'#d6e2f5',200:'#b0c7ea',300:'#86a7da',400:'#5b86c9',
-      500:'#1d4a8f',600:'#13315F',700:'#0f2a52',800:'#0B1F3F',900:'#071429',
-      accent:'#FFD700'
-    }}
-  }}
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'sans-serif']
+      },
+      colors: {
+        obsidian: {
+          950: '#0A0A0B',
+          900: '#121214',
+          850: '#161619',
+          800: '#1E1E22',
+          700: '#2A2A30'
+        },
+        canvas: {
+          light: '#E6E6E8',
+          soft: '#F5F5F7'
+        },
+        church: {
+          accent: '#FFD700'
+        }
+      }
+    }
+  }
 }
 </script>
 
 <style>
 :root {
-  --tick-h: 36px;
-  --nav-h: 64px;
-  --cyan: #5b86c9;
-  --blue: #1d4a8f;
+  --tick-h: 34px;
   --accent: #FFD700;
-  --text: #0f2a52;
-  --muted: #5b86c9;
-  --glass-border: rgba(255, 255, 255, 0.2);
-  --glass-bg-strong: rgba(255, 255, 255, 0.15);
-  --ticker-bg: rgba(7, 20, 41, 0.9);
-  --glow: 0 0 15px rgba(91, 134, 201, 0.4);
-}
-.dark {
-  --text: #ffffff;
-  --muted: #b0c7ea;
-  --ticker-bg: rgba(7, 20, 41, 0.95);
 }
 
-.reveal{opacity:0;transform:translateY(28px);transition:all .8s ease-out}
-.reveal.active{opacity:1;transform:none}
-#mobile-menu{transition:max-height .3s ease,opacity .3s ease;max-height:0;opacity:0;overflow:hidden}
-#mobile-menu.open{max-height:420px;opacity:1}
-.hero-bg{background:radial-gradient(60rem 30rem at 80% -10%,rgba(201,162,75,.18),transparent 60%),linear-gradient(180deg,rgba(7,20,41,.88),rgba(11,31,63,.78))}
-.grid-fade{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);mask-image:linear-gradient(to bottom,#000,transparent 75%)}
-:focus-visible{outline:3px solid #FFD700;outline-offset:3px;border-radius:8px}
+.reveal { opacity: 0; transform: translateY(22px); transition: all .7s cubic-bezier(.16,1,.3,1); }
+.reveal.active { opacity: 1; transform: none; }
 
-/* ===== Glassmorphism ===== */
-.bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.orb{position:absolute;border-radius:9999px;filter:blur(90px);opacity:.45}
-.dark .orb{opacity:.35}
-.orb-1{width:34rem;height:34rem;background:#1d4a8f;top:-8rem;left:-10rem}
-.orb-2{width:28rem;height:28rem;background:#FFD700;top:35%;right:-8rem;opacity:.22}
-.dark .orb-2{opacity:.14}
-.orb-3{width:32rem;height:32rem;background:#5b86c9;bottom:-10rem;left:20%}
-.glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.65);box-shadow:0 8px 32px rgba(15,42,82,.12),inset 0 1px 0 rgba(255,255,255,.75)}
-.dark .glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
-.glass-hover{transition:transform .3s ease,box-shadow .3s ease,background .3s ease}
-.glass-hover:hover{transform:translateY(-4px);background:rgba(255,255,255,.72);box-shadow:0 14px 40px rgba(15,42,82,.18),inset 0 1px 0 rgba(255,255,255,.85)}
-.dark .glass-hover:hover{background:rgba(255,255,255,.1);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
-.glass-nav{-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:0 4px 30px rgba(0,0,0,.18),inset 0 -1px 0 rgba(255,255,255,.08)}
-.glass-input{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.dark .glass-input{background:rgba(255,255,255,.05)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .glass{background:rgba(255,255,255,.92)}
-  .dark .glass{background:rgba(15,42,82,.92)}
-  .glass-nav{background:rgba(7,20,41,.95)!important}
+#mobile-menu { transition: max-height .3s ease, opacity .3s ease; max-height: 0; opacity: 0; overflow: hidden; }
+#mobile-menu.open { max-height: 460px; opacity: 1; }
+
+:focus-visible { outline: 2px solid #FFD700; outline-offset: 3px; border-radius: 6px; }
+
+/* Watermark Editorial Title */
+.watermark-box { position: relative; display: inline-flex; flex-direction: column; align-items: center; }
+.watermark-bg {
+  position: absolute;
+  top: -0.52em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.8rem, 8.5vw, 6.2rem);
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 0;
 }
 
-/* =====================================================
-   SCROLL PROGRESS & TEKS BERJALAN (TICKER)
-   ===================================================== */
-#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1200;
-  background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 10px var(--cyan)}
+/* Scroll Progress */
+#progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 1200;
+  background: linear-gradient(90deg, #18181b, #FFD700);
+}
+.dark #progress {
+  background: linear-gradient(90deg, #ffffff, #FFD700);
+}
 
-/* Ticker / Running Text */
-.ticker{
-  display:flex;align-items:center;height:var(--tick-h);overflow:hidden;
-  background:var(--ticker-bg);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--glass-border);font-size:.86rem;
-  transition:background .4s ease,border-color .4s ease;
+/* Running Ticker (Adaptif Tema Terang & Gelap) */
+.ticker {
+  display: flex; align-items: center; height: var(--tick-h); overflow: hidden;
+  background: #f4f4f5; border-bottom: 1px solid #e4e4e7;
+  font-size: .8rem; transition: background .3s ease, border-color .3s ease;
 }
-.ticker.closed{display:none}
-.ticker-label{
-  flex:none;display:flex;align-items:center;gap:8px;height:100%;padding:0 16px;
-  background:linear-gradient(135deg,var(--blue),#13315F);color:#fff;
-  font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:2
+.dark .ticker {
+  background: #0A0A0B; border-bottom: 1px solid rgba(255,255,255,.1);
 }
-.ticker-view{
-  flex:1;min-width:0;overflow:hidden;white-space:nowrap;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
-          mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+.ticker-label {
+  flex: none; display: flex; align-items: center; gap: 7px; height: 100%; padding: 0 14px;
+  background: #18181B; color: #FFD700; border-right: 1px solid rgba(255,255,255,.1);
+  font-weight: 700; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
 }
-.ticker-track{display:flex;flex-wrap:nowrap;width:max-content;will-change:transform}
-.ticker-clock{font-variant-numeric:tabular-nums}
-.ticker-half{display:flex;flex:none;flex-wrap:nowrap}
-.ticker-item{display:inline-flex;align-items:center;flex:none;padding:0 22px;color:#fff;font-weight:500;white-space:nowrap}
-.ticker-item::after{
-  content:"";width:6px;height:6px;border-radius:50%;margin-left:44px;
-  background:var(--accent);box-shadow:0 0 8px var(--accent)
+.ticker-view {
+  flex: 1; min-width: 0; overflow: hidden; white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
 }
-.ticker-close{
-  flex:none;height:100%;width:40px;cursor:pointer;background:none;border:none;color:var(--muted);
-  font-size:.9rem;transition:color .3s;position:relative;z-index:2
+.ticker-track { display: flex; flex-wrap: nowrap; width: max-content; will-change: transform; }
+.ticker-half { display: flex; flex: none; flex-wrap: nowrap; }
+.ticker-item { display: inline-flex; align-items: center; flex: none; padding: 0 20px; color: #18181b; font-weight: 600; }
+.dark .ticker-item { color: #e4e4e7; font-weight: 500; }
+.ticker-item::after {
+  content: ""; width: 5px; height: 5px; border-radius: 50%; margin-left: 40px;
+  background: #d97706;
 }
-.ticker-close:hover{color:var(--accent)}
+.dark .ticker-item::after { background: #FFD700; }
+.ticker-close {
+  flex: none; height: 100%; width: 38px; cursor: pointer; background: none; border: none;
+  color: #71717a; font-size: .85rem; transition: color .2s;
+}
+.ticker-close:hover { color: #18181b; }
+.dark .ticker-close { color: #a1a1aa; }
+.dark .ticker-close:hover { color: #FFD700; }
+
+/* Diagonal Architectural Side Accents */
+.diag-left { clip-path: polygon(0 0, 100% 18%, 100% 100%, 0 82%); }
+.diag-right { clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%); }
+
+/* Calendar Scrollbar */
+.cal-scroll::-webkit-scrollbar { height: 6px; }
+.cal-scroll::-webkit-scrollbar-track { background: #e4e4e7; }
+.dark .cal-scroll::-webkit-scrollbar-track { background: #121214; }
+.cal-scroll::-webkit-scrollbar-thumb { background: #a1a1aa; border-radius: 9999px; }
+.dark .cal-scroll::-webkit-scrollbar-thumb { background: #2A2A30; }
 </style>
 </head>
 
-<body class="bg-slate-50 text-slate-800 dark:bg-church-900 dark:text-slate-100 transition-colors duration-300">
-
-<!-- Background Orbs -->
-<div class="bg-orbs">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-</div>
+<body class="bg-white text-zinc-900 dark:bg-obsidian-950 dark:text-zinc-100 antialiased selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-300">
 
 <!-- Progress Bar -->
 <div id="progress"></div>
 
-<!-- Running Text (Ticker Banner Top) -->
+<!-- Running Ticker Banner -->
 <div id="topwarn" class="ticker fixed top-0 left-0 w-full z-[1100]">
   <div class="ticker-label">
     <i class="fa-solid fa-bullhorn text-church-accent animate-pulse"></i>
@@ -151,152 +164,278 @@ tailwind.config={
   </button>
 </div>
 
-<!-- Navigation Bar -->
-<nav id="navbar" class="glass-nav fixed w-full z-50 top-9 bg-church-900/80 text-white border-b border-white/15 transition-all duration-300">
+<!-- Top Navbar (Adaptif Tema Terang & Gelap) -->
+<nav id="navbar" class="fixed w-full z-50 top-[34px] bg-white/95 dark:bg-obsidian-900/95 backdrop-blur-md text-zinc-900 dark:text-white border-b border-zinc-200 dark:border-white/10 shadow-sm transition-colors duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
-    <a href="#beranda" class="font-serif text-lg sm:text-2xl font-bold tracking-wide flex items-center gap-2 sm:gap-3">
-      <img src="elgibborfix.jpeg" alt="Logo GPdI EL-GIBBOR" class="h-10 w-10 rounded-xl object-cover ring-2 ring-church-accent/70 shadow-md hover:scale-105 transition-transform">
-      <span>EL-GIBBOR <span class="text-church-accent">Family</span></span>
+    <!-- Brand Logo -->
+    <a href="#beranda" class="flex items-center gap-3 group">
+      <img src="elgibborfix.jpeg" alt="Logo GPdI EL-GIBBOR" class="h-9 w-9 rounded-md object-cover ring-1 ring-zinc-900/15 dark:ring-white/20 group-hover:scale-105 transition-transform">
+      <div class="leading-none">
+        <span class="font-display font-extrabold text-sm sm:text-base tracking-tight uppercase block text-zinc-950 dark:text-white">EL-GIBBOR</span>
+        <span class="text-[9px] font-bold tracking-[0.22em] uppercase text-zinc-500 dark:text-zinc-400">GPdI Family</span>
+      </div>
     </a>
-    <div class="hidden md:flex items-center gap-7 text-sm">
-      <a href="#beranda" class="hover:text-church-accent transition-colors font-medium" data-i18n="n_home">Beranda</a>
-      <a href="#tentang" class="hover:text-church-accent transition-colors font-medium" data-i18n="n_about">Tentang</a>
-      <a href="#jadwal" class="hover:text-church-accent transition-colors font-medium" data-i18n="n_sched">Jadwal Ibadah</a>
-      <a href="blog.html" class="hover:text-church-accent transition-colors font-medium" data-i18n="n_blog">Blog</a>
-      <a href="#pelayanan" class="hover:text-church-accent transition-colors font-medium" data-i18n="n_serv">Pelayanan</a>
-      <a href="#kontak" class="bg-church-accent text-church-900 px-5 py-2 rounded-full hover:brightness-110 transition font-semibold" data-i18n="contact">Hubungi Kami</a>
+
+    <!-- Micro Uppercase Links -->
+    <div class="hidden lg:flex items-center gap-6 text-[11px] font-bold tracking-[0.12em] uppercase text-zinc-600 dark:text-zinc-300">
+      <a href="#beranda" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_home">Beranda</a>
+      <a href="#acara-utama" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_events">Acara</a>
+      <a href="#kalender" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_cal">Kalender</a>
+      <a href="#jadwal-pelayanan" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_sched">Jadwal &amp; Pelayanan</a>
+      <a href="#tentang" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_about">Tentang</a>
+      <a href="blog.html" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_blog">Blog</a>
+      <a href="#kontak" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="contact">Hubungi Kami</a>
     </div>
+
+    <!-- Right Controls -->
     <div class="flex items-center gap-2">
-      <button id="langBtn" class="h-10 px-3 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 flex items-center gap-1 text-xs font-bold transition"><i class="fa-solid fa-globe mr-1"></i><span id="lid">ID</span><span class="opacity-40">/</span><span id="len">EN</span></button>
-      <button id="themeBtn" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 flex items-center justify-center transition"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
-      <button id="mobile-menu-btn" class="md:hidden w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 flex items-center justify-center"><i class="fa-solid fa-bars text-lg"></i></button>
+      <button id="langBtn" class="h-8 px-2.5 rounded border border-zinc-300 dark:border-white/15 bg-zinc-100 dark:bg-obsidian-800 hover:bg-zinc-200 dark:hover:bg-obsidian-700 text-[11px] font-extrabold tracking-wider text-zinc-900 dark:text-white transition flex items-center gap-1">
+        <span id="lid">ID</span><span class="opacity-40">/</span><span id="len">EN</span>
+      </button>
+      <button id="themeBtn" class="w-8 h-8 rounded border border-zinc-300 dark:border-white/15 bg-zinc-100 dark:bg-obsidian-800 hover:bg-zinc-200 dark:hover:bg-obsidian-700 text-zinc-900 dark:text-church-accent flex items-center justify-center text-xs transition" aria-label="Ganti tema">
+        <i id="themeIcon" class="fa-solid fa-moon"></i>
+      </button>
+      <button id="mobile-menu-btn" class="h-8 px-3 rounded bg-zinc-950 text-white dark:bg-white dark:text-black hover:opacity-90 text-[11px] font-bold uppercase tracking-[0.14em] flex items-center gap-2 transition">
+        <span data-i18n="menu_lbl">MENU</span> <i class="fa-solid fa-bars"></i>
+      </button>
     </div>
   </div>
-  <div id="mobile-menu" class="md:hidden bg-church-900/90 backdrop-blur-xl border-t border-white/10">
-    <div class="px-4 pt-2 pb-6 space-y-1 flex flex-col">
-      <a href="#beranda" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_home">Beranda</a>
-      <a href="#tentang" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_about">Tentang</a>
-      <a href="#jadwal" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_sched">Jadwal Ibadah</a>
-      <a href="blog.html" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_blog">Blog</a>
-      <a href="#pelayanan" class="px-3 py-2 rounded-lg font-medium hover:bg-white/10" data-i18n="n_serv">Pelayanan</a>
-      <a href="#kontak" class="px-3 py-2 rounded-lg font-semibold text-church-accent" data-i18n="contact">Hubungi Kami</a>
+
+  <!-- Collapsible Menu Drawer -->
+  <div id="mobile-menu" class="bg-white dark:bg-obsidian-900 border-t border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-zinc-100">
+    <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs font-bold uppercase tracking-widest">
+      <a href="#beranda" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_home">Beranda</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
+      <a href="#acara-utama" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_events">Acara Mendatang</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
+      <a href="#kalender" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_cal">Kalender Ibadah</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
+      <a href="#jadwal-pelayanan" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_sched">Jadwal &amp; Pelayanan</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
+      <a href="#tentang" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_about">Tentang Kami</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
+      <a href="blog.html" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_blog">Blog &amp; Berita</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
+      <a href="#kontak" class="sm:col-span-2 px-3.5 py-2.5 rounded bg-zinc-950 text-white dark:bg-white dark:text-black text-center hover:opacity-90" data-i18n="contact">Hubungi Kami</a>
     </div>
   </div>
 </nav>
 
-<!-- Hero Section -->
-<header id="beranda" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-16">
-  <img src="https://images.unsplash.com/photo-1579975096649-e773152b04cb?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0" alt="" class="absolute inset-0 w-full h-full object-cover">
-  <div class="absolute inset-0 hero-bg"></div>
-  <div class="absolute inset-0 grid-fade"></div>
-  <div class="relative z-10 text-center px-6 py-12 sm:px-12 sm:py-16 max-w-4xl mx-auto reveal rounded-[2rem] bg-white/5 backdrop-blur-xl border border-white/20 shadow-[0_8px_40px_rgba(0,0,0,.35),inset_0_1px_0_rgba(255,255,255,.2)]">
-    <span class="inline-flex items-center gap-2 rounded-full border border-church-accent/50 bg-white/5 backdrop-blur px-4 py-1.5 text-church-accent text-sm font-medium mb-6"><i class="fa-solid fa-cross"></i> GPdI EL-GIBBOR Family</span>
-    <h1 class="text-4xl sm:text-5xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight" data-i18n="h1">Selamat Datang di <br class="hidden sm:block">EL-GIBBOR Family</h1>
-    <p class="text-lg sm:text-xl text-blue-100/90 mb-10 max-w-2xl mx-auto font-light" data-i18n="hero_p">Kami adalah Gereja yang mengasihi Tuhan, mengasihi sesama, dan melayani dunia dengan penuh sukacita. Mari bertumbuh bersama kami.</p>
-    <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      <a href="#jadwal" class="bg-church-accent text-church-900 px-8 py-3.5 rounded-full font-semibold hover:brightness-110 hover:-translate-y-1 transition-all shadow-lg shadow-black/30" data-i18n="btn1">Lihat Jadwal Ibadah</a>
-      <a href="blog.html" class="bg-church-accent text-church-900 px-8 py-3.5 rounded-full font-semibold hover:brightness-110 hover:-translate-y-1 transition-all shadow-lg shadow-black/30" data-i18n="btn_blog">Blog &amp; Acara</a>
-      <a href="#tentang" class="border border-white/60 bg-white/5 backdrop-blur text-white px-8 py-3.5 rounded-full font-medium hover:bg-white hover:text-church-800 transition-all" data-i18n="btn2">Kenali Kami Lebih Dekat</a>
+<!-- HERO SECTION -->
+<header id="beranda" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 bg-zinc-950 dark:bg-obsidian-950 text-white overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1579975096649-e773152b04cb?q=80&w=1400&auto=format&fit=crop" alt="Ibadah GPdI EL-GIBBOR Family" class="absolute inset-0 w-full h-full object-cover opacity-35">
+  <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/75 via-zinc-950/60 to-white dark:to-obsidian-950"></div>
+
+  <!-- Diagonal Architectural Side Strips -->
+  <div class="hidden md:block absolute left-0 top-1/4 w-3.5 h-48 bg-zinc-900 dark:bg-white diag-left opacity-95"></div>
+  <div class="hidden md:block absolute right-0 top-1/4 w-3.5 h-48 bg-zinc-900 dark:bg-white diag-right opacity-95"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center reveal">
+    <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-zinc-200 mb-4 drop-shadow">
+      GPdI EL-GIBBOR FAMILY • MUARA KAMAN
+    </p>
+    <h1 class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight leading-[1.06] mb-5 text-white drop-shadow-sm" data-i18n="h1">
+      ADA APA DI <br>EL-GIBBOR FAMILY
+    </h1>
+    <p class="text-[11px] sm:text-xs md:text-sm font-bold uppercase tracking-[0.16em] text-zinc-200 max-w-2xl mx-auto mb-9 leading-relaxed drop-shadow-sm" data-i18n="hero_p">
+      RENCANAKAN BULAN IBADAH, PELAYANAN, DAN PERTUMBUHAN ROHANI ANDA BERSAMA KAMI.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a href="#jadwal-pelayanan" class="px-7 py-2.5 rounded border border-white/70 bg-black/50 hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-[0.14em] transition-all" data-i18n="btn1">
+        Lihat Jadwal Ibadah
+      </a>
+      <a href="blog.html" class="px-7 py-2.5 rounded border border-white/30 bg-white/15 backdrop-blur hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-[0.14em] transition-all" data-i18n="btn_blog">
+        Blog &amp; Acara
+      </a>
+      <a href="#kontak" class="px-7 py-2.5 rounded bg-white text-black hover:bg-church-accent text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-md" data-i18n="btn2">
+        Hubungi Kami
+      </a>
     </div>
   </div>
 </header>
 
-<!-- Tentang Section -->
-<section id="tentang" class="py-24">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
-    <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4" data-i18n="n_about_t">Tentang Kami</h2>
-    <div class="w-20 h-1 bg-church-accent mx-auto rounded-full mb-10"></div>
-    <p class="text-lg text-slate-600 dark:text-blue-100/80 max-w-3xl mx-auto mb-14" data-i18n="about_p">EL-GIBBOR Family hadir sebagai tempat keluarga dan pertumbuhan rohani bagi setiap generasi. Kami percaya bahwa setiap orang berharga di mata Tuhan dan memiliki tujuan yang mulia.</p>
+<!-- SECTION 1: FEATURED EVENTS SPOTLIGHT -->
+<section id="acara-utama" class="py-20 bg-white text-zinc-950 dark:bg-obsidian-950 dark:text-white transition-colors duration-300">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+    <div class="text-center mb-12">
+      <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight" data-i18n="ev_t">
+        ACARA MENDATANG
+      </h2>
+      <p class="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm mt-3 max-w-xl mx-auto" data-i18n="ev_sub">
+        Jangan lewatkan momen ibadah spesial yang dirancang untuk menumbuhkan iman dan kebersamaan keluarga Anda.
+      </p>
+    </div>
+
+    <div id="featured-spotlight"></div>
+  </div>
+</section>
+
+<!-- SECTION 2: EVENT CALENDAR -->
+<section id="kalender" class="py-20 bg-white text-zinc-950 dark:bg-obsidian-950 dark:text-white relative transition-colors duration-300">
+  <div class="hidden md:block absolute left-0 bottom-16 w-3 h-40 bg-zinc-950 dark:bg-white diag-left opacity-90"></div>
+  <div class="hidden md:block absolute right-0 bottom-16 w-3 h-40 bg-zinc-950 dark:bg-white diag-right opacity-90"></div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal">
+    <div class="text-center mb-10">
+      <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight" data-i18n="cal_t">
+        KALENDER IBADAH
+      </h2>
+      <p class="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm mt-3 max-w-xl mx-auto" data-i18n="cal_sub">
+        Telusuri jadwal ibadah dan kegiatan gereja berdasarkan tanggal yang sesuai dengan waktu Anda.
+      </p>
+
+      <!-- Category Legend Pill Bar -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-7 px-5 py-2.5 rounded-lg bg-zinc-100 dark:bg-obsidian-900 border border-zinc-200 dark:border-white/10 text-[11px] font-semibold text-zinc-700 dark:text-zinc-300">
+        <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 dark:bg-emerald-400"></span><span data-i18n="cat_worship">Ibadah Raya</span></span>
+        <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sky-500 dark:bg-sky-400"></span><span data-i18n="cat_kids">Sekolah Minggu &amp; Pemuda</span></span>
+        <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500 dark:bg-indigo-400"></span><span data-i18n="cat_midweek">Tengah Minggu</span></span>
+        <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 dark:bg-amber-400"></span><span data-i18n="cat_prayer">Doa &amp; Pelayanan</span></span>
+        <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span><span data-i18n="cat_special">Acara Spesial</span></span>
+      </div>
+    </div>
+
+    <!-- Monthly Calendar Box -->
+    <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-300 dark:border-white/15 shadow-xl dark:shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 bg-zinc-100 dark:bg-obsidian-850 border-b border-zinc-200 dark:border-white/10">
+        <button id="prevMonth" class="w-8 h-8 rounded-full border border-zinc-300 dark:border-white/15 hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black flex items-center justify-center transition" aria-label="Bulan Sebelumnya">
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+        </button>
+        <h3 id="calMonthTitle" class="font-display font-extrabold text-sm sm:text-base uppercase tracking-[0.18em] text-zinc-950 dark:text-white">NOVEMBER 2026</h3>
+        <button id="nextMonth" class="w-8 h-8 rounded-full border border-zinc-300 dark:border-white/15 hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black flex items-center justify-center transition" aria-label="Bulan Berikutnya">
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+      </div>
+
+      <div class="overflow-x-auto cal-scroll">
+        <div class="min-w-[740px]">
+          <div class="grid grid-cols-7 bg-zinc-900 text-white dark:bg-zinc-200 dark:text-zinc-950 text-[11px] font-bold tracking-wider text-center py-2.5" id="calWeekdays"></div>
+          <div class="grid grid-cols-7 divide-x divide-y divide-zinc-200 dark:divide-white/10 bg-white dark:bg-obsidian-900" id="calDaysGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: CONTRAST BLOCK ("ATTEND / JADWAL & PELAYANAN") -->
+<section id="jadwal-pelayanan" class="py-24 bg-canvas-light dark:bg-canvas-light text-zinc-950 transition-colors duration-300">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal">
+    <div class="text-center mb-10">
+      <div class="watermark-box">
+        <span class="watermark-bg text-black/[0.06]" aria-hidden="true">ATTEND</span>
+        <h2 class="relative z-10 font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight text-zinc-950" data-i18n="sched_t">
+          JADWAL &amp; PELAYANAN
+        </h2>
+      </div>
+      <p class="text-zinc-600 text-xs sm:text-sm mt-3 max-w-xl mx-auto" data-i18n="sched_p">
+        Telusuri berdasarkan kategori untuk menemukan jadwal ibadah atau komunitas pelayanan yang tepat bagi Anda.
+      </p>
+
+      <!-- Filter Pills -->
+      <div id="filter-tabs" class="flex flex-wrap items-center justify-center gap-2 mt-8"></div>
+    </div>
+
+    <!-- 3-Column Cards Grid -->
+    <div id="filtered-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </div>
+</section>
+
+<!-- SECTION 4: TENTANG KAMI ("REACH US / VISI, MISI & NILAI") -->
+<section id="tentang" class="py-24 bg-white text-zinc-950 dark:bg-obsidian-950 dark:text-white transition-colors duration-300">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal">
+    <div class="text-center mb-14">
+      <div class="watermark-box">
+        <span class="watermark-bg text-black/[0.05] dark:text-white/[0.04]" aria-hidden="true">REACH US</span>
+        <h2 class="relative z-10 font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight" data-i18n="n_about_t">
+          TENTANG EL-GIBBOR
+        </h2>
+      </div>
+      <p class="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm mt-3 max-w-2xl mx-auto" data-i18n="about_p">
+        EL-GIBBOR Family hadir sebagai tempat keluarga dan pertumbuhan rohani bagi setiap generasi. Kami percaya setiap orang berharga di mata Tuhan.
+      </p>
+    </div>
+
+    <!-- 3 Cards with Top-Left Circular Icon Badge -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="about"></div>
   </div>
 </section>
 
-<!-- Jadwal Ibadah Section -->
-<section id="jadwal" class="py-24">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+<!-- SECTION 5: KONTAK & PERMOHONAN DOA -->
+<section id="kontak" class="py-24 bg-canvas-soft text-zinc-950 dark:bg-obsidian-900 dark:text-white border-t border-zinc-200 dark:border-white/10 transition-colors duration-300">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal">
     <div class="text-center mb-14">
-      <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4" data-i18n="n_sched">Jadwal Ibadah</h2>
-      <div class="w-20 h-1 bg-church-accent mx-auto rounded-full mb-6"></div>
-      <p class="text-lg text-slate-600 dark:text-blue-100/80 max-w-2xl mx-auto" data-i18n="sched_p">Kami menantikan kehadiran Anda untuk beribadah bersama memuji dan memuliakan nama Tuhan.</p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="jadwal-grid"></div>
-  </div>
-</section>
-
-<!-- Pelayanan Section -->
-<section id="pelayanan" class="py-24">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
-    <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4" data-i18n="serv_t">Pelayanan &amp; Komunitas</h2>
-    <div class="w-20 h-1 bg-church-accent mx-auto rounded-full mb-12"></div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="pel-grid"></div>
-  </div>
-</section>
-
-<!-- Acara Section -->
-<section id="acara" class="py-24">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
-      <div>
-        <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4" data-i18n="ev_t">Acara Mendatang</h2>
-        <div class="w-20 h-1 bg-church-accent rounded-full"></div>
+      <div class="watermark-box">
+        <span class="watermark-bg text-black/[0.05] dark:text-white/[0.04]" aria-hidden="true">CONNECT</span>
+        <h2 class="relative z-10 font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight" data-i18n="contact_t">
+          HUBUNGI KAMI
+        </h2>
       </div>
-      <a href="blog.html" class="text-church-500 dark:text-church-accent font-medium hover:underline flex items-center gap-2"><span data-i18n="all">Lihat Semua Acara</span> <i class="fa-solid fa-arrow-right"></i></a>
+      <p class="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm mt-3 max-w-xl mx-auto" data-i18n="c_p">
+        Apakah Anda memiliki pertanyaan, butuh dukungan doa, atau ingin bergabung dengan pelayanan kami? Silakan hubungi kami.
+      </p>
     </div>
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="event-grid"></div>
-  </div>
-</section>
 
-<!-- Kontak Section -->
-<section id="kontak" class="py-24">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-14">
-      <div>
-        <h2 class="text-3xl md:text-4xl font-serif font-bold text-church-800 dark:text-white mb-4" data-i18n="contact_t">Hubungi Kami</h2>
-        <div class="w-20 h-1 bg-church-accent rounded-full mb-8"></div>
-        <p class="text-slate-600 dark:text-blue-100/80 mb-8" data-i18n="c_p">Kami ingin mendengar dari Anda. Apakah Anda memiliki pertanyaan, butuh dukungan doa, atau ingin bergabung dengan pelayanan kami? Silakan hubungi kami.</p>
-        <div class="space-y-6" id="kontak-list"></div>
-        <div class="mt-10 flex gap-3">
-          <a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp" class="glass w-11 h-11 text-church-600 dark:text-blue-100 rounded-full flex items-center justify-center hover:bg-church-800 hover:text-white dark:hover:bg-church-accent dark:hover:text-church-900 transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
-          <a href="#" aria-label="YouTube" class="glass w-11 h-11 text-church-600 dark:text-blue-100 rounded-full flex items-center justify-center hover:bg-church-800 hover:text-white dark:hover:bg-church-accent dark:hover:text-church-900 transition-colors"><i class="fa-brands fa-youtube"></i></a>
-          <a href="#" aria-label="Facebook" class="glass w-11 h-11 text-church-600 dark:text-blue-100 rounded-full flex items-center justify-center hover:bg-church-800 hover:text-white dark:hover:bg-church-accent dark:hover:text-church-900 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Contact Details -->
+      <div class="lg:col-span-5 space-y-4">
+        <div id="kontak-list" class="space-y-4"></div>
+
+        <div class="pt-3 flex items-center gap-3">
+          <a href="https://wa.me/6285250525600" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-lg bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black flex items-center justify-center transition">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+          <a href="#" aria-label="YouTube" class="w-10 h-10 rounded-lg bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black flex items-center justify-center transition">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-lg bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black flex items-center justify-center transition">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
         </div>
       </div>
-      <div class="glass p-8 rounded-3xl">
-        <h3 class="text-2xl font-bold text-church-800 dark:text-white mb-6" data-i18n="form_t">Kirim Pesan atau Permohonan Doa</h3>
+
+      <!-- Prayer & Message Form -->
+      <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 p-6 sm:p-8 shadow-lg dark:shadow-xl">
+        <h3 class="font-display font-bold text-base sm:text-lg uppercase tracking-wide text-zinc-950 dark:text-white mb-6" data-i18n="form_t">
+          Kirim Pesan atau Permohonan Doa
+        </h3>
         <form id="contactForm" class="space-y-4" novalidate>
           <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] w-px h-px opacity-0">
-          <div>
-            <label for="name" class="block text-sm font-medium mb-1" data-i18n="f_name">Nama Lengkap</label>
-            <input type="text" id="name" name="from_name" required maxlength="100" autocomplete="name" class="glass-input w-full px-4 py-3 rounded-xl border border-white/60 dark:border-white/15 text-slate-900 dark:text-white focus:ring-2 focus:ring-church-accent outline-none">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="name" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5" data-i18n="f_name">Nama Lengkap</label>
+              <input type="text" id="name" name="from_name" required maxlength="100" autocomplete="name" class="w-full px-4 py-3 rounded-lg bg-zinc-50 dark:bg-obsidian-900 border border-zinc-300 dark:border-white/15 text-zinc-900 dark:text-white text-sm focus:border-zinc-950 dark:focus:border-white outline-none transition">
+            </div>
+            <div>
+              <label for="email" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5" data-i18n="f_contact">Email atau No. HP</label>
+              <input type="text" id="email" name="user_contact" required maxlength="100" class="w-full px-4 py-3 rounded-lg bg-zinc-50 dark:bg-obsidian-900 border border-zinc-300 dark:border-white/15 text-zinc-900 dark:text-white text-sm focus:border-zinc-950 dark:focus:border-white outline-none transition">
+            </div>
           </div>
           <div>
-            <label for="email" class="block text-sm font-medium mb-1" data-i18n="f_contact">Email atau No. HP</label>
-            <input type="text" id="email" name="user_contact" required maxlength="100" class="glass-input w-full px-4 py-3 rounded-xl border border-white/60 dark:border-white/15 text-slate-900 dark:text-white focus:ring-2 focus:ring-church-accent outline-none">
+            <label for="message" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5" data-i18n="f_msg">Pesan / Pokok Doa</label>
+            <textarea id="message" name="message" rows="4" required maxlength="2000" class="w-full px-4 py-3 rounded-lg bg-zinc-50 dark:bg-obsidian-900 border border-zinc-300 dark:border-white/15 text-zinc-900 dark:text-white text-sm focus:border-zinc-950 dark:focus:border-white outline-none transition"></textarea>
           </div>
-          <div>
-            <label for="message" class="block text-sm font-medium mb-1" data-i18n="f_msg">Pesan / Pokok Doa</label>
-            <textarea id="message" name="message" rows="4" required maxlength="2000" class="glass-input w-full px-4 py-3 rounded-xl border border-white/60 dark:border-white/15 text-slate-900 dark:text-white focus:ring-2 focus:ring-church-accent outline-none"></textarea>
-          </div>
-          <button type="submit" id="submitBtn" class="w-full bg-church-800 text-white dark:bg-church-accent dark:text-church-900 font-bold py-3 px-4 rounded-xl hover:brightness-125 transition shadow-md disabled:opacity-60 disabled:cursor-wait" data-i18n="send">Kirim Pesan</button>
+          <button type="submit" id="submitBtn" class="w-full bg-zinc-950 text-white dark:bg-white dark:text-black font-display font-extrabold text-xs uppercase tracking-[0.14em] py-3.5 px-6 rounded-lg hover:bg-church-accent hover:text-black dark:hover:bg-church-accent transition disabled:opacity-60 disabled:cursor-wait" data-i18n="send">
+            Kirim Pesan
+          </button>
         </form>
-        <div id="formSuccess" role="status" class="hidden mt-4 p-4 bg-green-50/80 dark:bg-green-900/30 backdrop-blur text-green-700 dark:text-green-400 rounded-xl border border-green-200 dark:border-green-800 flex items-center gap-3"><i class="fa-solid fa-circle-check text-xl"></i><p data-i18n="ok">Terima kasih! Pesan Anda telah kami terima.</p></div>
-        <div id="formError" role="alert" class="hidden mt-4 p-4 bg-red-50/80 dark:bg-red-900/30 backdrop-blur text-red-700 dark:text-red-400 rounded-xl border border-red-200 dark:border-red-800 flex items-center gap-3"><i class="fa-solid fa-circle-xmark text-xl"></i><p id="errTxt"></p></div>
+        <div id="formSuccess" role="status" class="hidden mt-4 p-4 bg-emerald-50 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 rounded-lg border border-emerald-200 dark:border-emerald-700/50 flex items-center gap-3 text-sm">
+          <i class="fa-solid fa-circle-check text-lg"></i><p data-i18n="ok">Terima kasih! Pesan Anda telah kami terima.</p>
+        </div>
+        <div id="formError" role="alert" class="hidden mt-4 p-4 bg-rose-50 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 rounded-lg border border-rose-200 dark:border-rose-700/50 flex items-center gap-3 text-sm">
+          <i class="fa-solid fa-circle-xmark text-lg"></i><p id="errTxt"></p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Footer -->
-<footer class="bg-church-900/70 backdrop-blur-xl text-white py-12 border-t border-white/15">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-    <div class="flex items-center gap-2">
-      <img src="elgibborfix.jpeg" alt="Logo EL-GIBBOR" class="h-11 w-11 rounded-xl object-cover ring-2 ring-church-accent/70 shadow-md hover:scale-105 transition-transform">
-      <span class="font-serif text-xl font-bold">EL-GIBBOR <span class="text-church-accent">Family</span></span>
+<!-- FOOTER -->
+<footer class="bg-white text-zinc-600 dark:bg-obsidian-950 dark:text-zinc-400 py-12 border-t border-zinc-200 dark:border-white/10 transition-colors duration-300">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+    <div class="flex items-center gap-3">
+      <img src="elgibborfix.jpeg" alt="Logo EL-GIBBOR" class="h-10 w-10 rounded-lg object-cover ring-1 ring-zinc-300 dark:ring-white/20">
+      <div>
+        <span class="font-display font-extrabold text-zinc-950 dark:text-white tracking-tight uppercase block">EL-GIBBOR <span class="text-amber-600 dark:text-church-accent">Family</span></span>
+        <span class="text-xs text-zinc-500" data-i18n="foot_loc">Muara Kaman Ilir, Kalimantan Timur</span>
+      </div>
     </div>
-    <div class="text-blue-200/70 text-sm text-center md:text-left" data-i18n="copy">&copy; 2026 EL-GIBBOR Family. All rights reserved. <br class="sm:hidden">Didesain dengan penuh kasih.</div>
-    <div class="flex gap-6 text-sm">
-      <a href="privacy.html" class="text-blue-200/70 hover:text-white transition-colors" data-i18n="priv">Kebijakan Privasi</a>
-      <a href="terms" class="text-blue-200/70 hover:text-white transition-colors" data-i18n="terms">Syarat &amp; Ketentuan</a>
+    <div class="text-xs text-center md:text-left" data-i18n="copy">&copy; 2026 EL-GIBBOR Family. All rights reserved. Didesain dengan penuh kasih.</div>
+    <div class="flex gap-6 text-xs font-bold uppercase tracking-wider">
+      <a href="privacy.html" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="priv">Kebijakan Privasi</a>
+      <a href="terms" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="terms">Syarat &amp; Ketentuan</a>
     </div>
   </div>
 </footer>
@@ -310,238 +449,615 @@ const CHURCH_EMAIL = 'info@elgibborfamily.my.id';
 const EJS = { key: 'GrKceEBJOfiX41s6J', service: 'service_gbtne09', template: 'template_gmdtzjl' };
 emailjs.init(EJS.key);
 
-/* ===== TEKS STATIS ===== */
+/* ===== TEKS STATIS DWI BAHASA (ID / EN) ===== */
 const EN = {
   ticker_title: 'ANNOUNCEMENT',
-  warnlbl: 'Notice: Special announcement.',
-  n_home: 'Home', n_about: 'About', n_about_t: 'About Us', n_sched: 'Worship Schedule', n_blog: 'Blog', n_serv: 'Ministries', contact: 'Contact Us', contact_t: 'Contact Us',
-  h1: 'Welcome to <br class="hidden sm:block">EL-GIBBOR Family',
-  hero_p: 'We are a church that loves God, loves others, and serves the world with joy. Come and grow with us.',
-  btn1: 'View Worship Schedule', btn_blog: 'Blog &amp; Events', btn2: 'Get to Know Us Better',
-  about_p: 'EL-GIBBOR Family is a place of family and spiritual growth for every generation. We believe every person is precious in God’s eyes and has a noble purpose.',
-  sched_p: 'We look forward to worshipping with you as we praise and glorify the name of the Lord.',
-  serv_t: 'Ministries &amp; Community', ev_t: 'Upcoming Events', all: 'View All Events',
-  c_p: 'We would love to hear from you. Do you have a question, need prayer support, or want to join our ministry? Please get in touch.',
+  menu_lbl: 'MENU',
+  n_home: 'Home', n_events: 'Events', n_cal: 'Calendar', n_sched: 'Schedule & Ministries', n_about: 'About', n_blog: 'Blog', contact: 'Contact Us',
+  h1: 'WHAT’S HAPPENING AT <br>EL-GIBBOR FAMILY',
+  hero_p: 'PLAN YOUR MONTH OF WORSHIP, SERVICE, AND SPIRITUAL GROWTH WITH US.',
+  btn1: 'View Worship Schedule', btn_blog: 'Blog & Events', btn2: 'Contact Us',
+  ev_t: 'UPCOMING EVENTS',
+  ev_sub: 'Don’t miss these upcoming experiences designed to help you connect and grow.',
+  cal_t: 'EVENT CALENDAR',
+  cal_sub: 'Browse events and worship services by date and find what works for your schedule.',
+  cat_worship: 'Main Worship', cat_kids: 'Sunday School & Youth', cat_midweek: 'Midweek Service', cat_prayer: 'Prayer & Ministry', cat_special: 'Special Event',
+  sched_t: 'WORSHIP & MINISTRIES',
+  sched_p: 'Browse by category to find the perfect service or ministry community for you.',
+  n_about_t: 'ABOUT EL-GIBBOR',
+  about_p: 'EL-GIBBOR Family is a place of family and spiritual growth for every generation. We believe every person is precious in God’s eyes.',
+  contact_t: 'CONTACT US',
+  c_p: 'We would love to hear from you. Have a question, need prayer support, or want to join our ministry? Get in touch.',
   form_t: 'Send a Message or Prayer Request', f_name: 'Full Name', f_contact: 'Email or Phone Number', f_msg: 'Message / Prayer Request',
   send: 'Send Message', ok: 'Thank you! Your message has been sent to our church team.',
-  copy: '&copy; 2026 EL-GIBBOR Family. All rights reserved. <br class="sm:hidden">Designed with love.',
-  priv: 'Privacy Policy', terms: 'Terms &amp; Conditions'
+  foot_loc: 'Muara Kaman Ilir, East Kalimantan',
+  copy: '&copy; 2026 EL-GIBBOR Family. All rights reserved. Designed with love.',
+  priv: 'Privacy Policy', terms: 'Terms & Conditions'
 };
 
 const D = {
   title: ['EL-GIBBOR Family - Selamat Datang', 'EL-GIBBOR Family - Welcome'],
-  sending: ['Mengirim...', 'Sending...'], send: ['Kirim Pesan', 'Send Message'],
+  sending: ['Mengirim...', 'Sending...'],
+  send: ['Kirim Pesan', 'Send Message'],
   theme: ['Ganti tema terang atau gelap', 'Switch light or dark theme'],
-  menu: ['Buka menu', 'Open menu'], close: ['Tutup pengumuman', 'Close announcement'], lang: ['Ganti bahasa', 'Switch language'],
-  today: ['Hari ini', 'Today'], left: ['hari lagi', 'days left'], past: ['Sudah lewat', 'Past'], miss: ['Jangan terlewat', 'Don’t miss it'],
+  lang: ['Ganti bahasa Indonesia atau Inggris', 'Switch Indonesian or English language'],
+  menu: ['Buka atau tutup menu', 'Open or close menu'],
+  close: ['Tutup pengumuman', 'Close announcement'],
+  prev_ev: ['Acara sebelumnya', 'Previous event'],
+  next_ev: ['Acara berikutnya', 'Next event'],
+  prev_mo: ['Bulan sebelumnya', 'Previous month'],
+  next_mo: ['Bulan berikutnya', 'Next month'],
+  today: ['Hari ini', 'Today'],
+  left: ['hari lagi', 'days left'],
+  past: ['Sudah lewat', 'Past'],
+  miss: ['Jangan terlewat', 'Don’t miss it'],
+  learn: ['Selengkapnya', 'Learn More'],
+  join: ['Kenali Lebih Dekat', 'Join Us'],
+  ph_name: ['Masukkan nama lengkap Anda', 'Enter your full name'],
+  ph_contact: ['contoh@email.com atau 0812...', 'example@email.com or +62...'],
+  ph_msg: ['Tuliskan pesan atau pokok doa Anda di sini...', 'Write your message or prayer request here...'],
   err: ['Gagal mengirim pesan. Silakan periksa koneksi Anda dan coba lagi.', 'Failed to send the message. Please check your connection and try again.'],
   bad: ['Masukkan alamat email atau nomor HP yang valid.', 'Please enter a valid email address or phone number.'],
   wait: ['Mohon tunggu sebentar sebelum mengirim pesan lagi.', 'Please wait a moment before sending another message.']
 };
 
-/* ===== DATA CONTENT ===== */
+/* ===== DATA KONTEN GEREJA (ID & EN) ===== */
 const ABOUT = [
-  ['fa-eye', ['Visi', 'Vision'], ['Menjadi gereja yang berpusat pada Kristus, dipenuhi kuasa Roh Kudus, dan membawa transformasi nyata bagi masyarakat sekitarnya.', 'To be a Christ-centred church, filled with the power of the Holy Spirit, and bringing about real transformation to the surrounding community.']],
-  ['fa-bullseye', ['Misi', 'Mission'], ['Mengajak setiap orang untuk mengenal Tuhan secara pribadi dan mendapatkan pertumbuhan rohani, sehingga dapat melayani Tuhan dengan penuh kasih dan iman dalam kehidupan sehari-hari.', 'To encourage everyone to get to know God personally and to experience spiritual growth, so that they may serve God with love and faith in their daily lives.']],
-  ['fa-heart', ['Nilai Kebersaman', 'Values of Togetherness'], ['Menjadi keluarga rohani yang bersatu dalam kasih, saling menopang, bergotong royong melayani Tuhan, dan hangat serta terbuka bagi semua orang.', 'To be a spiritual family united in love, supporting one another, working together to serve the Lord, and warm and welcoming to everyone.']]
+  ['fa-eye', ['Visi', 'Vision'], ['Menjadi gereja yang berpusat pada Kristus, dipenuhi kuasa Roh Kudus, dan membawa transformasi nyata bagi masyarakat sekitarnya.', 'To be a Christ-centred church, filled with the power of the Holy Spirit, and bringing real transformation to the surrounding community.']],
+  ['fa-bullseye', ['Misi', 'Mission'], ['Mengajak setiap orang untuk mengenal Tuhan secara pribadi dan mendapatkan pertumbuhan rohani, sehingga dapat melayani Tuhan dengan penuh kasih dan iman dalam kehidupan sehari-hari.', 'To encourage everyone to get to know God personally and experience spiritual growth, so that they may serve God with love and faith in daily life.']],
+  ['fa-heart', ['Nilai Kebersamaan', 'Values of Togetherness'], ['Menjadi keluarga rohani yang bersatu dalam kasih, saling menopang, bergotong royong melayani Tuhan, dan hangat serta terbuka bagi semua orang.', 'To be a spiritual family united in love, supporting one another, working together to serve the Lord, and warm and welcoming to everyone.']]
 ];
 
-const U = '?w=600&auto=format&fit=crop&q=60';
-const JADWAL = [
-  {t:['Ibadah Raya','Main Worship Service'],days:[0],img:'https://images.unsplash.com/photo-1599818539518-c5d59a0e2a08'+U,hari:['Minggu','Sunday'],jam:[['Waktu : 09.00 WITA','Time: 09.00 WITA']],loc:['Gereja','Church']},
-  {t:['Sekolah Minggu','Sunday School'],days:[0],img:'https://plus.unsplash.com/premium_photo-1661284917589-d96587cbe886'+U,hari:['Minggu','Sunday'],jam:[['Waktu : 10.00 WITA','Time: 10.00 WITA']],loc:['Pastori','Parsonage']},
-  {t:['Ibadah Tengah Minggu','Midweek Service'],days:[3],img:'https://images.unsplash.com/photo-1609253932702-796cbf3d3171'+U,hari:['Rabu','Wednesday'],jam:[['Waktu : 19.00 WITA','Time: 19.00 WITA']],loc:['Kel. Bpk ...','Mr. ...’s family home']},
-  {t:['Doa dan Pelayanan','Prayer and Ministry'],days:[5,6],img:'https://images.unsplash.com/photo-1609234656388-0ff363383899'+U,hari:['Jumat dan Sabtu','Friday and Saturday'],jam:[['Jumat, Doa dan Puasa : 12.30 WITA','Friday, Prayer and Fasting: 12.30 WITA'],['Sabtu, Doa dan Tim Altar : 18.00 WITA','Saturday, Prayer and Altar Team: 18.00 WITA']],loc:['Gereja','Church']},
-  {t:['Ibadah Pemuda','Youth Service'],days:[0],img:'https://images.unsplash.com/photo-1563902341721-029085ad9347'+U,hari:['Minggu','Sunday'],jam:[['Waktu : 12.00 WITA','Time: 12.00 WITA']],loc:['Rumah Youth','Youth House']}
+const U = '?w=650&auto=format&fit=crop&q=70';
+
+const CARDS_DATA = [
+  {
+    cat: 'jadwal',
+    days: [0],
+    badge: ['Ibadah Raya', 'Main Worship'],
+    title: ['Ibadah Raya', 'Main Worship Service'],
+    meta1: ['Minggu • 09.00 WITA', 'Sunday • 09:00 WITA'],
+    meta2: ['Gereja GPdI EL-GIBBOR', 'Church Sanctuary'],
+    desc: ['Ibadah raya mingguan untuk memuji, menyembah, dan mendengarkan Firman Tuhan bersama seluruh jemaat.', 'Weekly main worship service to praise, worship, and hear God’s Word together.'],
+    img: 'https://images.unsplash.com/photo-1599818539518-c5d59a0e2a08' + U
+  },
+  {
+    cat: 'jadwal',
+    days: [0],
+    badge: ['Sekolah Minggu', 'Sunday School'],
+    title: ['Sekolah Minggu', 'Sunday School'],
+    meta1: ['Minggu • 10.00 WITA', 'Sunday • 10:00 WITA'],
+    meta2: ['Pastori', 'Parsonage'],
+    desc: ['Ibadah dan pembinaan iman anak-anak dengan cerita Alkitab, pujian, dan aktivitas penuh sukacita.', 'Children’s worship and faith building with Bible stories, songs, and joyful activities.'],
+    img: 'https://plus.unsplash.com/premium_photo-1661284917589-d96587cbe886' + U
+  },
+  {
+    cat: 'jadwal',
+    days: [3],
+    badge: ['Tengah Minggu', 'Midweek Service'],
+    title: ['Ibadah Tengah Minggu', 'Midweek Service'],
+    meta1: ['Rabu • 19.00 WITA', 'Wednesday • 19:00 WITA'],
+    meta2: ['Kel. Bpk ...', 'Mr. ...’s family home'],
+    desc: ['Persekutuan doa dan pendalaman Firman Tuhan di rumah keluarga jemaat setiap hari Rabu malam.', 'Midweek prayer fellowship and Bible study hosted at congregation family homes.'],
+    img: 'https://images.unsplash.com/photo-1609253932702-796cbf3d3171' + U
+  },
+  {
+    cat: 'jadwal',
+    days: [5, 6],
+    badge: ['Doa & Pelayanan', 'Prayer & Ministry'],
+    title: ['Doa dan Pelayanan', 'Prayer and Ministry'],
+    meta1: ['Jumat 12.30 & Sabtu 18.00 WITA', 'Fri 12:30 & Sat 18:00 WITA'],
+    meta2: ['Gereja GPdI EL-GIBBOR', 'Church Sanctuary'],
+    desc: ['Jumat: Doa dan Puasa (12.30 WITA). Sabtu: Doa dan Persiapan Tim Altar (18.00 WITA).', 'Friday: Prayer and Fasting (12:30 WITA). Saturday: Prayer and Altar Team (18:00 WITA).'],
+    img: 'https://images.unsplash.com/photo-1609234656388-0ff363383899' + U
+  },
+  {
+    cat: 'jadwal',
+    days: [0],
+    badge: ['Ibadah Pemuda', 'Youth Service'],
+    title: ['Ibadah Pemuda', 'Youth Service'],
+    meta1: ['Minggu • 12.00 WITA', 'Sunday • 12:00 WITA'],
+    meta2: ['Rumah Youth', 'Youth House'],
+    desc: ['Persekutuan ibadah generasi muda untuk bertumbuh bersama dalam iman, pujian, dan persahabatan.', 'Dynamic youth gathering to grow together in faith, worship, and fellowship.'],
+    img: 'https://images.unsplash.com/photo-1563902341721-029085ad9347' + U
+  },
+  {
+    cat: 'kategorial',
+    badge: ['Kategorial', 'Youth Ministry'],
+    title: ['PELPAP', 'PELPAP'],
+    meta1: ['Pelayanan Pemuda Pantekosta', 'Pentecostal Youth Ministry'],
+    meta2: ['Komunitas Pemuda', 'Youth Community'],
+    desc: ['Wadah pertumbuhan rohani, pelayanan, dan kebersamaan bagi pemuda-pemudi gereja.', 'Spiritual growth, service, and fellowship community for church young adults.'],
+    logo: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7GvlbEePc_cJkzpJjFx6uwWUdMbXZuFfatKouI6FcHRc6ci1-bgU3WVrGhexWtdnxif5aizPoiXUu1VySWDCQq1KTn9crlsXrTlXI_bBQMvlzif1kwJWwYOZbHqsCQ41aguDNqihAq40/s1600/LogoPelpap.jpg'
+  },
+  {
+    cat: 'kategorial',
+    badge: ['Kategorial', 'Teen Ministry'],
+    title: ['PELRAP', 'PELRAP'],
+    meta1: ['Pelayanan Remaja Pantekosta', 'Pentecostal Teen Ministry'],
+    meta2: ['Komunitas Remaja', 'Teen Community'],
+    desc: ['Membina generasi remaja agar berakar kuat di dalam Kristus sejak masa muda.', 'Nurturing teenagers to be deeply rooted in Christ from their youth.'],
+    logo: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYC_-y4XGRLdp5HwO5LFE5tLjMdMNJDmZ_Uo9-U14lTpS-TyFo8LVno5W-O1AkcpPuuAiEL5epAyhSd0m1_CdNgbH5tvsiZ4ACPdZnDTtUuW8qYRnR5OnPZRfTPfS_n4_SQgE6M2UgSkA/s1600/Logo-Pelrap.jpg'
+  },
+  {
+    cat: 'kategorial',
+    badge: ['Kategorial', 'Men’s Ministry'],
+    title: ['PELPRIP', 'PELPRIP'],
+    meta1: ['Pelayanan Pria Pantekosta', 'Pentecostal Men’s Ministry'],
+    meta2: ['Kaum Pria Gereja', 'Church Men'],
+    desc: ['Membangun kaum pria menjadi imam yang takut akan Tuhan dalam keluarga dan jemaat.', 'Equipping men to be godly leaders in their families and the congregation.'],
+    logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGPGy07OCO0_E7ZYW8DPuCwBu49G4nrFruMLgfETVX-5xdusPKoReKUNhx&s=10'
+  },
+  {
+    cat: 'kategorial',
+    badge: ['Kategorial', 'Children’s Ministry'],
+    title: ['PELNAP', 'PELNAP'],
+    meta1: ['Pelayanan Anak Pantekosta', 'Pentecostal Children’s Ministry'],
+    meta2: ['Sekolah Minggu & Anak', 'Kids Ministry'],
+    desc: ['Pelayanan bagi anak-anak untuk mengenal kasih Tuhan Yesus sejak dini.', 'Ministry dedicated to helping children know the love of Jesus from an early age.'],
+    logo: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuhvI_hIMQB3yinTnDjpx9Vwg5-eEMEfolS78q3qF-c-PDC3I4dbkgQXpBFtPO7JTeat6vO6OKAZAMIGGBGlUjLmv2se4296IbAcdEUbZlpHH8hQqP1X4mIgRWQYn-exvvsJhZe698AhY/s320/Logo-Pelnap.jpg'
+  },
+  {
+    cat: 'kategorial',
+    badge: ['Kategorial', 'Women’s Ministry'],
+    title: ['PELWAP', 'PELWAP'],
+    meta1: ['Pelayanan Wanita Pantekosta', 'Pentecostal Women’s Ministry'],
+    meta2: ['Kaum Wanita Gereja', 'Church Women'],
+    desc: ['Persekutuan kaum wanita yang saling menguatkan dalam doa, kasih, dan pelayanan.', 'Fellowship of women strengthening one another in prayer, love, and service.'],
+    logo: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwYD3WQvD6hLbOKjLBC3dbLMiNlNcEDfUluL2nHmOv1yWd84BRa9nrcOYoGfXKHaf6EgmiWhVJ-yfp413mXQEzCs7o_y0liFdkdrlndN_5x-gOrb44-PbAspZn1HMF2xgq60V-l7Kk1sM/s1600/Logo-Pelwap.jpg'
+  },
+  {
+    cat: 'tim',
+    badge: ['Tim Pelayanan', 'Worship Team'],
+    title: ['Tim Altar', 'Altar Team'],
+    meta1: ['Musik & Pujian Penyembahan', 'Music & Worship'],
+    meta2: ['Setiap Ibadah', 'Every Service'],
+    desc: ['Melayani melalui musik dan nyanyian untuk membawa jemaat masuk dalam hadirat Tuhan.', 'Serving through music and singing to lead the congregation into God’s presence.'],
+    icon: 'fa-music'
+  },
+  {
+    cat: 'tim',
+    badge: ['Tim Pelayanan', 'Social Care'],
+    title: ['Sosial', 'Social Care'],
+    meta1: ['Diakonia & Kunjungan Kasih', 'Outreach & Visits'],
+    meta2: ['Jemaat & Masyarakat', 'Congregation & Community'],
+    desc: ['Membantu masyarakat yang membutuhkan melalui sembako, dan kunjungan kasih.', 'Helping people in need through food packages, and visits of love.'],
+    icon: 'fa-hand-holding-heart'
+  },
+  {
+    cat: 'tim',
+    badge: ['Tim Pelayanan', 'Media & Visual'],
+    title: ['Multimedia & Visual', 'Multimedia & Visual'],
+    meta1: ['Siaran, Audio & Dokumentasi', 'Streaming, Sound & Media'],
+    meta2: ['Produksi Ibadah', 'Service Production'],
+    desc: ['Mengatur penyiaran langsung, tata suara, proyektor, dan dokumentasi setiap kegiatan gereja.', 'Managing live streaming, sound, projector, and documentation of every church activity.'],
+    icon: 'fa-camera'
+  }
 ];
 
-const PEL = [
-  {n:['PELPAP','PELPAP'],d:['Pelayanan Pemuda Pantekosta','Pentecostal Youth Ministry'],img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7GvlbEePc_cJkzpJjFx6uwWUdMbXZuFfatKouI6FcHRc6ci1-bgU3WVrGhexWtdnxif5aizPoiXUu1VySWDCQq1KTn9crlsXrTlXI_bBQMvlzif1kwJWwYOZbHqsCQ41aguDNqihAq40/s1600/LogoPelpap.jpg'},
-  {n:['PELRAP','PELRAP'],d:['Pelayanan Remaja Pantekosta','Pentecostal Teen Ministry'],img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYC_-y4XGRLdp5HwO5LFE5tLjMdMNJDmZ_Uo9-U14lTpS-TyFo8LVno5W-O1AkcpPuuAiEL5epAyhSd0m1_CdNgbH5tvsiZ4ACPdZnDTtUuW8qYRnR5OnPZRfTPfS_n4_SQgE6M2UgSkA/s1600/Logo-Pelrap.jpg'},
-  {n:['PELPRIP','PELPRIP'],d:['Pelayanan Pria Pantekosta.','Pentecostal Men’s Ministry.'],img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGPGy07OCO0_E7ZYW8DPuCwBu49G4nrFruMLgfETVX-5xdusPKoReKUNhx&s=10'},
-  {n:['PELNAP','PELNAP'],d:['Pelayanan Anak Pantekosta.','Pentecostal Children’s Ministry.'],img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuhvI_hIMQB3yinTnDjpx9Vwg5-eEMEfolS78q3qF-c-PDC3I4dbkgQXpBFtPO7JTeat6vO6OKAZAMIGGBGlUjLmv2se4296IbAcdEUbZlpHH8hQqP1X4mIgRWQYn-exvvsJhZe698AhY/s320/Logo-Pelnap.jpg'},
-  {n:['PELWAP','PELWAP'],d:['Pelayanan Wanita Pantekosta.','Pentecostal Women’s Ministry.'],img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwYD3WQvD6hLbOKjLBC3dbLMiNlNcEDfUluL2nHmOv1yWd84BRa9nrcOYoGfXKHaf6EgmiWhVJ-yfp413mXQEzCs7o_y0liFdkdrlndN_5x-gOrb44-PbAspZn1HMF2xgq60V-l7Kk1sM/s1600/Logo-Pelwap.jpg'},
-  {n:['Tim Altar','Altar Team'],d:['Melayani melalui musik dan nyanyian untuk membawa jemaat masuk dalam hadirat Tuhan.','Serving through music and singing to lead the congregation into God’s presence.'],ic:'fa-music'},
-  {n:['Sosial','Social Care'],d:['Membantu masyarakat yang membutuhkan melalui sembako, dan kunjungan kasih.','Helping people in need through food packages, and visits of love.'],ic:'fa-hand-holding-heart'},
-  {n:['Multimedia & Visual','Multimedia & Visual'],d:['Mengatur penyiaran langsung, tata suara, proyektor, dan dokumentasi setiap kegiatan gereja.','Managing live streaming, sound, projector, and documentation of every church activity.'],ic:'fa-camera'}
+const FILTERS = [
+  { id: 'all', dot: 'bg-church-accent', label: ['Semua', 'All'] },
+  { id: 'jadwal', dot: 'bg-emerald-400', label: ['Jadwal Ibadah', 'Worship Schedule'] },
+  { id: 'kategorial', dot: 'bg-sky-400', label: ['Pelayanan Kategorial', 'Categorial Ministries'] },
+  { id: 'tim', dot: 'bg-amber-400', label: ['Tim Pelayanan', 'Service Teams'] }
 ];
 
 const ACARA = [
-  {warn:true,iso:'2026-12-13',bln:['Des','Dec'],tgl:'13',thn:'2026',label:['Hari Natal','Christmas Day'],judul:['Mari rayakan dalam Ibadah Natal EL-GIBBOR Family di Gereja Kami!','Come celebrate with us at the EL-GIBBOR Family Christmas Service at our church!'],desk:['Dibuka untuk Umum!','Open to the public!'],cta:['Detail Informasi','Information Details']},
-  {warn:false,bln:['See You!','See You!'],tgl:'-',thn:'-',label:['Seminar','Seminar'],judul:['-','-'],desk:['.','.'],cta:['Detail Informasi','Information Details']}
+  {
+    warn: true,
+    iso: '2026-12-13',
+    dateTxt: ['13 Desember 2026', 'December 13, 2026'],
+    timeTxt: ['Ibadah Perayaan Natal', 'Christmas Celebration Service'],
+    loc: ['Gereja GPdI EL-GIBBOR Family', 'GPdI EL-GIBBOR Family Church'],
+    label: ['Hari Natal', 'Christmas Day'],
+    judul: ['Mari rayakan dalam Ibadah Natal EL-GIBBOR Family di Gereja Kami!', 'Come celebrate with us at the EL-GIBBOR Family Christmas Service at our church!'],
+    desk: ['Dibuka untuk Umum! Mari hadir bersama keluarga dan kerabat merayakan kasih Kristus.', 'Open to the public! Come with your family and friends to celebrate Christ’s love.'],
+    cta: ['Detail Informasi', 'Information Details'],
+    img: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&auto=format&fit=crop&q=80'
+  },
+  {
+    warn: false,
+    iso: null,
+    dateTxt: ['Segera Hadir (See You!)', 'Coming Soon (See You!)'],
+    timeTxt: ['Jadwal Menyusul', 'Schedule TBA'],
+    loc: ['Gereja GPdI EL-GIBBOR Family', 'GPdI EL-GIBBOR Family Church'],
+    label: ['Seminar', 'Seminar'],
+    judul: ['Seminar Pembinaan Jemaat', 'Congregation Seminar'],
+    desk: ['Nantikan informasi jadwal dan tema seminar berikutnya di halaman Blog & Acara kami.', 'Stay tuned for upcoming seminar dates and topics on our Blog & Events page.'],
+    cta: ['Detail Informasi', 'Information Details'],
+    img: 'https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=800&auto=format&fit=crop&q=80'
+  }
 ];
 
 const KONTAK = [
-  ['fa-location-dot',['Alamat','Address'],['Jl. Tebalai Indah, Gg. Rambutan, RT. 14 No. 29, Dusun Sumber Mulyo, Muara Kaman Ilir, Kalimantan Timur, 75553','Jl. Tebalai Indah, Gg. Rambutan, RT. 14 No. 29, Dusun Sumber Mulyo, Muara Kaman Ilir, East Kalimantan, 75553']],
-  ['fa-phone',['Telepon','Phone'],['085250525600 (Telp)','085250525600 (Phone)'],'tel:+6285250525600'],
-  ['fa-envelope',['Email','Email'],[CHURCH_EMAIL,CHURCH_EMAIL],'mailto:'+CHURCH_EMAIL]
+  ['fa-location-dot', ['Alamat', 'Address'], ['Jl. Tebalai Indah, Gg. Rambutan, RT. 14 No. 29, Dusun Sumber Mulyo, Muara Kaman Ilir, Kalimantan Timur, 75553', 'Jl. Tebalai Indah, Gg. Rambutan, RT. 14 No. 29, Dusun Sumber Mulyo, Muara Kaman Ilir, East Kalimantan, 75553']],
+  ['fa-phone', ['Telepon', 'Phone'], ['085250525600 (Telp)', '085250525600 (Phone)'], 'tel:+6285250525600'],
+  ['fa-envelope', ['Email', 'Email'], [CHURCH_EMAIL, CHURCH_EMAIL], 'mailto:' + CHURCH_EMAIL]
 ];
 
-/* ===== TICKER DATA (TEKS BERJALAN GEREJA) ===== */
 const TICKER = {
   id: [
-    "Selamat Datang di GPdI EL-GIBBOR Family Muara Kaman",
-    "Ibadah Raya: Minggu Pukul 09.00 WITA",
-    "Sekolah Minggu: Minggu Pukul 10.00 WITA",
-    "Mari Rayakan Ibadah Natal bersama kami pada 13 Desember 2026",
-    "Tuhan Yesus Memberkati Kita Semua"
+    'Selamat Datang di GPdI EL-GIBBOR Family Muara Kaman',
+    'Ibadah Raya: Minggu Pukul 09.00 WITA',
+    'Sekolah Minggu: Minggu Pukul 10.00 WITA',
+    'Mari Rayakan Ibadah Natal bersama kami pada 13 Desember 2026',
+    'Tuhan Yesus Memberkati Kita Semua'
   ],
   en: [
-    "Welcome to GPdI EL-GIBBOR Family Muara Kaman",
-    "Main Worship Service: Sunday at 09.00 WITA",
-    "Sunday School: Sunday at 10.00 WITA",
-    "Come and celebrate Christmas Service with us on December 13, 2026",
-    "May God Bless Us All"
+    'Welcome to GPdI EL-GIBBOR Family Muara Kaman',
+    'Main Worship Service: Sunday at 09.00 WITA',
+    'Sunday School: Sunday at 10.00 WITA',
+    'Come and celebrate Christmas Service with us on December 13, 2026',
+    'May God Bless Us All'
   ]
 };
 
-/* ===== HELPER FUNCTIONS & RENDERING ===== */
+/* ===== STATE & HELPERS ===== */
 const $ = id => document.getElementById(id);
 const $$ = (sel, ctx = document) => ctx.querySelectorAll(sel);
-let lang = localStorage.getItem('lang') === 'en' ? 'en' : 'id', errKey = 'err';
-const I = () => lang === 'en' ? 1 : 0, L = x => x[I()], t = k => D[k][I()];
-const today = new Date().getDay();
-const daysLeft = iso => Math.ceil((new Date(iso+'T00:00:00') - new Date().setHours(0,0,0,0)) / 864e5);
-const row = (ic, txt, b) => `<li class="flex items-start gap-3"><i class="${ic} text-church-accent mt-1 w-4"></i><p class="${b ? 'font-semibold text-church-800 dark:text-white' : 'text-slate-600 dark:text-blue-100/80'}">${txt}</p></li>`;
+let lang = localStorage.getItem('lang') === 'en' ? 'en' : 'id';
+let activeFilter = 'all';
+let spotIdx = 0;
+let calDate = new Date(2026, 10, 1);
+let errKey = 'err';
+
+const I = () => lang === 'en' ? 1 : 0;
+const L = x => x[I()];
+const t = k => D[k][I()];
+const todayDow = new Date().getDay();
+const daysLeft = iso => Math.ceil((new Date(iso + 'T00:00:00') - new Date().setHours(0,0,0,0)) / 864e5);
 
 const statics = [...document.querySelectorAll('[data-i18n]')];
 statics.forEach(e => e.dataset.idText = e.innerHTML);
 
-function render(){
+/* ===== RENDER FEATURED SPOTLIGHT ===== */
+function renderSpotlight() {
+  const a = ACARA[spotIdx];
+  const dl = a.iso ? daysLeft(a.iso) : null;
+  const countdown = a.warn && dl !== null
+    ? (dl > 0 ? `• ${dl} ${t('left')}` : dl === 0 ? `• ${t('today')}` : `• ${t('past')}`)
+    : '';
+
+  $('featured-spotlight').innerHTML = `
+    <div class="relative flex items-center justify-center">
+      <button onclick="switchSpot(-1)" aria-label="${t('prev_ev')}" class="hidden md:flex w-9 h-9 rounded-full border border-zinc-300 dark:border-white/15 bg-zinc-100 dark:bg-obsidian-900 text-zinc-900 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black items-center justify-center mr-4 transition">
+        <i class="fa-solid fa-chevron-left text-xs"></i>
+      </button>
+
+      <div class="w-full max-w-4xl rounded-2xl bg-zinc-50 dark:bg-obsidian-900 border border-zinc-200 dark:border-white/15 p-5 sm:p-7 shadow-xl dark:shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-5 relative rounded-xl overflow-hidden aspect-[16/11] bg-zinc-200 dark:bg-obsidian-800 border border-zinc-200 dark:border-white/10">
+          <img src="${a.img}" alt="${L(a.label)}" class="w-full h-full object-cover">
+          <span class="absolute top-3 left-3 px-3 py-1 rounded bg-zinc-950 text-white dark:bg-white dark:text-black text-[11px] font-extrabold uppercase tracking-wider shadow">
+            ${L(a.label)}
+          </span>
+        </div>
+
+        <div class="md:col-span-7 flex flex-col justify-between">
+          <div>
+            ${a.warn ? `<div class="text-[11px] font-bold uppercase tracking-widest text-amber-600 dark:text-church-accent mb-1.5"><i class="fa-solid fa-bell mr-1"></i> ${t('miss')} ${countdown}</div>` : ''}
+            <h3 class="font-display font-extrabold text-lg sm:text-2xl uppercase tracking-tight text-zinc-950 dark:text-white mb-4 leading-snug">
+              ${L(a.judul)}
+            </h3>
+            <ul class="space-y-2 text-xs text-zinc-600 dark:text-zinc-300 mb-4">
+              <li class="flex items-center gap-2.5"><i class="fa-regular fa-calendar text-zinc-500 dark:text-zinc-400 w-4"></i><span>${L(a.dateTxt)}</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-regular fa-clock text-zinc-500 dark:text-zinc-400 w-4"></i><span>${L(a.timeTxt)}</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-location-dot text-zinc-500 dark:text-zinc-400 w-4"></i><span>${L(a.loc)}</span></li>
+            </ul>
+            <p class="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed mb-6">${L(a.desk)}</p>
+          </div>
+
+          <div class="flex items-center justify-between gap-4">
+            <a href="blog.html" class="inline-flex items-center gap-2 px-5 py-2 rounded border border-zinc-900 dark:border-white/30 text-zinc-950 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black text-xs font-bold uppercase tracking-wider transition">
+              <span>${L(a.cta)}</span>
+            </a>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-zinc-500 font-semibold">${spotIdx + 1} / ${ACARA.length}</span>
+              <button onclick="switchSpot(-1)" aria-label="${t('prev_ev')}" class="md:hidden w-8 h-8 rounded-full border border-zinc-300 dark:border-white/15 flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+              <button onclick="switchSpot(1)" aria-label="${t('next_ev')}" class="md:hidden w-8 h-8 rounded-full border border-zinc-300 dark:border-white/15 flex items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="switchSpot(1)" aria-label="${t('next_ev')}" class="hidden md:flex w-9 h-9 rounded-full border border-zinc-300 dark:border-white/15 bg-zinc-100 dark:bg-obsidian-900 text-zinc-900 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black items-center justify-center ml-4 transition">
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+    </div>
+  `;
+}
+
+window.switchSpot = dir => {
+  spotIdx = (spotIdx + dir + ACARA.length) % ACARA.length;
+  renderSpotlight();
+};
+
+/* ===== RENDER INTERACTIVE MONTHLY CALENDAR ===== */
+function renderCalendar() {
+  const year = calDate.getFullYear();
+  const month = calDate.getMonth();
+  const mID = ['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
+  const mEN = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+  const dID = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+  const dEN = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+  $('calMonthTitle').textContent = `${lang === 'id' ? mID[month] : mEN[month]} ${year}`;
+  $('calWeekdays').innerHTML = (lang === 'id' ? dID : dEN).map(d => `<div>${d}</div>`).join('');
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const startOffset = (firstDay + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const prevMonthDays = new Date(year, month, 0).getDate();
+  const now = new Date();
+
+  let cells = [];
+  for (let i = startOffset - 1; i >= 0; i--) {
+    cells.push({ day: prevMonthDays - i, muted: true, isToday: false, events: [] });
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dt = new Date(year, month, d);
+    const dow = dt.getDay();
+    const isToday = dt.getDate() === now.getDate() && dt.getMonth() === now.getMonth() && dt.getFullYear() === now.getFullYear();
+    const events = [];
+
+    if (dow === 0) {
+      events.push({ dot: 'bg-emerald-500 dark:bg-emerald-400', title: lang === 'id' ? 'Ibadah Raya' : 'Main Worship', time: '09.00 WITA' });
+      events.push({ dot: 'bg-sky-500 dark:bg-sky-400', title: lang === 'id' ? 'Sekolah Minggu' : 'Sunday School', time: '10.00 WITA' });
+      events.push({ dot: 'bg-sky-500 dark:bg-sky-400', title: lang === 'id' ? 'Ibadah Pemuda' : 'Youth Service', time: '12.00 WITA' });
+    }
+    if (dow === 3) {
+      events.push({ dot: 'bg-indigo-500 dark:bg-indigo-400', title: lang === 'id' ? 'Tengah Minggu' : 'Midweek Service', time: '19.00 WITA' });
+    }
+    if (dow === 5) {
+      events.push({ dot: 'bg-amber-500 dark:bg-amber-400', title: lang === 'id' ? 'Doa & Puasa' : 'Prayer & Fasting', time: '12.30 WITA' });
+    }
+    if (dow === 6) {
+      events.push({ dot: 'bg-amber-500 dark:bg-amber-400', title: lang === 'id' ? 'Doa & Tim Altar' : 'Prayer & Altar', time: '18.00 WITA' });
+    }
+    if (year === 2026 && month === 11 && d === 13) {
+      events.push({ dot: 'bg-rose-500', title: lang === 'id' ? 'IBADAH NATAL' : 'CHRISTMAS SERVICE', time: lang === 'id' ? 'Gereja' : 'Church' });
+    }
+
+    cells.push({ day: d, muted: false, isToday, events });
+  }
+
+  while (cells.length % 7 !== 0) {
+    cells.push({ day: cells.length - (startOffset + daysInMonth) + 1, muted: true, isToday: false, events: [] });
+  }
+
+  $('calDaysGrid').innerHTML = cells.map(c => `
+    <div class="min-h-[115px] p-2.5 ${
+      c.muted
+        ? 'bg-zinc-100/80 text-zinc-400 dark:bg-obsidian-950/70 dark:text-zinc-600'
+        : 'bg-white text-zinc-800 hover:bg-zinc-50 dark:bg-obsidian-900 dark:text-zinc-200 dark:hover:bg-obsidian-850'
+    } transition">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-xs font-bold ${c.isToday ? 'px-2 py-0.5 rounded bg-zinc-950 text-white dark:bg-white dark:text-black' : ''}">${c.day}</span>
+        ${c.isToday ? `<span class="text-[9px] font-bold uppercase tracking-wider text-amber-600 dark:text-church-accent">${t('today')}</span>` : ''}
+      </div>
+      <div class="space-y-1">
+        ${c.events.map(ev => `
+          <div class="px-1.5 py-1 rounded bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/5 text-[10px] leading-tight">
+            <div class="flex items-center gap-1.5 font-semibold text-zinc-900 dark:text-white truncate">
+              <span class="w-1.5 h-1.5 rounded-full flex-none ${ev.dot}"></span>
+              <span class="truncate">${ev.title}</span>
+            </div>
+            <div class="text-zinc-500 dark:text-zinc-400 pl-3 text-[9px]">${ev.time}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+$('prevMonth').addEventListener('click', () => {
+  calDate = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1);
+  renderCalendar();
+});
+$('nextMonth').addEventListener('click', () => {
+  calDate = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1);
+  renderCalendar();
+});
+
+/* ===== RENDER ATTEND SECTION ===== */
+function renderAttendSection() {
+  $('filter-tabs').innerHTML = FILTERS.map(f => {
+    const isAct = activeFilter === f.id;
+    return `
+      <button onclick="setFilter('${f.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded text-[11px] font-bold uppercase tracking-wider transition ${
+        isAct
+          ? 'bg-zinc-950 text-white ring-2 ring-zinc-950 shadow-md'
+          : 'bg-white text-zinc-800 border border-zinc-300 hover:bg-zinc-900 hover:text-white dark:bg-obsidian-850 dark:text-zinc-300 dark:border-transparent dark:hover:bg-zinc-900 dark:hover:text-white'
+      }">
+        <span class="w-2 h-2 rounded-full ${f.dot}"></span>
+        <span>${L(f.label)}</span>
+      </button>
+    `;
+  }).join('');
+
+  const items = activeFilter === 'all' ? CARDS_DATA : CARDS_DATA.filter(x => x.cat === activeFilter);
+  $('filtered-grid').innerHTML = items.map(item => {
+    const isTodayService = item.days && item.days.includes(todayDow);
+    let mediaBlock = '';
+
+    if (item.img) {
+      mediaBlock = `
+        <div class="relative h-40 overflow-hidden bg-zinc-200 dark:bg-obsidian-800">
+          <img src="${item.img}" alt="${L(item.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          ${isTodayService ? `<span class="absolute top-3 right-3 px-2.5 py-0.5 rounded bg-church-accent text-black text-[10px] font-extrabold uppercase tracking-wider shadow">${t('today')}</span>` : ''}
+        </div>
+      `;
+    } else if (item.logo) {
+      mediaBlock = `
+        <div class="relative h-40 bg-white flex items-center justify-center p-5 border-b border-zinc-200 dark:border-white/10">
+          <img src="${item.logo}" alt="Logo ${L(item.title)}" loading="lazy" class="max-h-24 max-w-[65%] object-contain group-hover:scale-105 transition-transform duration-300">
+        </div>
+      `;
+    } else {
+      mediaBlock = `
+        <div class="relative h-40 bg-zinc-100 dark:bg-obsidian-850 flex items-center justify-center border-b border-zinc-200 dark:border-white/10">
+          <div class="w-16 h-16 rounded-2xl bg-white dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-church-accent flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+            <i class="fa-solid ${item.icon}"></i>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <article class="rounded-xl bg-white text-zinc-950 dark:bg-obsidian-950 dark:text-white border border-zinc-300 dark:border-black/15 overflow-hidden shadow-md dark:shadow-lg flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300">
+        <div>
+          ${mediaBlock}
+          <div class="p-5">
+            <h3 class="font-display font-bold text-base sm:text-lg text-zinc-950 dark:text-white mb-2.5">${L(item.title)}</h3>
+            <ul class="space-y-1.5 text-[11px] text-zinc-600 dark:text-zinc-400 mb-3">
+              <li class="flex items-center gap-2"><i class="fa-regular fa-clock text-zinc-500 dark:text-zinc-400 w-3.5"></i><span>${L(item.meta1)}</span></li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-zinc-500 dark:text-zinc-400 w-3.5"></i><span>${L(item.meta2)}</span></li>
+            </ul>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">${L(item.desc)}</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5">
+          <a href="#kontak" class="inline-flex items-center gap-2 px-4 py-1.5 rounded border border-zinc-900 dark:border-white/25 text-zinc-950 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black text-[11px] font-bold uppercase tracking-wider transition">
+            <span>${t('learn')}</span>
+          </a>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+window.setFilter = id => {
+  activeFilter = id;
+  renderAttendSection();
+};
+
+/* ===== MAIN RENDER ===== */
+function render() {
   document.documentElement.lang = lang;
   document.title = t('title');
   statics.forEach(e => { e.innerHTML = lang === 'en' ? EN[e.dataset.i18n] : e.dataset.idText; });
 
-  $('themeBtn').setAttribute('aria-label', t('theme'));
-  $('mobile-menu-btn').setAttribute('aria-label', t('menu'));
-  $('langBtn').setAttribute('aria-label', t('lang'));
-  if($('warn-close')) $('warn-close').setAttribute('aria-label', t('close'));
+  $('lid').className = lang === 'id' ? 'underline decoration-2 underline-offset-4' : 'opacity-50';
+  $('len').className = lang === 'en' ? 'underline decoration-2 underline-offset-4' : 'opacity-50';
   $('errTxt').textContent = t(errKey);
-  $('lid').className = lang === 'id' ? 'text-church-accent' : 'opacity-60';
-  $('len').className = lang === 'en' ? 'text-church-accent' : 'opacity-60';
 
-  $('about').innerHTML = ABOUT.map(a => `<div class="glass glass-hover p-8 rounded-3xl text-left">
-   <div class="w-14 h-14 bg-church-800 dark:bg-church-accent text-church-accent dark:text-church-900 rounded-2xl flex items-center justify-center mb-5 text-xl shadow-lg"><i class="fa-solid ${a[0]}"></i></div>
-   <h3 class="text-xl font-bold text-church-800 dark:text-white mb-3">${L(a[1])}</h3><p class="text-slate-600 dark:text-blue-100/80">${L(a[2])}</p></div>`).join('');
+  $('themeBtn').setAttribute('aria-label', t('theme'));
+  $('langBtn').setAttribute('aria-label', t('lang'));
+  $('mobile-menu-btn').setAttribute('aria-label', t('menu'));
+  if ($('warn-close')) {
+    $('warn-close').setAttribute('aria-label', t('close'));
+    $('warn-close').setAttribute('title', t('close'));
+  }
+  $('prevMonth').setAttribute('aria-label', t('prev_mo'));
+  $('nextMonth').setAttribute('aria-label', t('next_mo'));
+  $('name').setAttribute('placeholder', t('ph_name'));
+  $('email').setAttribute('placeholder', t('ph_contact'));
+  $('message').setAttribute('placeholder', t('ph_msg'));
 
-  $('jadwal-grid').innerHTML = JADWAL.map(j => {
-    const now = j.days.includes(today);
-    return `<div class="glass glass-hover ${now ? 'ring-2 ring-church-accent' : ''} rounded-3xl overflow-hidden group">
-    <div class="h-40 bg-church-700 relative overflow-hidden"><img src="${j.img}" alt="${L(j.t)}" loading="lazy" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
-    <div class="absolute inset-0 bg-gradient-to-t from-church-900/80 to-transparent"></div>
-    ${now ? `<span class="absolute top-3 right-3 bg-church-accent text-church-900 text-xs font-bold px-3 py-1 rounded-full">${t('today')}</span>` : ''}
-    <div class="absolute inset-0 flex items-center justify-center px-4 text-center"><h3 class="text-2xl font-serif font-bold text-white">${L(j.t)}</h3></div></div>
-    <ul class="p-6 space-y-3">${row('fa-regular fa-calendar', L(j.hari), 1)}${row('fa-regular fa-clock', j.jam.map(L).join('<br>'))}${row('fa-solid fa-location-dot', L(j.loc))}</ul></div>`;
-  }).join('');
-
-  $('pel-grid').innerHTML = PEL.map(p => `<div class="glass glass-hover p-6 rounded-3xl">
-   ${p.img ? `<div class="h-14 flex items-center justify-center mx-auto mb-4"><img class="max-h-12 max-w-[70%] w-auto h-auto object-contain drop-shadow-md" src="${p.img}" alt="Logo ${L(p.n)}" loading="lazy"></div>` : `<div class="w-14 h-14 bg-white/60 dark:bg-white/10 ring-1 ring-white/50 dark:ring-white/10 text-church-500 dark:text-church-accent rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fa-solid ${p.ic}"></i></div>`}
-   <h3 class="text-lg font-bold text-church-800 dark:text-white mb-2">${L(p.n)}</h3><p class="text-slate-600 dark:text-blue-100/80 text-sm">${L(p.d)}</p></div>`).join('');
-
-  $('event-grid').innerHTML = ACARA.map(a => {
-    const dl = a.iso ? daysLeft(a.iso) : null;
-    const badge = a.warn && dl !== null ? (dl > 0 ? `${dl} ${t('left')}` : dl === 0 ? t('today') : t('past')) : '';
-    return `<div class="glass glass-hover rounded-3xl overflow-hidden flex flex-col sm:flex-row ${a.warn ? 'ring-2 ring-amber-400' : ''}">
-    <div class="sm:w-1/3 ${a.warn ? 'bg-amber-400/90 text-church-900' : 'bg-church-700/80 text-white'} p-6 flex flex-col justify-center items-center text-center">
-      <span class="text-lg font-semibold uppercase">${L(a.bln)}</span><span class="text-5xl font-bold font-serif my-1">${a.tgl}</span><span class="text-sm">${a.thn}</span></div>
-    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
-      ${a.warn ? `<div class="mb-3 inline-flex items-center gap-2 self-start rounded-full bg-amber-100/80 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300 text-xs font-bold px-3 py-1" role="status"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span></span><i class="fa-solid fa-triangle-exclamation"></i> ${t('miss')}${badge ? ' \u00b7 ' + badge : ''}</div>` : ''}
-      <div class="text-sm text-church-500 dark:text-church-accent font-bold mb-2 uppercase tracking-wide">${L(a.label)}</div>
-      <h3 class="text-xl font-bold text-church-800 dark:text-white mb-2">${L(a.judul)}</h3>
-      <p class="text-slate-600 dark:text-blue-100/80 mb-4 text-sm">${L(a.desk)}</p>
-      <a href="blog.html" class="text-church-500 dark:text-church-accent font-semibold hover:underline text-sm">${L(a.cta)} &rarr;</a>
-    </div></div>`;
-  }).join('');
+  $('about').innerHTML = ABOUT.map(a => `
+    <div class="rounded-2xl bg-zinc-50 dark:bg-obsidian-900 border border-zinc-200 dark:border-white/10 p-7 flex flex-col justify-between hover:border-zinc-900 dark:hover:border-white/30 shadow-sm dark:shadow-none transition">
+      <div>
+        <div class="w-11 h-11 rounded-full border border-zinc-300 dark:border-white/20 bg-white dark:bg-obsidian-850 text-zinc-950 dark:text-white flex items-center justify-center mb-6 text-sm shadow-sm">
+          <i class="fa-solid ${a[0]}"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg text-zinc-950 dark:text-white mb-2.5">${L(a[1])}</h3>
+        <p class="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed mb-6">${L(a[2])}</p>
+      </div>
+      <a href="#kontak" class="inline-flex items-center gap-2 text-xs font-bold text-zinc-800 dark:text-zinc-300 hover:text-black dark:hover:text-white transition">
+        <span>${t('join')}</span> <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  `).join('');
 
   $('kontak-list').innerHTML = KONTAK.map(k => {
     const txt = L(k[2]);
-    return `<div class="flex items-start gap-4"><div class="w-12 h-12 bg-church-800 dark:bg-church-accent text-church-accent dark:text-church-900 rounded-2xl flex items-center justify-center flex-shrink-0 text-lg shadow-lg"><i class="fa-solid ${k[0]}"></i></div>
-   <div class="min-w-0"><h4 class="text-lg font-bold text-church-800 dark:text-white">${L(k[1])}</h4><p class="text-slate-600 dark:text-blue-100/80 break-words">${k[3] ? `<a href="${k[3]}" class="hover:underline">${txt}</a>` : txt}</p></div></div>`;
+    return `
+      <div class="rounded-xl bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 p-4 flex items-start gap-4 shadow-sm dark:shadow-none">
+        <div class="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-obsidian-900 border border-zinc-200 dark:border-white/10 text-zinc-950 dark:text-white flex items-center justify-center flex-shrink-0">
+          <i class="fa-solid ${k[0]}"></i>
+        </div>
+        <div class="min-w-0">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">${L(k[1])}</h4>
+          <p class="text-sm text-zinc-900 dark:text-white break-words">${k[3] ? `<a href="${k[3]}" class="hover:text-amber-600 dark:hover:text-church-accent transition">${txt}</a>` : txt}</p>
+        </div>
+      </div>
+    `;
   }).join('');
 
+  renderSpotlight();
+  renderCalendar();
+  renderAttendSection();
   renderTicker();
   syncIcon();
 }
 
-/* ============================================================
-   MESIN TEKS BERJALAN (RUNNING TEXT TICKER)
-   ============================================================ */
-function clockText(){
+/* ===== TICKER ENGINE ===== */
+function clockText() {
   const loc = lang === 'id' ? 'id-ID' : 'en-GB';
-  return new Date().toLocaleTimeString(loc, {hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
+  return new Date().toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
 }
 
-function autoItems(){
+function autoItems() {
   const now = new Date(), h = now.getHours(), loc = lang === 'id' ? 'id-ID' : 'en-US';
-  let greet = lang === 'id' ? (h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam')
-                            : (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening');
-  const dateStr = now.toLocaleDateString(loc, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
-  
+  const greet = lang === 'id'
+    ? (h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam')
+    : (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening');
+  const dateStr = now.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   return [
-    {text: `${greet}! ${TICKER[lang][0]}`},
-    {text: dateStr + ' • ', clock: true},
-    ...TICKER[lang].slice(1).map(x => ({text: x}))
+    { text: `${greet}! ${TICKER[lang][0]}` },
+    { text: dateStr + ' • ', clock: true },
+    ...TICKER[lang].slice(1).map(x => ({ text: x }))
   ];
 }
 
 let tickX = 0, tickHalf = 0, tickPaused = false, tickLast = 0;
-const TICK_SPEED = 50; 
-
-function renderTicker(){
+function renderTicker() {
   const track = $('tickerTrack');
   if (!track) return;
   const items = autoItems();
   const one = items.map(() => `<span class="ticker-item"></span>`).join('');
-  const half = `<div class="ticker-half">${one}</div>`;
-  track.innerHTML = half + half;
+  track.innerHTML = `<div class="ticker-half">${one}</div><div class="ticker-half">${one}</div>`;
 
   $$('.ticker-item', track).forEach((el, i) => {
     const it = items[i % items.length];
     el.innerHTML = '';
     if (it.clock) {
       el.appendChild(document.createTextNode(it.text));
-      const c = document.createElement('span'); 
-      c.className = 'ticker-clock font-mono text-church-accent ml-1 font-semibold'; 
+      const c = document.createElement('span');
+      c.className = 'ticker-clock font-mono text-amber-600 dark:text-church-accent ml-1 font-bold';
       c.textContent = clockText();
       el.appendChild(c);
     } else {
       el.textContent = it.text;
     }
   });
-
   tickHalf = track.scrollWidth / 2;
-  if (tickHalf > 0) tickX = tickX % tickHalf; else tickX = 0;
+  if (tickHalf > 0) tickX = tickX % tickHalf;
 }
 
-function stepTicker(now){
+function stepTicker(now) {
   if (!tickLast) tickLast = now;
   const dt = (now - tickLast) / 1000;
   tickLast = now;
-
   if (!tickPaused && tickHalf > 0) {
-    tickX += TICK_SPEED * dt;
+    tickX += 48 * dt;
     if (tickX >= tickHalf) tickX -= tickHalf;
     const track = $('tickerTrack');
     if (track) track.style.transform = `translate3d(${-tickX}px, 0, 0)`;
   }
-
-  const clocks = document.querySelectorAll('.ticker-clock');
-  if (clocks.length > 0) {
+  document.querySelectorAll('.ticker-clock').forEach(c => {
     const ct = clockText();
-    clocks.forEach(c => { if (c.textContent !== ct) c.textContent = ct; });
-  }
-
+    if (c.textContent !== ct) c.textContent = ct;
+  });
   requestAnimationFrame(stepTicker);
 }
-
-const tickView = $('tickerView');
-if (tickView) {
-  tickView.addEventListener('mouseenter', () => tickPaused = true);
-  tickView.addEventListener('mouseleave', () => tickPaused = false);
+if ($('tickerView')) {
+  $('tickerView').addEventListener('mouseenter', () => tickPaused = true);
+  $('tickerView').addEventListener('mouseleave', () => tickPaused = false);
 }
 requestAnimationFrame(stepTicker);
 
-/* ===== BAHASA, TEMA, DAN BANNER ===== */
+/* ===== AUTOMATIC & MANUAL THEME, LANGUAGE & TICKER CLOSE ===== */
 $('langBtn').addEventListener('click', () => {
   lang = lang === 'id' ? 'en' : 'id';
   localStorage.setItem('lang', lang);
@@ -549,40 +1065,51 @@ $('langBtn').addEventListener('click', () => {
 });
 
 const root = document.documentElement;
-function syncIcon(){ $('themeIcon').className = 'fa-solid ' + (root.classList.contains('dark') ? 'fa-sun' : 'fa-moon'); }
+
+function syncIcon() {
+  $('themeIcon').className = 'fa-solid ' + (root.classList.contains('dark') ? 'fa-sun' : 'fa-moon');
+}
+
+function checkAutoTheme() {
+  if (sessionStorage.getItem('themeOverride')) return;
+  const h = new Date().getHours();
+  const isNight = (h >= 18 || h < 6);
+  root.classList.toggle('dark', isNight);
+  syncIcon();
+}
 
 $('themeBtn').addEventListener('click', () => {
   root.classList.toggle('dark');
-  localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+  sessionStorage.setItem('themeOverride', root.classList.contains('dark') ? 'dark' : 'light');
   syncIcon();
 });
 
+setInterval(checkAutoTheme, 60000);
+
 const closeWarn = () => {
-  const topwarn = $('topwarn');
-  if (topwarn) topwarn.remove();
-  const navbar = $('navbar');
-  if (navbar) {
-    navbar.classList.remove('top-9');
-    navbar.classList.add('top-0');
+  if ($('topwarn')) $('topwarn').remove();
+  if ($('navbar')) {
+    $('navbar').classList.remove('top-[34px]');
+    $('navbar').classList.add('top-0');
   }
 };
-
-if (sessionStorage.getItem('warnClosed')) {
-  closeWarn();
-} else {
-  const warnBtn = $('warn-close');
-  if (warnBtn) {
-    warnBtn.addEventListener('click', () => {
-      sessionStorage.setItem('warnClosed', '1');
-      closeWarn();
-    });
-  }
+if (sessionStorage.getItem('warnClosed')) closeWarn();
+else if ($('warn-close')) {
+  $('warn-close').addEventListener('click', () => {
+    sessionStorage.setItem('warnClosed', '1');
+    closeWarn();
+  });
 }
 
 render();
 
-/* ===== NAVBAR MOBILE & SCROLL EFFECT ===== */
-addEventListener('scroll', () => $('navbar').classList.toggle('shadow-xl', scrollY > 50));
+/* ===== SCROLL PROGRESS, MENU & REVEAL ===== */
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  $('progress').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+});
+
 const mm = $('mobile-menu');
 $('mobile-menu-btn').addEventListener('click', () => mm.classList.toggle('open'));
 mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mm.classList.remove('open')));
@@ -593,20 +1120,26 @@ const io = new IntersectionObserver((es, o) => es.forEach(e => {
     e.target.classList.add('active');
     o.unobserve(e.target);
   }
-}), { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+}), { threshold: 0.12 });
 els.forEach(e => io.observe(e));
 setTimeout(() => els.forEach(e => { if (e.getBoundingClientRect().top < innerHeight) e.classList.add('active'); }), 100);
 
-/* ===== FORMULIR KONTAK ===== */
-function showErr(k){ errKey = k; $('errTxt').textContent = t(k); $('formError').classList.remove('hidden'); $('formSuccess').classList.add('hidden'); }
+/* ===== EMAILJS CONTACT FORM ===== */
+function showErr(k) {
+  errKey = k;
+  $('errTxt').textContent = t(k);
+  $('formError').classList.remove('hidden');
+  $('formSuccess').classList.add('hidden');
+}
 
-$('contactForm').addEventListener('submit', function(ev){
+$('contactForm').addEventListener('submit', function(ev) {
   ev.preventDefault();
   const b = $('submitBtn'), ok = $('formSuccess'), er = $('formError');
-  ok.classList.add('hidden'); er.classList.add('hidden');
-  
-  if ($('hp').value) return; // bot trap
-  
+  ok.classList.add('hidden');
+  er.classList.add('hidden');
+
+  if ($('hp').value) return;
+
   const name = this.from_name.value.trim();
   const contact = this.user_contact.value.trim();
   const msg = this.message.value.trim();
