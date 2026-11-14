@@ -262,7 +262,7 @@ dialog::backdrop {
         </h2>
       </div>
       <p class="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm mt-3 max-w-xl mx-auto" data-i18n="ev_p">
-        Simpan tanggalnya ke kalender Anda supaya tidak terlewat.
+        Simpan tanggalnya ke Google Calendar Anda supaya tidak terlewat.
       </p>
     </div>
 
@@ -343,7 +343,7 @@ const EN = {
   hero_p: 'Follow the latest congregation news, devotionals, and the full schedule of EL-GIBBOR Family events in one place.',
   btn_ev: 'View Events Calendar', btn_art: 'Read Articles', back: 'Back to Home',
   ev_t: 'EVENTS CALENDAR',
-  ev_p: 'Save the dates to your calendar so you never miss them.',
+  ev_p: 'Save the dates to your Google Calendar so you never miss them.',
   bl_t: 'ARTICLES &amp; NEWS',
   bl_p: 'Discover devotionals, congregation ministry updates, and latest worship guides.',
   empty: 'No matching articles.',
@@ -366,7 +366,7 @@ const D = {
   miss: ['Jangan terlewat', 'Don’t miss it'],
   tbd_time: ['Waktu segera diumumkan', 'Time to be announced'],
   tbd_date: ['Tanggal segera diumumkan', 'Date to be announced'],
-  cal: ['Tambah ke Kalender', 'Add to Calendar'],
+  cal: ['Tambah ke Google Calendar', 'Add to Google Calendar'],
   ask: ['Tanya via WhatsApp', 'Ask on WhatsApp'],
   read: ['Baca Selengkapnya', 'Read More']
 };
@@ -385,8 +385,9 @@ const EVENTS = [
     id: 'natal-2026',
     warn: true,
     iso: '2026-12-13',
+    durationHours: 2,
     t: ['Ibadah Natal EL-GIBBOR Family', 'EL-GIBBOR Family Christmas Service'],
-    place: ['Gereja GPdI EL-GIBBOR', 'GPdI EL-GIBBOR Church'],
+    place: ['Gereja GPdI EL-GIBBOR, Muara Kaman Ilir', 'GPdI EL-GIBBOR Church, Muara Kaman Ilir'],
     time: ['18.00 WITA', '18.00 WITA'],
     d: ['Mari rayakan Natal bersama keluarga besar EL-GIBBOR Family. Dibuka untuk umum!', 'Celebrate Christmas with the EL-GIBBOR Family. Open to the public!']
   },
@@ -394,8 +395,9 @@ const EVENTS = [
     id: 'akhir-tahun-2026',
     warn: false,
     iso: '2026-12-31',
+    durationHours: 2,
     t: ['Ibadah Tutup Tahun', 'Year-End Service'],
-    place: ['Gereja GPdI EL-GIBBOR', 'GPdI EL-GIBBOR Church'],
+    place: ['Gereja GPdI EL-GIBBOR, Muara Kaman Ilir', 'GPdI EL-GIBBOR Church, Muara Kaman Ilir'],
     time: ['22.00 WITA', '22.00 WITA'],
     d: ['Menutup tahun dengan ucapan syukur dan doa bersama.', 'Closing the year with thanksgiving and prayer together.']
   },
@@ -404,7 +406,7 @@ const EVENTS = [
     warn: false,
     iso: null,
     t: ['Seminar Pembinaan Jemaat', 'Congregation Seminar'],
-    place: ['Gereja GPdI EL-GIBBOR', 'GPdI EL-GIBBOR Church'],
+    place: ['Gereja GPdI EL-GIBBOR, Muara Kaman Ilir', 'GPdI EL-GIBBOR Church, Muara Kaman Ilir'],
     time: null,
     d: ['Detail seminar akan segera diumumkan. Pantau terus halaman ini.', 'Seminar details will be announced soon. Stay tuned to this page.']
   }
@@ -491,6 +493,41 @@ const statics = [...document.querySelectorAll('[data-i18n]')];
 statics.forEach(e => e.dataset.idText = e.innerHTML);
 const catName = c => L(CATS.find(x => x[0] === c)[1]);
 
+/* ===== GOOGLE CALENDAR URL GENERATOR ===== */
+function googleCalUrl(e) {
+  const [y, m, d] = e.iso.split('-').map(Number);
+  const pad = n => String(n).padStart(2, '0');
+  const timeStr = e.time ? L(e.time) : '';
+  const match = timeStr.match(/(\d{1,2})[.:](\d{2})/);
+  let dates = '';
+
+  if (match) {
+    const hh = parseInt(match[1], 10);
+    const mm = parseInt(match[2], 10);
+    const dur = e.durationHours || 2;
+    const start = `${y}${pad(m)}${pad(d)}T${pad(hh)}${pad(mm)}00`;
+    const endObj = new Date(Date.UTC(y, m - 1, d, hh + dur, mm, 0));
+    const end = `${endObj.getUTCFullYear()}${pad(endObj.getUTCMonth() + 1)}${pad(endObj.getUTCDate())}T${pad(endObj.getUTCHours())}${pad(endObj.getUTCMinutes())}00`;
+    dates = `${start}/${end}`;
+  } else {
+    const start = `${y}${pad(m)}${pad(d)}`;
+    const nextObj = new Date(Date.UTC(y, m - 1, d + 1));
+    const end = `${nextObj.getUTCFullYear()}${pad(nextObj.getUTCMonth() + 1)}${pad(nextObj.getUTCDate())}`;
+    dates = `${start}/${end}`;
+  }
+
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: L(e.t),
+    dates: dates,
+    details: L(e.d),
+    location: L(e.place),
+    ctz: 'Asia/Makassar'
+  });
+
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
 /* ===== RENDER KALENDER ACARA ===== */
 function status(e) {
   if (!e.iso) return { k: 'soon', txt: t('soon') };
@@ -538,34 +575,13 @@ function renderEvents() {
           </div>
 
           <div class="flex flex-wrap gap-2.5 text-xs font-bold uppercase tracking-wider">
-            ${e.iso && !done ? `<button data-ics="${e.id}" class="px-4 py-2 rounded bg-zinc-950 text-white dark:bg-white dark:text-black hover:bg-church-accent hover:text-black dark:hover:bg-church-accent transition"><i class="fa-regular fa-calendar-plus mr-1.5"></i>${t('cal')}</button>` : ''}
-            <a href="https://wa.me/628?text=${encodeURIComponent(L(e.t))}" target="_blank" rel="noopener" class="px-4 py-2 rounded border border-zinc-300 dark:border-white/20 text-zinc-900 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black transition"><i class="fa-brands fa-whatsapp mr-1.5"></i>${t('ask')}</a>
+            ${e.iso && !done ? `<a href="${googleCalUrl(e)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded bg-zinc-950 text-white dark:bg-white dark:text-black hover:bg-church-accent hover:text-black dark:hover:bg-church-accent transition"><i class="fa-brands fa-google mr-1.5"></i>${t('cal')}</a>` : ''}
+            <a href="https://wa.me/628?text=${encodeURIComponent(L(e.t))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded border border-zinc-300 dark:border-white/20 text-zinc-900 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black transition"><i class="fa-brands fa-whatsapp mr-1.5"></i>${t('ask')}</a>
           </div>
         </div>
       </div>
     `;
   }).join('');
-
-  document.querySelectorAll('[data-ics]').forEach(b => b.onclick = () => ics(EVENTS.find(e => e.id === b.dataset.ics)));
-}
-
-function ics(e) {
-  const [y, m, d] = e.iso.split('-').map(Number);
-  const nx = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10).replace(/-/g, '');
-  const s = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//EL-GIBBOR Family//ID',
-    'BEGIN:VEVENT', 'UID:' + e.id + '@elgibborfamily',
-    'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d{3}/g, ''),
-    'DTSTART;VALUE=DATE:' + e.iso.replace(/-/g, ''),
-    'DTEND;VALUE=DATE:' + nx,
-    'SUMMARY:' + L(e.t),
-    'LOCATION:' + L(e.place),
-    'END:VEVENT', 'END:VCALENDAR'
-  ].join('\r\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([s], { type: 'text/calendar' }));
-  a.download = e.id + '.ics';
-  a.click();
 }
 
 /* ===== RENDER ARTIKEL & BERITA ===== */
@@ -799,4 +815,4 @@ setTimeout(() => els.forEach(e => { if (e.getBoundingClientRect().top < innerHei
 render();
 </script>
 </body>
-</html>
+</html>v
