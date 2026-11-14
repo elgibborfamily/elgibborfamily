@@ -179,6 +179,7 @@ tailwind.config = {
     <!-- Micro Uppercase Links -->
     <div class="hidden lg:flex items-center gap-6 text-[11px] font-bold tracking-[0.12em] uppercase text-zinc-600 dark:text-zinc-300">
       <a href="#beranda" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_home">Beranda</a>
+      <a href="#renungan" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_dev">Renungan</a>
       <a href="#acara-utama" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_events">Acara</a>
       <a href="#kalender" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_cal">Kalender</a>
       <a href="#jadwal-pelayanan" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_sched">Jadwal &amp; Pelayanan</a>
@@ -205,12 +206,13 @@ tailwind.config = {
   <div id="mobile-menu" class="bg-white dark:bg-obsidian-900 border-t border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-zinc-100">
     <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs font-bold uppercase tracking-widest">
       <a href="#beranda" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_home">Beranda</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
+      <a href="#renungan" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_dev">Renungan Harian</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="#acara-utama" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_events">Acara Mendatang</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="#kalender" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_cal">Kalender Ibadah</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="#jadwal-pelayanan" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_sched">Jadwal &amp; Pelayanan</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="#tentang" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_about">Tentang Kami</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="blog.html" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_blog">Blog &amp; Berita</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
-      <a href="#kontak" class="sm:col-span-2 px-3.5 py-2.5 rounded bg-zinc-950 text-white dark:bg-white dark:text-black text-center hover:opacity-90" data-i18n="contact">Hubungi Kami</a>
+      <a href="#kontak" class="px-3.5 py-2.5 rounded bg-zinc-950 text-white dark:bg-white dark:text-black text-center hover:opacity-90" data-i18n="contact">Hubungi Kami</a>
     </div>
   </div>
 </nav>
@@ -248,8 +250,35 @@ tailwind.config = {
   </div>
 </header>
 
+<!-- SECTION 0: RENUNGAN & FIRMAN TUHAN (SEBELUM ACARA MENDATANG) -->
+<section id="renungan" class="py-20 bg-white text-zinc-950 dark:bg-obsidian-950 dark:text-white border-b border-zinc-200 dark:border-white/10 scroll-mt-20 transition-colors duration-300">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal">
+    <div class="text-center mb-12">
+      <div class="watermark-box">
+        <span class="watermark-bg text-black/[0.05] dark:text-white/[0.04]" aria-hidden="true">DEVOTION</span>
+        <h2 class="relative z-10 font-display font-extrabold text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight" data-i18n="dev_t">
+          RENUNGAN &amp; FIRMAN
+        </h2>
+      </div>
+      <p class="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm mt-3 max-w-xl mx-auto" data-i18n="dev_sub">
+        Kuatkan iman Anda setiap hari melalui renungan singkat Firman Tuhan dan kabar pelayanan jemaat.
+      </p>
+    </div>
+
+    <div id="devotional-list" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+    <div class="mt-10 text-center">
+      <a href="blog.html#blog" class="inline-flex items-center gap-2.5 px-7 py-3 rounded-lg bg-zinc-950 text-white dark:bg-white dark:text-black hover:bg-church-accent hover:text-black dark:hover:bg-church-accent text-xs font-extrabold uppercase tracking-[0.14em] transition shadow-md">
+        <i class="fa-solid fa-book-open"></i>
+        <span data-i18n="dev_all">Baca Semua Renungan di Blog</span>
+        <i class="fa-solid fa-arrow-right text-[11px]"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- SECTION 1: FEATURED EVENTS SPOTLIGHT -->
-<section id="acara-utama" class="py-20 bg-white text-zinc-950 dark:bg-obsidian-950 dark:text-white transition-colors duration-300">
+<section id="acara-utama" class="py-20 bg-white text-zinc-950 dark:bg-obsidian-950 dark:text-white scroll-mt-20 transition-colors duration-300">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
     <div class="text-center mb-12">
       <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight" data-i18n="ev_t">
@@ -453,10 +482,13 @@ emailjs.init(EJS.key);
 const EN = {
   ticker_title: 'ANNOUNCEMENT',
   menu_lbl: 'MENU',
-  n_home: 'Home', n_events: 'Events', n_cal: 'Calendar', n_sched: 'Schedule & Ministries', n_about: 'About', n_blog: 'Blog', contact: 'Contact Us',
+  n_home: 'Home', n_dev: 'Devotional', n_events: 'Events', n_cal: 'Calendar', n_sched: 'Schedule & Ministries', n_about: 'About', n_blog: 'Blog', contact: 'Contact Us',
   h1: 'WHAT’S HAPPENING AT <br>EL-GIBBOR FAMILY',
   hero_p: 'PLAN YOUR MONTH OF WORSHIP, SERVICE, AND SPIRITUAL GROWTH WITH US.',
   btn1: 'View Worship Schedule', btn_blog: 'Blog & Events', btn2: 'Contact Us',
+  dev_t: 'DEVOTIONALS &amp; WORD',
+  dev_sub: 'Strengthen your faith daily through short devotionals from God’s Word and congregation updates.',
+  dev_all: 'Read All Devotionals on Blog',
   ev_t: 'UPCOMING EVENTS',
   ev_sub: 'Don’t miss these upcoming experiences designed to help you connect and grow.',
   cal_t: 'EVENT CALENDAR',
@@ -491,6 +523,7 @@ const D = {
   left: ['hari lagi', 'days left'],
   past: ['Sudah lewat', 'Past'],
   miss: ['Jangan terlewat', 'Don’t miss it'],
+  read_blog: ['Baca di Blog', 'Read on Blog'],
   learn: ['Selengkapnya', 'Learn More'],
   join: ['Kenali Lebih Dekat', 'Join Us'],
   ph_name: ['Masukkan nama lengkap Anda', 'Enter your full name'],
@@ -500,6 +533,40 @@ const D = {
   bad: ['Masukkan alamat email atau nomor HP yang valid.', 'Please enter a valid email address or phone number.'],
   wait: ['Mohon tunggu sebentar sebelum mengirim pesan lagi.', 'Please wait a moment before sending another message.']
 };
+
+/* ===== DATA RENUNGAN (TERTAUT KE BLOG.HTML) ===== */
+const DEVOTIONALS = [
+  {
+    cat: ['Renungan • Lukas 10:27', 'Devotional • Luke 10:27'],
+    date: ['5 November 2026', 'November 5, 2026'],
+    title: ['Mengasihi Tuhan dan Sesama', 'Loving God and Our Neighbor'],
+    excerpt: [
+      'Renungan singkat tentang kasih sebagai dasar hidup bersama dalam keluarga dan jemaat: mengasihi Tuhan dengan segenap hati dan sesama seperti diri sendiri.',
+      'A short devotional on love as the foundation of life together in family and church: loving God with all our heart and loving our neighbor as ourselves.'
+    ],
+    href: 'blog.html#blog'
+  },
+  {
+    cat: ['Berita & Renungan', 'News & Devotional'],
+    date: ['8 November 2026', 'November 8, 2026'],
+    title: ['Alkitab YouVersion EL-GIBBOR', 'EL-GIBBOR YouVersion Bible'],
+    excerpt: [
+      'Kini Gereja kami telah hadir di aplikasi Alkitab YouVersion untuk mendampingi renungan harian dan rencana bacaan Alkitab Anda setiap hari.',
+      'Our church is now featured on the YouVersion Bible app to accompany your daily devotionals and Bible reading plans.'
+    ],
+    href: 'blog.html#blog'
+  },
+  {
+    cat: ['Panduan Jemaat', 'Congregation Guide'],
+    date: ['28 Oktober 2026', 'October 28, 2026'],
+    title: ['Panduan Pengunjung Baru', 'A Guide for First-Time Visitors'],
+    excerpt: [
+      'Informasi lengkap jadwal ibadah Minggu, Sekolah Minggu, Pemuda, dan Ibadah Tengah Minggu bagi Anda yang baru pertama kali hadir bersama kami.',
+      'Complete information on Sunday Worship, Sunday School, Youth, and Midweek Services for first-time visitors joining our church family.'
+    ],
+    href: 'blog.html#blog'
+  }
+];
 
 /* ===== DATA KONTEN GEREJA (ID & EN) ===== */
 const ABOUT = [
@@ -709,6 +776,34 @@ const daysLeft = iso => Math.ceil((new Date(iso + 'T00:00:00') - new Date().setH
 
 const statics = [...document.querySelectorAll('[data-i18n]')];
 statics.forEach(e => e.dataset.idText = e.innerHTML);
+
+/* ===== RENDER RENUNGAN SECTION ===== */
+function renderDevotionals() {
+  $('devotional-list').innerHTML = DEVOTIONALS.map(item => `
+    <article class="rounded-2xl bg-zinc-50 dark:bg-obsidian-900 border border-zinc-200 dark:border-white/10 p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:-translate-y-1 hover:border-zinc-900 dark:hover:border-white/30 transition-all duration-300">
+      <div>
+        <div class="flex items-center justify-between gap-2 text-[11px] mb-4">
+          <span class="px-2.5 py-1 rounded bg-white dark:bg-obsidian-800 border border-zinc-200 dark:border-white/10 font-extrabold uppercase tracking-wider text-amber-700 dark:text-church-accent">
+            ${L(item.cat)}
+          </span>
+          <span class="text-zinc-500 dark:text-zinc-400 font-medium">${L(item.date)}</span>
+        </div>
+        <h3 class="font-display font-extrabold text-lg sm:text-xl text-zinc-950 dark:text-white mb-3 leading-snug">
+          <a href="${item.href}" class="hover:text-amber-600 dark:hover:text-church-accent transition-colors">${L(item.title)}</a>
+        </h3>
+        <p class="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed mb-6">
+          ${L(item.excerpt)}
+        </p>
+      </div>
+      <div>
+        <a href="${item.href}" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-zinc-900 dark:border-white/25 text-zinc-950 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black text-[11px] font-bold uppercase tracking-wider transition">
+          <span>${t('read_blog')}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </article>
+  `).join('');
+}
 
 /* ===== RENDER FEATURED SPOTLIGHT ===== */
 function renderSpotlight() {
@@ -984,6 +1079,7 @@ function render() {
     `;
   }).join('');
 
+  renderDevotionals();
   renderSpotlight();
   renderCalendar();
   renderAttendSection();
