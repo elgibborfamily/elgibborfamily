@@ -10,10 +10,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-<!-- Terapkan tema otomatis berdasarkan jam (18.00 - 05.59 = Gelap, 06.00 - 17.59 = Terang) -->
+<!-- Terapkan tema otomatis berdasarkan jam (18.00 - 05.59 = Gelap, 06.00 - 17.59 = Terang) & sinkron antar halaman -->
 <script>
 (function(){
-  var manual = sessionStorage.getItem('themeOverride');
+  var todayStr = new Date().toDateString();
+  var savedDay = localStorage.getItem('themeOverrideDay');
+  if (savedDay && savedDay !== todayStr) {
+    localStorage.removeItem('themeOverride');
+    localStorage.removeItem('themeOverrideDay');
+  }
+  var manual = localStorage.getItem('themeOverride') || sessionStorage.getItem('themeOverride');
   var h = new Date().getHours();
   var isNight = (h >= 18 || h < 6);
   var isDark = manual ? (manual === 'dark') : isNight;
@@ -167,11 +173,11 @@ dialog::backdrop {
   </button>
 </div>
 
-<!-- Top Navbar (Konsisten dengan index.html) -->
+<!-- Top Navbar (Seragam 100% dengan index.html) -->
 <nav id="navbar" class="fixed w-full z-50 top-[34px] bg-white/95 dark:bg-obsidian-900/95 backdrop-blur-md text-zinc-900 dark:text-white border-b border-zinc-200 dark:border-white/10 shadow-sm transition-colors duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
     <!-- Brand Logo -->
-    <a href="index.html" class="flex items-center gap-3 group">
+    <a href="index.html#beranda" class="flex items-center gap-3 group">
       <img src="elgibborfix.jpeg" alt="Logo GPdI EL-GIBBOR" class="h-9 w-9 rounded-md object-cover ring-1 ring-zinc-900/15 dark:ring-white/20 group-hover:scale-105 transition-transform">
       <div class="leading-none">
         <span class="font-display font-extrabold text-sm sm:text-base tracking-tight uppercase block text-zinc-950 dark:text-white">EL-GIBBOR</span>
@@ -181,7 +187,8 @@ dialog::backdrop {
 
     <!-- Micro Uppercase Links -->
     <div class="hidden lg:flex items-center gap-6 text-[11px] font-bold tracking-[0.12em] uppercase text-zinc-600 dark:text-zinc-300">
-      <a href="index.html" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_home">Beranda</a>
+      <a href="index.html#beranda" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_home">Beranda</a>
+      <a href="index.html#renungan" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_dev">Renungan</a>
       <a href="#acara" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_events">Acara</a>
       <a href="index.html#kalender" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_cal">Kalender</a>
       <a href="index.html#jadwal-pelayanan" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_sched">Jadwal &amp; Pelayanan</a>
@@ -207,52 +214,89 @@ dialog::backdrop {
   <!-- Collapsible Menu Drawer -->
   <div id="mobile-menu" class="bg-white dark:bg-obsidian-900 border-t border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-zinc-100">
     <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs font-bold uppercase tracking-widest">
-      <a href="index.html" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_home">Beranda</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
+      <a href="index.html#beranda" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_home">Beranda</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
+      <a href="index.html#renungan" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_dev">Renungan Harian</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="#acara" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_events">Kalender Acara</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="index.html#kalender" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_cal">Kalender Ibadah</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="index.html#jadwal-pelayanan" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_sched">Jadwal &amp; Pelayanan</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="index.html#tentang" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_about">Tentang Kami</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="#blog" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_blog">Blog &amp; Berita</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
-      <a href="index.html#kontak" class="sm:col-span-2 px-3.5 py-2.5 rounded bg-zinc-950 text-white dark:bg-white dark:text-black text-center hover:opacity-90" data-i18n="contact">Hubungi Kami</a>
+      <a href="index.html#kontak" class="px-3.5 py-2.5 rounded bg-zinc-950 text-white dark:bg-white dark:text-black text-center hover:opacity-90" data-i18n="contact">Hubungi Kami</a>
     </div>
   </div>
 </nav>
 
-<!-- HERO SECTION -->
-<header class="relative pt-32 pb-20 sm:pt-40 sm:pb-24 bg-zinc-950 dark:bg-obsidian-950 text-white overflow-hidden">
-  <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=1400&auto=format&fit=crop" alt="Blog & Acara EL-GIBBOR Family" class="absolute inset-0 w-full h-full object-cover opacity-30">
-  <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/75 via-zinc-950/65 to-white dark:to-obsidian-950"></div>
+<!-- HERO SECTION (Seragam dengan index.html) -->
+<header class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 bg-zinc-950 dark:bg-obsidian-950 text-white overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=1400&auto=format&fit=crop" alt="Blog & Acara EL-GIBBOR Family" class="absolute inset-0 w-full h-full object-cover opacity-35">
+  <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/75 via-zinc-950/60 to-white dark:to-obsidian-950"></div>
 
   <!-- Diagonal Architectural Side Strips -->
-  <div class="hidden md:block absolute left-0 top-1/4 w-3.5 h-44 bg-zinc-900 dark:bg-white diag-left opacity-95"></div>
-  <div class="hidden md:block absolute right-0 top-1/4 w-3.5 h-44 bg-zinc-900 dark:bg-white diag-right opacity-95"></div>
+  <div class="hidden md:block absolute left-0 top-1/4 w-3.5 h-48 bg-zinc-900 dark:bg-white diag-left opacity-95"></div>
+  <div class="hidden md:block absolute right-0 top-1/4 w-3.5 h-48 bg-zinc-900 dark:bg-white diag-right opacity-95"></div>
 
   <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center reveal">
-    <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-church-accent mb-4 drop-shadow">
-      <i class="fa-solid fa-newspaper mr-1.5"></i> <span data-i18n="hero_badge">BLOG &amp; ACARA • EL-GIBBOR FAMILY</span>
+    <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-zinc-200 mb-4 drop-shadow" data-i18n="hero_badge">
+      GPdI EL-GIBBOR FAMILY • BLOG &amp; ACARA
     </p>
     <h1 class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight leading-[1.06] mb-5 text-white drop-shadow-sm" data-i18n="h1">
       KABAR, RENUNGAN &amp; ACARA
     </h1>
-    <p class="text-xs sm:text-sm font-medium text-zinc-200 max-w-2xl mx-auto mb-8 leading-relaxed drop-shadow-sm" data-i18n="hero_p">
-      Ikuti kabar terbaru jemaat, renungan, dan seluruh jadwal acara EL-GIBBOR Family dalam satu tempat.
+    <p class="text-[11px] sm:text-xs md:text-sm font-bold uppercase tracking-[0.16em] text-zinc-200 max-w-2xl mx-auto mb-9 leading-relaxed drop-shadow-sm" data-i18n="hero_p">
+      IKUTI KABAR TERBARU JEMAAT, RENUNGAN FIRMAN TUHAN, DAN JADWAL ACARA EL-GIBBOR FAMILY DALAM SATU TEMPAT.
     </p>
     <div class="flex flex-wrap items-center justify-center gap-3">
-      <a href="#acara" class="px-6 py-2.5 rounded border border-white/70 bg-black/50 hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-[0.14em] transition-all" data-i18n="btn_ev">
+      <a href="#blog" class="px-7 py-2.5 rounded border border-white/70 bg-black/50 hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-[0.14em] transition-all" data-i18n="btn_art">
+        Baca Renungan &amp; Artikel
+      </a>
+      <a href="#acara" class="px-7 py-2.5 rounded border border-white/30 bg-white/15 backdrop-blur hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-[0.14em] transition-all" data-i18n="btn_ev">
         Lihat Kalender Acara
       </a>
-      <a href="#blog" class="px-6 py-2.5 rounded bg-white text-black hover:bg-church-accent text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-md" data-i18n="btn_art">
-        Baca Artikel
-      </a>
-      <a href="index.html" class="px-6 py-2.5 rounded border border-white/30 bg-white/15 backdrop-blur hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-[0.14em] transition-all" data-i18n="back">
+      <a href="index.html" class="px-7 py-2.5 rounded bg-white text-black hover:bg-church-accent text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-md" data-i18n="back">
         Kembali ke Beranda
       </a>
     </div>
   </div>
 </header>
 
-<!-- SECTION 1: KALENDER ACARA -->
-<section id="acara" class="py-20 bg-white text-zinc-950 dark:bg-obsidian-950 dark:text-white scroll-mt-24 transition-colors duration-300">
+<!-- SECTION 1: ARTIKEL, RENUNGAN & BERITA -->
+<section id="blog" class="py-20 bg-white text-zinc-950 dark:bg-obsidian-950 dark:text-white border-b border-zinc-200 dark:border-white/10 scroll-mt-24 transition-colors duration-300">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal">
+    <div class="text-center mb-12">
+      <div class="watermark-box">
+        <span class="watermark-bg text-black/[0.05] dark:text-white/[0.04]" aria-hidden="true">DEVOTION</span>
+        <h2 class="relative z-10 font-display font-extrabold text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight" data-i18n="bl_t">
+          RENUNGAN, ARTIKEL &amp; BERITA
+        </h2>
+      </div>
+      <p class="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm mt-3 max-w-xl mx-auto" data-i18n="bl_p">
+        Temukan renungan Firman Tuhan, kabar pelayanan jemaat, dan panduan ibadah terbaru.
+      </p>
+    </div>
+
+    <!-- Filter Chips & Search Bar -->
+    <div class="flex flex-col md:flex-row gap-4 md:items-center justify-between mb-8">
+      <div id="chips" class="flex flex-wrap gap-2" role="tablist"></div>
+      <label class="relative md:w-72">
+        <span class="sr-only">Search</span>
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+        <input id="q" type="search" class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-zinc-50 dark:bg-obsidian-900 border border-zinc-300 dark:border-white/15 text-zinc-900 dark:text-white text-xs sm:text-sm focus:border-zinc-950 dark:focus:border-church-accent outline-none transition">
+      </label>
+    </div>
+
+    <!-- Articles Grid -->
+    <div id="posts" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <p id="empty" class="hidden text-center py-12 text-zinc-500 dark:text-zinc-400 text-sm font-medium" data-i18n="empty">
+      Tidak ada artikel yang cocok.
+    </p>
+  </div>
+</section>
+
+<!-- SECTION 2: KALENDER ACARA -->
+<section id="acara" class="py-24 bg-canvas-soft text-zinc-950 dark:bg-obsidian-900 dark:text-white relative scroll-mt-24 transition-colors duration-300">
+  <div class="hidden md:block absolute left-0 bottom-16 w-3 h-40 bg-zinc-950 dark:bg-white diag-left opacity-90"></div>
+  <div class="hidden md:block absolute right-0 bottom-16 w-3 h-40 bg-zinc-950 dark:bg-white diag-right opacity-90"></div>
+
   <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
     <div class="text-center mb-12">
       <div class="watermark-box">
@@ -270,39 +314,6 @@ dialog::backdrop {
   </div>
 </section>
 
-<!-- SECTION 2: ARTIKEL & BERITA -->
-<section id="blog" class="py-24 bg-canvas-soft text-zinc-950 dark:bg-obsidian-900 dark:text-white border-t border-zinc-200 dark:border-white/10 scroll-mt-24 transition-colors duration-300">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal">
-    <div class="text-center mb-12">
-      <div class="watermark-box">
-        <span class="watermark-bg text-black/[0.05] dark:text-white/[0.04]" aria-hidden="true">JOURNAL</span>
-        <h2 class="relative z-10 font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight" data-i18n="bl_t">
-          ARTIKEL &amp; BERITA
-        </h2>
-      </div>
-      <p class="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm mt-3 max-w-xl mx-auto" data-i18n="bl_p">
-        Temukan renungan Firman Tuhan, kabar pelayanan jemaat, dan panduan ibadah terbaru.
-      </p>
-    </div>
-
-    <!-- Filter Chips & Search Bar -->
-    <div class="flex flex-col md:flex-row gap-4 md:items-center justify-between mb-8">
-      <div id="chips" class="flex flex-wrap gap-2" role="tablist"></div>
-      <label class="relative md:w-72">
-        <span class="sr-only">Search</span>
-        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
-        <input id="q" type="search" class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white dark:bg-obsidian-950 border border-zinc-300 dark:border-white/15 text-zinc-900 dark:text-white text-xs sm:text-sm focus:border-zinc-950 dark:focus:border-church-accent outline-none transition">
-      </label>
-    </div>
-
-    <!-- Articles Grid -->
-    <div id="posts" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    <p id="empty" class="hidden text-center py-12 text-zinc-500 dark:text-zinc-400 text-sm font-medium" data-i18n="empty">
-      Tidak ada artikel yang cocok.
-    </p>
-  </div>
-</section>
-
 <!-- MODAL DIALOG UNTUK MEMBACA ARTIKEL -->
 <dialog id="dlg" class="rounded-2xl w-[92%] max-w-2xl p-0 bg-white dark:bg-obsidian-900 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/15 shadow-2xl">
   <article class="p-6 sm:p-9 max-h-[85vh] overflow-y-auto">
@@ -313,7 +324,7 @@ dialog::backdrop {
   </article>
 </dialog>
 
-<!-- FOOTER (Konsisten dengan index.html) -->
+<!-- FOOTER (Seragam 100% dengan index.html) -->
 <footer class="bg-white text-zinc-600 dark:bg-obsidian-950 dark:text-zinc-400 py-12 border-t border-zinc-200 dark:border-white/10 transition-colors duration-300">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-6">
     <div class="flex items-center gap-3">
@@ -332,20 +343,134 @@ dialog::backdrop {
   </div>
 </footer>
 
+<!-- =========================================================================
+     DATA PUSAT BLOG, RENUNGAN & ACARA (SINGLE SOURCE OF TRUTH)
+     Cukup perbarui data JSON di bawah ini saat menambah/mengubah konten.
+     Halaman utama (index.html) akan otomatis tersinkronisasi!
+     Pilihan "cat" pada posts: "renungan" | "acara" | "berita" | "panduan"
+     ========================================================================= -->
+<script id="elgibbor-blog-data" type="application/json">
+{
+  "events": [
+    {
+      "id": "natal-2026",
+      "warn": true,
+      "iso": "2026-12-13",
+      "durationHours": 2,
+      "label": ["Hari Natal", "Christmas Day"],
+      "t": ["Ibadah Natal EL-GIBBOR Family", "EL-GIBBOR Family Christmas Service"],
+      "place": ["Gereja GPdI EL-GIBBOR, Muara Kaman Ilir", "GPdI EL-GIBBOR Church, Muara Kaman Ilir"],
+      "time": ["18.00 WITA", "18.00 WITA"],
+      "d": ["Mari rayakan Natal bersama keluarga besar EL-GIBBOR Family. Dibuka untuk umum!", "Celebrate Christmas with the EL-GIBBOR Family. Open to the public!"],
+      "img": "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": "akhir-tahun-2026",
+      "warn": false,
+      "iso": "2026-12-31",
+      "durationHours": 2,
+      "label": ["Tutup Tahun", "Year-End"],
+      "t": ["Ibadah Tutup Tahun", "Year-End Service"],
+      "place": ["Gereja GPdI EL-GIBBOR, Muara Kaman Ilir", "GPdI EL-GIBBOR Church, Muara Kaman Ilir"],
+      "time": ["22.00 WITA", "22.00 WITA"],
+      "d": ["Menutup tahun dengan ucapan syukur dan doa bersama.", "Closing the year with thanksgiving and prayer together."],
+      "img": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": "seminar",
+      "warn": false,
+      "iso": null,
+      "label": ["Seminar", "Seminar"],
+      "t": ["Seminar Pembinaan Jemaat", "Congregation Seminar"],
+      "place": ["Gereja GPdI EL-GIBBOR, Muara Kaman Ilir", "GPdI EL-GIBBOR Church, Muara Kaman Ilir"],
+      "time": null,
+      "d": ["Detail seminar akan segera diumumkan. Pantau terus halaman ini.", "Seminar details will be announced soon. Stay tuned to this page."],
+      "img": "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=800&auto=format&fit=crop&q=80"
+    }
+  ],
+  "posts": [
+    {
+      "id": "p2",
+      "cat": "renungan",
+      "badge": ["Renungan • Lukas 10:27", "Devotional • Luke 10:27"],
+      "iso": "2026-11-05",
+      "t": ["Mengasihi Tuhan dan Sesama", "Loving God and Our Neighbor"],
+      "x": ["Renungan singkat tentang kasih sebagai dasar hidup bersama dalam keluarga dan jemaat: mengasihi Tuhan dengan segenap hati dan sesama seperti diri sendiri.", "A short devotional on love as the foundation of life together in family and church: loving God with all our heart and loving our neighbor as ourselves."],
+      "b": [
+        ["Perikop dalam Lukas 10:27 menegaskan dua hal yang tidak terpisahkan: mengasihi Tuhan dengan segenap hati dan mengasihi sesama seperti diri sendiri.", "Luke 10:27 holds together two inseparable things: loving God with all our heart and loving our neighbor as ourselves."],
+        ["Minggu ini, pilih satu orang di sekitar Anda dan lakukan satu tindakan kasih yang nyata, sekecil apa pun.", "This week, choose one person around you and do one concrete act of love, however small."]
+      ]
+    },
+    {
+      "id": "p3",
+      "cat": "berita",
+      "badge": ["Berita & Renungan", "News & Devotional"],
+      "iso": "2026-11-08",
+      "t": ["Alkitab YouVersion EL-GIBBOR", "EL-GIBBOR YouVersion Bible"],
+      "x": ["Kini Gereja kami telah hadir di aplikasi Alkitab YouVersion untuk mendampingi renungan harian dan rencana bacaan Alkitab Anda setiap hari.", "Our church is now featured on the YouVersion Bible app to accompany your daily devotionals and Bible reading plans."],
+      "b": [
+        ["Kini Anda dapat melihat informasi Renungan dan Rencana bacaan Alkitab EL-GIBBOR Family langsung di dalam aplikasi YouVersion.", "You can now view EL-GIBBOR Family Devotional and Bible reading plan information directly inside the YouVersion app."]
+      ]
+    },
+    {
+      "id": "p1",
+      "cat": "acara",
+      "badge": ["Acara Spesial", "Special Event"],
+      "iso": "2026-11-08",
+      "t": ["Ibadah Natal 2026", "Christmas Service 2026"],
+      "x": ["Ibadah Natal EL-GIBBOR Family dijadwalkan pada 13 Desember 2026 dan terbuka untuk umum.", "The EL-GIBBOR Family Christmas Service is scheduled for 13 December 2026 and is open to the public."],
+      "b": [
+        ["Kami mengundang jemaat, keluarga, dan sahabat untuk merayakan Natal bersama di gereja GPdI EL-GIBBOR Family pada 13 Desember 2026 pukul 18.00 WITA.", "We invite the congregation, families, and friends to celebrate Christmas together at GPdI EL-GIBBOR Family on 13 December 2026 at 18.00 WITA."],
+        ["Acara ini terbuka untuk umum. Mari datang membawa sukacita dan ajak orang-orang terkasih Anda.", "This event is open to the public. Come with joy and invite your loved ones."]
+      ]
+    },
+    {
+      "id": "p4",
+      "cat": "panduan",
+      "badge": ["Panduan Jemaat", "Congregation Guide"],
+      "iso": "2026-10-28",
+      "t": ["Panduan Pengunjung Baru", "A Guide for First-Time Visitors"],
+      "x": ["Informasi lengkap jadwal ibadah Minggu, Sekolah Minggu, Pemuda, dan Ibadah Tengah Minggu bagi Anda yang baru pertama kali hadir bersama kami.", "Complete information on Sunday Worship, Sunday School, Youth, and Midweek Services for first-time visitors joining our church family."],
+      "b": [
+        ["Ibadah Raya diadakan setiap Minggu pukul 09.00 WITA di gereja. Sekolah Minggu pukul 10.00 WITA di Pastori, dan Ibadah Pemuda pukul 12.00 WITA di Rumah Youth.", "Main Worship is held every Sunday at 09.00 WITA at the church. Sunday School is at 10.00 WITA at the Parsonage, and the Youth Service is at 12.00 WITA at the Youth House."],
+        ["Ibadah Tengah Minggu setiap Rabu pukul 19.00 WITA. Kami senang menyambut Anda, datang sebagaimana adanya.", "Midweek Service is every Wednesday at 19.00 WITA. We are glad to welcome you; come as you are."]
+      ]
+    }
+  ]
+}
+</script>
+
 <script>
+/* ===== BACA DATA PUSAT & SIMPAN UNTUK SINKRONISASI KE INDEX.HTML ===== */
+const CHURCH_WA = '6285250525600';
+const BLOG_DATA = (() => {
+  try {
+    const raw = document.getElementById('elgibbor-blog-data').textContent;
+    const parsed = JSON.parse(raw);
+    localStorage.setItem('elgibbor_blog_sync', JSON.stringify(parsed));
+    return parsed;
+  } catch (err) {
+    console.error('Gagal membaca data blog:', err);
+    return { events: [], posts: [] };
+  }
+})();
+
+const EVENTS = BLOG_DATA.events || [];
+const POSTS = BLOG_DATA.posts || [];
+
 /* ===== TEKS STATIS: Indonesia dibaca dari HTML, Inggris di sini ===== */
 const EN = {
   ticker_title: 'ANNOUNCEMENT',
   menu_lbl: 'MENU',
-  n_home: 'Home', n_events: 'Events', n_cal: 'Calendar', n_sched: 'Schedule & Ministries', n_about: 'About', n_blog: 'Blog', contact: 'Contact Us',
-  hero_badge: 'BLOG &amp; EVENTS • EL-GIBBOR FAMILY',
+  n_home: 'Home', n_dev: 'Devotional', n_events: 'Events', n_cal: 'Calendar', n_sched: 'Schedule & Ministries', n_about: 'About', n_blog: 'Blog', contact: 'Contact Us',
+  hero_badge: 'GPdI EL-GIBBOR FAMILY • BLOG &amp; EVENTS',
   h1: 'NEWS, DEVOTIONALS &amp; EVENTS',
-  hero_p: 'Follow the latest congregation news, devotionals, and the full schedule of EL-GIBBOR Family events in one place.',
-  btn_ev: 'View Events Calendar', btn_art: 'Read Articles', back: 'Back to Home',
+  hero_p: 'FOLLOW THE LATEST CONGREGATION NEWS, DEVOTIONALS FROM GOD’S WORD, AND EL-GIBBOR FAMILY EVENTS IN ONE PLACE.',
+  btn_ev: 'View Events Calendar', btn_art: 'Read Devotionals &amp; Articles', back: 'Back to Home',
   ev_t: 'EVENTS CALENDAR',
   ev_p: 'Save the dates to your Google Calendar so you never miss them.',
-  bl_t: 'ARTICLES &amp; NEWS',
-  bl_p: 'Discover devotionals, congregation ministry updates, and latest worship guides.',
+  bl_t: 'DEVOTIONALS, ARTICLES &amp; NEWS',
+  bl_p: 'Discover devotionals from God’s Word, congregation ministry updates, and latest worship guides.',
   empty: 'No matching articles.',
   foot_loc: 'Muara Kaman Ilir, East Kalimantan',
   copy: '&copy; 2026 EL-GIBBOR Family. All rights reserved. Designed with love.',
@@ -354,7 +479,7 @@ const EN = {
 
 const D = {
   title: ['Blog & Acara - EL-GIBBOR Family', 'Blog & Events - EL-GIBBOR Family'],
-  search: ['Cari artikel atau topik...', 'Search articles or topics...'],
+  search: ['Cari renungan, artikel, atau topik...', 'Search devotionals, articles, or topics...'],
   theme: ['Ganti tema terang atau gelap', 'Switch light or dark theme'],
   lang: ['Ganti bahasa Indonesia atau Inggris', 'Switch Indonesian or English language'],
   menu: ['Buka atau tutup menu', 'Open or close menu'],
@@ -371,91 +496,12 @@ const D = {
   read: ['Baca Selengkapnya', 'Read More']
 };
 
-/* ===== DATA ACARA & ARTIKEL (ID & EN) ===== */
 const CATS = [
   ['all', ['Semua', 'All']],
-  ['acara', ['Acara', 'Events']],
   ['renungan', ['Renungan', 'Devotional']],
+  ['acara', ['Acara', 'Events']],
   ['berita', ['Berita', 'News']],
   ['panduan', ['Panduan', 'Guide']]
-];
-
-const EVENTS = [
-  {
-    id: 'natal-2026',
-    warn: true,
-    iso: '2026-12-13',
-    durationHours: 2,
-    t: ['Ibadah Natal EL-GIBBOR Family', 'EL-GIBBOR Family Christmas Service'],
-    place: ['Gereja GPdI EL-GIBBOR, Muara Kaman Ilir', 'GPdI EL-GIBBOR Church, Muara Kaman Ilir'],
-    time: ['18.00 WITA', '18.00 WITA'],
-    d: ['Mari rayakan Natal bersama keluarga besar EL-GIBBOR Family. Dibuka untuk umum!', 'Celebrate Christmas with the EL-GIBBOR Family. Open to the public!']
-  },
-  {
-    id: 'akhir-tahun-2026',
-    warn: false,
-    iso: '2026-12-31',
-    durationHours: 2,
-    t: ['Ibadah Tutup Tahun', 'Year-End Service'],
-    place: ['Gereja GPdI EL-GIBBOR, Muara Kaman Ilir', 'GPdI EL-GIBBOR Church, Muara Kaman Ilir'],
-    time: ['22.00 WITA', '22.00 WITA'],
-    d: ['Menutup tahun dengan ucapan syukur dan doa bersama.', 'Closing the year with thanksgiving and prayer together.']
-  },
-  {
-    id: 'seminar',
-    warn: false,
-    iso: null,
-    t: ['Seminar Pembinaan Jemaat', 'Congregation Seminar'],
-    place: ['Gereja GPdI EL-GIBBOR, Muara Kaman Ilir', 'GPdI EL-GIBBOR Church, Muara Kaman Ilir'],
-    time: null,
-    d: ['Detail seminar akan segera diumumkan. Pantau terus halaman ini.', 'Seminar details will be announced soon. Stay tuned to this page.']
-  }
-];
-
-const POSTS = [
-  {
-    id: 'p1',
-    cat: 'acara',
-    iso: '2026-11-08',
-    t: ['Ibadah Natal 2026', 'Christmas Service 2026'],
-    x: ['Ibadah Natal EL-GIBBOR Family dijadwalkan pada 13 Desember 2026 dan terbuka untuk umum.', 'The EL-GIBBOR Family Christmas Service is scheduled for 13 December 2026 and is open to the public.'],
-    b: [
-      ['Kami mengundang jemaat, keluarga, dan sahabat untuk merayakan Natal bersama di gereja GPdI EL-GIBBOR Family pada 13 Desember 2026 pukul 18.00 WITA.', 'We invite the congregation, families, and friends to celebrate Christmas together at GPdI EL-GIBBOR Family on 13 December 2026 at 18.00 WITA.'],
-      ['Acara ini terbuka untuk umum. Mari datang membawa sukacita dan ajak orang-orang terkasih Anda.', 'This event is open to the public. Come with joy and invite your loved ones.']
-    ]
-  },
-  {
-    id: 'p2',
-    cat: 'renungan',
-    iso: '2026-11-05',
-    t: ['Mengasihi Tuhan dan Sesama', 'Loving God and Our Neighbor'],
-    x: ['Renungan singkat tentang kasih sebagai dasar hidup bersama dalam keluarga dan jemaat.', 'A short devotional on love as the foundation of life together in family and church.'],
-    b: [
-      ['Perikop dalam Lukas 10:27 menegaskan dua hal yang tidak terpisahkan: mengasihi Tuhan dengan segenap hati dan mengasihi sesama seperti diri sendiri.', 'Luke 10:27 holds together two inseparable things: loving God with all our heart and loving our neighbor as ourselves.'],
-      ['Minggu ini, pilih satu orang di sekitar Anda dan lakukan satu tindakan kasih yang nyata, sekecil apa pun.', 'This week, choose one person around you and do one concrete act of love, however small.']
-    ]
-  },
-  {
-    id: 'p3',
-    cat: 'berita',
-    iso: '2026-11-08',
-    t: ['Alkitab YouVersion', 'YouVersion Bible'],
-    x: ['Kini Gereja kami telah hadir di aplikasi Alkitab YouVersion untuk renungan harian Anda.', 'Our church is now featured on the YouVersion Bible app for your daily devotionals.'],
-    b: [
-      ['Kini Anda dapat melihat informasi Renungan dan Rencana bacaan Alkitab EL-GIBBOR Family langsung di dalam aplikasi YouVersion.', 'You can now view EL-GIBBOR Family Devotional and Bible reading plan information directly inside the YouVersion app.']
-    ]
-  },
-  {
-    id: 'p4',
-    cat: 'panduan',
-    iso: '2026-10-28',
-    t: ['Panduan Pengunjung Baru', 'A Guide for First-Time Visitors'],
-    x: ['Apa yang perlu diketahui sebelum datang beribadah bersama keluarga besar EL-GIBBOR Family.', 'What to know before you come to worship with the EL-GIBBOR Family.'],
-    b: [
-      ['Ibadah Raya diadakan setiap Minggu pukul 09.00 WITA di gereja. Sekolah Minggu pukul 10.00 WITA di Pastori, dan Ibadah Pemuda pukul 12.00 WITA di Rumah Youth.', 'Main Worship is held every Sunday at 09.00 WITA at the church. Sunday School is at 10.00 WITA at the Parsonage, and the Youth Service is at 12.00 WITA at the Youth House.'],
-      ['Ibadah Tengah Minggu setiap Rabu pukul 19.00 WITA. Kami senang menyambut Anda, datang sebagaimana adanya.', 'Midweek Service is every Wednesday at 19.00 WITA. We are glad to welcome you; come as you are.']
-    ]
-  }
 ];
 
 /* ===== TICKER DATA (Sama dengan index.html) ===== */
@@ -483,7 +529,7 @@ let lang = localStorage.getItem('lang') === 'en' ? 'en' : 'id';
 let cat = 'all';
 
 const I = () => lang === 'en' ? 1 : 0;
-const L = x => x[I()];
+const L = x => Array.isArray(x) ? (x[I()] || x[0] || '') : (x || '');
 const t = k => D[k][I()];
 const daysLeft = iso => Math.ceil((new Date(iso + 'T00:00:00') - new Date().setHours(0,0,0,0)) / 864e5);
 const fmt = iso => new Date(iso + 'T00:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -491,7 +537,10 @@ const day = iso => new Date(iso + 'T00:00:00').toLocaleDateString(lang === 'en' 
 
 const statics = [...document.querySelectorAll('[data-i18n]')];
 statics.forEach(e => e.dataset.idText = e.innerHTML);
-const catName = c => L(CATS.find(x => x[0] === c)[1]);
+const catName = c => {
+  const found = CATS.find(x => x[0] === c);
+  return found ? L(found[1]) : c;
+};
 
 /* ===== GOOGLE CALENDAR URL GENERATOR ===== */
 function googleCalUrl(e) {
@@ -543,7 +592,7 @@ function renderEvents() {
     const mon = e.iso ? new Date(e.iso + 'T00:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'id-ID', { month: 'short' }) : '';
 
     return `
-      <div class="rounded-2xl bg-zinc-50 dark:bg-obsidian-900 border ${w ? 'border-amber-500 dark:border-church-accent ring-1 ring-amber-500/40 dark:ring-church-accent/40' : 'border-zinc-200 dark:border-white/15'} overflow-hidden flex flex-col sm:flex-row shadow-md dark:shadow-xl transition hover:-translate-y-0.5 ${done ? 'opacity-60' : ''}">
+      <div class="rounded-2xl bg-white dark:bg-obsidian-950 border ${w ? 'border-amber-500 dark:border-church-accent ring-1 ring-amber-500/40 dark:ring-church-accent/40' : 'border-zinc-200 dark:border-white/15'} overflow-hidden flex flex-col sm:flex-row shadow-md dark:shadow-xl transition hover:-translate-y-0.5 ${done ? 'opacity-60' : ''}">
         <div class="sm:w-40 ${w ? 'bg-church-accent text-zinc-950' : 'bg-zinc-900 text-white dark:bg-obsidian-800 dark:text-white border-b sm:border-b-0 sm:border-r border-zinc-200 dark:border-white/10'} p-5 flex sm:flex-col items-center justify-center gap-2 text-center">
           ${e.iso
             ? `<span class="text-xs uppercase font-extrabold tracking-widest">${mon}</span>
@@ -576,7 +625,7 @@ function renderEvents() {
 
           <div class="flex flex-wrap gap-2.5 text-xs font-bold uppercase tracking-wider">
             ${e.iso && !done ? `<a href="${googleCalUrl(e)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded bg-zinc-950 text-white dark:bg-white dark:text-black hover:bg-church-accent hover:text-black dark:hover:bg-church-accent transition"><i class="fa-brands fa-google mr-1.5"></i>${t('cal')}</a>` : ''}
-            <a href="https://wa.me/628?text=${encodeURIComponent(L(e.t))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded border border-zinc-300 dark:border-white/20 text-zinc-900 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black transition"><i class="fa-brands fa-whatsapp mr-1.5"></i>${t('ask')}</a>
+            <a href="https://wa.me/${CHURCH_WA}?text=${encodeURIComponent('Shalom, saya ingin bertanya tentang: ' + L(e.t))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded border border-zinc-300 dark:border-white/20 text-zinc-900 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black transition"><i class="fa-brands fa-whatsapp mr-1.5"></i>${t('ask')}</a>
           </div>
         </div>
       </div>
@@ -584,7 +633,7 @@ function renderEvents() {
   }).join('');
 }
 
-/* ===== RENDER ARTIKEL & BERITA ===== */
+/* ===== RENDER ARTIKEL & RENUNGAN ===== */
 function renderPosts() {
   $('chips').innerHTML = CATS.map(c => {
     const active = cat === c[0];
@@ -592,7 +641,7 @@ function renderPosts() {
       <button role="tab" aria-selected="${active}" data-c="${c[0]}" class="px-4 py-2 rounded text-[11px] font-bold uppercase tracking-wider transition ${
         active
           ? 'bg-zinc-950 text-white dark:bg-white dark:text-black shadow-sm'
-          : 'bg-white text-zinc-700 border border-zinc-300 hover:bg-zinc-900 hover:text-white dark:bg-obsidian-950 dark:text-zinc-300 dark:border-white/15 dark:hover:bg-obsidian-800'
+          : 'bg-zinc-100 text-zinc-700 border border-zinc-300 hover:bg-zinc-900 hover:text-white dark:bg-obsidian-900 dark:text-zinc-300 dark:border-white/15 dark:hover:bg-obsidian-800'
       }">
         ${L(c[1])}
       </button>
@@ -606,36 +655,43 @@ function renderPosts() {
 
   const q = $('q').value.trim().toLowerCase();
   const list = POSTS
-    .filter(p => (cat === 'all' || p.cat === cat) && (L(p.t) + ' ' + L(p.x)).toLowerCase().includes(q))
-    .sort((a, b) => b.iso.localeCompare(a.iso));
+    .filter(p => (cat === 'all' || p.cat === cat) && (L(p.t) + ' ' + L(p.x) + ' ' + (p.badge ? L(p.badge) : '')).toLowerCase().includes(q))
+    .sort((a, b) => (b.iso || '').localeCompare(a.iso || ''));
 
   $('empty').classList.toggle('hidden', list.length > 0);
-  $('posts').innerHTML = list.map(p => `
-    <article class="flex flex-col rounded-xl bg-white dark:bg-obsidian-950 border border-zinc-200 dark:border-white/10 p-6 shadow-md dark:shadow-lg hover:-translate-y-1 transition-all duration-300">
-      <div class="flex items-center justify-between text-[11px] mb-4">
-        <span class="px-2.5 py-0.5 rounded bg-zinc-100 dark:bg-white/10 font-extrabold uppercase tracking-wider text-zinc-900 dark:text-church-accent">${catName(p.cat)}</span>
-        <time class="text-zinc-500 dark:text-zinc-400 font-medium">${fmt(p.iso)}</time>
-      </div>
-      <h3 class="font-display font-bold text-lg text-zinc-950 dark:text-white mb-2.5 leading-snug">${L(p.t)}</h3>
-      <p class="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed mb-6 flex-1">${L(p.x)}</p>
-      <div>
-        <button data-p="${p.id}" class="inline-flex items-center gap-2 px-4 py-1.5 rounded border border-zinc-900 dark:border-white/25 text-zinc-950 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black text-[11px] font-bold uppercase tracking-wider transition">
-          <span>${t('read')}</span> <span aria-hidden="true">&rarr;</span>
-        </button>
-      </div>
-    </article>
-  `).join('');
+  $('posts').innerHTML = list.map(p => {
+    const badgeLabel = p.badge ? L(p.badge) : catName(p.cat);
+    return `
+      <article id="post-${p.id}" class="rounded-2xl bg-zinc-50 dark:bg-obsidian-900 border border-zinc-200 dark:border-white/10 p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:-translate-y-1 hover:border-zinc-900 dark:hover:border-white/30 transition-all duration-300">
+        <div>
+          <div class="flex items-center justify-between gap-2 text-[11px] mb-4">
+            <span class="px-2.5 py-1 rounded bg-white dark:bg-obsidian-800 border border-zinc-200 dark:border-white/10 font-extrabold uppercase tracking-wider text-amber-700 dark:text-church-accent">${badgeLabel}</span>
+            <time class="text-zinc-500 dark:text-zinc-400 font-medium">${p.iso ? fmt(p.iso) : ''}</time>
+          </div>
+          <h3 class="font-display font-extrabold text-lg sm:text-xl text-zinc-950 dark:text-white mb-3 leading-snug">${L(p.t)}</h3>
+          <p class="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed mb-6">${L(p.x)}</p>
+        </div>
+        <div>
+          <button data-p="${p.id}" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-zinc-900 dark:border-white/25 text-zinc-950 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black text-[11px] font-bold uppercase tracking-wider transition">
+            <span>${t('read')}</span> <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </article>
+    `;
+  }).join('');
 
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => openPost(b.dataset.p));
 }
 
 function openPost(id) {
   const p = POSTS.find(x => x.id === id);
+  if (!p) return;
+  const badgeLabel = p.badge ? L(p.badge) : catName(p.cat);
   $('dbody').innerHTML = `
-    <p class="text-[11px] font-extrabold uppercase tracking-widest text-amber-600 dark:text-church-accent mb-2">${catName(p.cat)} • ${fmt(p.iso)}</p>
+    <p class="text-[11px] font-extrabold uppercase tracking-widest text-amber-600 dark:text-church-accent mb-2">${badgeLabel}${p.iso ? ' • ' + fmt(p.iso) : ''}</p>
     <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-zinc-950 dark:text-white mb-5 leading-tight">${L(p.t)}</h3>
     <div class="space-y-4 text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-      ${p.b.map(x => `<p>${L(x)}</p>`).join('')}
+      ${(p.b || []).map(x => `<p>${L(x)}</p>`).join('')}
     </div>
   `;
   $('dlg').showModal();
@@ -752,6 +808,8 @@ function syncIcon() {
 }
 
 function checkAutoTheme() {
+  const todayStr = new Date().toDateString();
+  if (localStorage.getItem('themeOverrideDay') === todayStr && localStorage.getItem('themeOverride')) return;
   if (sessionStorage.getItem('themeOverride')) return;
   const h = new Date().getHours();
   const isNight = (h >= 18 || h < 6);
@@ -761,8 +819,22 @@ function checkAutoTheme() {
 
 $('themeBtn').addEventListener('click', () => {
   root.classList.toggle('dark');
-  sessionStorage.setItem('themeOverride', root.classList.contains('dark') ? 'dark' : 'light');
+  const mode = root.classList.contains('dark') ? 'dark' : 'light';
+  sessionStorage.setItem('themeOverride', mode);
+  localStorage.setItem('themeOverride', mode);
+  localStorage.setItem('themeOverrideDay', new Date().toDateString());
   syncIcon();
+});
+
+window.addEventListener('storage', e => {
+  if (e.key === 'themeOverride' && e.newValue) {
+    root.classList.toggle('dark', e.newValue === 'dark');
+    syncIcon();
+  }
+  if (e.key === 'lang' && e.newValue) {
+    lang = e.newValue === 'en' ? 'en' : 'id';
+    render();
+  }
 });
 
 setInterval(checkAutoTheme, 60000);
@@ -813,6 +885,13 @@ els.forEach(e => io.observe(e));
 setTimeout(() => els.forEach(e => { if (e.getBoundingClientRect().top < innerHeight) e.classList.add('active'); }), 100);
 
 render();
+
+/* ===== BUKA OTOMATIS ARTIKEL JIKA DIAKSES DARI LINK INDEX.HTML (?post=...) ===== */
+(function checkDirectPost() {
+  const params = new URLSearchParams(window.location.search);
+  const postId = params.get('post') || (window.location.hash.startsWith('#post-') ? window.location.hash.slice(6) : null);
+  if (postId) openPost(postId);
+})();
 </script>
 </body>
-</html>v
+</html>
