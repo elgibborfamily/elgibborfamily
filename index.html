@@ -11,10 +11,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-<!-- Terapkan tema otomatis berdasarkan jam (18.00 - 05.59 = Gelap, 06.00 - 17.59 = Terang) -->
+<!-- Terapkan tema otomatis berdasarkan jam (18.00 - 05.59 = Gelap, 06.00 - 17.59 = Terang) & sinkron dengan blog.html -->
 <script>
 (function(){
-  var manual = sessionStorage.getItem('themeOverride');
+  var todayStr = new Date().toDateString();
+  var savedDay = localStorage.getItem('themeOverrideDay');
+  if (savedDay && savedDay !== todayStr) {
+    localStorage.removeItem('themeOverride');
+    localStorage.removeItem('themeOverrideDay');
+  }
+  var manual = localStorage.getItem('themeOverride') || sessionStorage.getItem('themeOverride');
   var h = new Date().getHours();
   var isNight = (h >= 18 || h < 6);
   var isDark = manual ? (manual === 'dark') : isNight;
@@ -250,7 +256,7 @@ tailwind.config = {
   </div>
 </header>
 
-<!-- SECTION 0: RENUNGAN & FIRMAN TUHAN (SEBELUM ACARA MENDATANG) -->
+<!-- SECTION 0: RENUNGAN & FIRMAN TUHAN (TERSINKRONISASI OTOMATIS DENGAN BLOG.HTML) -->
 <section id="renungan" class="py-20 bg-white text-zinc-950 dark:bg-obsidian-950 dark:text-white border-b border-zinc-200 dark:border-white/10 scroll-mt-20 transition-colors duration-300">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal">
     <div class="text-center mb-12">
@@ -277,7 +283,7 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- SECTION 1: FEATURED EVENTS SPOTLIGHT -->
+<!-- SECTION 1: FEATURED EVENTS SPOTLIGHT (TERSINKRONISASI OTOMATIS DENGAN BLOG.HTML) -->
 <section id="acara-utama" class="py-20 bg-white text-zinc-950 dark:bg-obsidian-950 dark:text-white scroll-mt-20 transition-colors duration-300">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
     <div class="text-center mb-12">
@@ -534,9 +540,24 @@ const D = {
   wait: ['Mohon tunggu sebentar sebelum mengirim pesan lagi.', 'Please wait a moment before sending another message.']
 };
 
-/* ===== DATA RENUNGAN (TERTAUT KE BLOG.HTML) ===== */
-const DEVOTIONALS = [
+/* ===== DATA CADANGAN RENUNGAN (OTOMATIS DIGANTI DATA TERBARU DARI BLOG.HTML) ===== */
+let DEVOTIONALS = [
   {
+    id: 'p5',
+    cat: ['Renungan • 1 Tesalonika 5:16-18', 'Devotional • 1 Thessalonians 5:16-18'],
+    date: ['19 November 2026', 'November 19, 2026'],
+    title: [
+      'Bersukacita, Berdoa, dan Mengucap Syukur dalam Segala Hal',
+      'Rejoicing, Praying, and Giving Thanks in Everything'
+    ],
+    excerpt: [
+      'Tiga sikap hati orang percaya menurut 1 Tesalonika 5:16-18: menjaga sukacita di dalam Tuhan, tekun berdoa setiap waktu, dan belajar bersyukur di tengah berbagai musim kehidupan.',
+      'Three essential postures of a believer\'s heart from 1 Thessalonians 5:16-18: holding onto joy in the Lord, staying steadfast in prayer at all times, and choosing gratitude through every season of life.'
+    ],
+    href: 'blog.html?post=p5#blog'
+  },
+  {
+    id: 'p2',
     cat: ['Renungan • Lukas 10:27', 'Devotional • Luke 10:27'],
     date: ['5 November 2026', 'November 5, 2026'],
     title: ['Mengasihi Tuhan dan Sesama', 'Loving God and Our Neighbor'],
@@ -544,9 +565,10 @@ const DEVOTIONALS = [
       'Renungan singkat tentang kasih sebagai dasar hidup bersama dalam keluarga dan jemaat: mengasihi Tuhan dengan segenap hati dan sesama seperti diri sendiri.',
       'A short devotional on love as the foundation of life together in family and church: loving God with all our heart and loving our neighbor as ourselves.'
     ],
-    href: 'blog.html#blog'
+    href: 'blog.html?post=p2#blog'
   },
   {
+    id: 'p3',
     cat: ['Berita & Renungan', 'News & Devotional'],
     date: ['8 November 2026', 'November 8, 2026'],
     title: ['Alkitab YouVersion EL-GIBBOR', 'EL-GIBBOR YouVersion Bible'],
@@ -554,17 +576,7 @@ const DEVOTIONALS = [
       'Kini Gereja kami telah hadir di aplikasi Alkitab YouVersion untuk mendampingi renungan harian dan rencana bacaan Alkitab Anda setiap hari.',
       'Our church is now featured on the YouVersion Bible app to accompany your daily devotionals and Bible reading plans.'
     ],
-    href: 'blog.html#blog'
-  },
-  {
-    cat: ['Panduan Jemaat', 'Congregation Guide'],
-    date: ['28 Oktober 2026', 'October 28, 2026'],
-    title: ['Panduan Pengunjung Baru', 'A Guide for First-Time Visitors'],
-    excerpt: [
-      'Informasi lengkap jadwal ibadah Minggu, Sekolah Minggu, Pemuda, dan Ibadah Tengah Minggu bagi Anda yang baru pertama kali hadir bersama kami.',
-      'Complete information on Sunday Worship, Sunday School, Youth, and Midweek Services for first-time visitors joining our church family.'
-    ],
-    href: 'blog.html#blog'
+    href: 'blog.html?post=p3#blog'
   }
 ];
 
@@ -709,17 +721,19 @@ const FILTERS = [
   { id: 'tim', dot: 'bg-amber-400', label: ['Tim Pelayanan', 'Service Teams'] }
 ];
 
-const ACARA = [
+/* ===== DATA CADANGAN ACARA (OTOMATIS DIGANTI DATA TERBARU DARI BLOG.HTML) ===== */
+let ACARA = [
   {
     warn: true,
     iso: '2026-12-13',
     dateTxt: ['13 Desember 2026', 'December 13, 2026'],
-    timeTxt: ['Ibadah Perayaan Natal', 'Christmas Celebration Service'],
+    timeTxt: ['18.00 WITA', '18.00 WITA'],
     loc: ['Gereja GPdI EL-GIBBOR Family', 'GPdI EL-GIBBOR Family Church'],
     label: ['Hari Natal', 'Christmas Day'],
-    judul: ['Mari rayakan dalam Ibadah Natal EL-GIBBOR Family di Gereja Kami!', 'Come celebrate with us at the EL-GIBBOR Family Christmas Service at our church!'],
-    desk: ['Dibuka untuk Umum! Mari hadir bersama keluarga dan kerabat merayakan kasih Kristus.', 'Open to the public! Come with your family and friends to celebrate Christ’s love.'],
+    judul: ['Ibadah Natal EL-GIBBOR Family', 'EL-GIBBOR Family Christmas Service'],
+    desk: ['Mari rayakan Natal bersama keluarga besar EL-GIBBOR Family. Dibuka untuk umum!', 'Celebrate Christmas with the EL-GIBBOR Family. Open to the public!'],
     cta: ['Detail Informasi', 'Information Details'],
+    href: 'blog.html#acara',
     img: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&auto=format&fit=crop&q=80'
   },
   {
@@ -732,6 +746,7 @@ const ACARA = [
     judul: ['Seminar Pembinaan Jemaat', 'Congregation Seminar'],
     desk: ['Nantikan informasi jadwal dan tema seminar berikutnya di halaman Blog & Acara kami.', 'Stay tuned for upcoming seminar dates and topics on our Blog & Events page.'],
     cta: ['Detail Informasi', 'Information Details'],
+    href: 'blog.html#acara',
     img: 'https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=800&auto=format&fit=crop&q=80'
   }
 ];
@@ -769,13 +784,82 @@ let calDate = new Date(2026, 10, 1);
 let errKey = 'err';
 
 const I = () => lang === 'en' ? 1 : 0;
-const L = x => x[I()];
+const L = x => Array.isArray(x) ? (x[I()] || x[0] || '') : (x || '');
 const t = k => D[k][I()];
 const todayDow = new Date().getDay();
 const daysLeft = iso => Math.ceil((new Date(iso + 'T00:00:00') - new Date().setHours(0,0,0,0)) / 864e5);
+const fmtDate = (iso, targetLang) => new Date(iso + 'T00:00:00').toLocaleDateString(targetLang === 'en' ? 'en-US' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const statics = [...document.querySelectorAll('[data-i18n]')];
 statics.forEach(e => e.dataset.idText = e.innerHTML);
+
+/* ===== SINKRONISASI OTOMATIS RENUNGAN & ACARA DARI BLOG.HTML ===== */
+function applySyncedBlogData(data) {
+  if (!data || typeof data !== 'object') return;
+
+  if (Array.isArray(data.posts) && data.posts.length) {
+    const sorted = [...data.posts].sort((a, b) => (b.iso || '').localeCompare(a.iso || ''));
+    const devotionalsOnly = sorted.filter(p => p.cat === 'renungan');
+    const others = sorted.filter(p => p.cat !== 'renungan');
+    const selected = [...devotionalsOnly, ...others].slice(0, 3);
+
+    DEVOTIONALS = selected.map(p => ({
+      id: p.id,
+      cat: p.badge || (
+        p.cat === 'renungan' ? ['Renungan', 'Devotional'] :
+        p.cat === 'acara' ? ['Acara', 'Event'] :
+        p.cat === 'berita' ? ['Berita & Renungan', 'News & Devotional'] :
+        ['Panduan Jemaat', 'Congregation Guide']
+      ),
+      date: p.iso ? [fmtDate(p.iso, 'id'), fmtDate(p.iso, 'en')] : ['', ''],
+      title: p.t,
+      excerpt: p.x,
+      href: `blog.html?post=${encodeURIComponent(p.id)}#blog`
+    }));
+    renderDevotionals();
+  }
+
+  if (Array.isArray(data.events) && data.events.length) {
+    ACARA = data.events.map(e => ({
+      warn: Boolean(e.warn),
+      iso: e.iso || null,
+      dateTxt: e.iso
+        ? [fmtDate(e.iso, 'id'), fmtDate(e.iso, 'en')]
+        : ['Segera Hadir (See You!)', 'Coming Soon (See You!)'],
+      timeTxt: e.time || ['Jadwal Menyusul', 'Schedule TBA'],
+      loc: e.place || ['Gereja GPdI EL-GIBBOR Family', 'GPdI EL-GIBBOR Family Church'],
+      label: e.label || (e.warn ? ['Acara Spesial', 'Special Event'] : ['Acara Gereja', 'Church Event']),
+      judul: e.t,
+      desk: e.d,
+      cta: ['Detail Informasi', 'Information Details'],
+      href: 'blog.html#acara',
+      img: e.img || 'https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=800&auto=format&fit=crop&q=80'
+    }));
+    if (spotIdx >= ACARA.length) spotIdx = 0;
+    renderSpotlight();
+    renderCalendar();
+  }
+}
+
+function syncFromBlog() {
+  try {
+    const cached = localStorage.getItem('elgibbor_blog_sync');
+    if (cached) applySyncedBlogData(JSON.parse(cached));
+  } catch (e) {}
+
+  fetch('blog.html', { cache: 'no-cache' })
+    .then(res => res.ok ? res.text() : Promise.reject(res.status))
+    .then(html => {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const dataEl = doc.getElementById('elgibbor-blog-data');
+      if (dataEl && dataEl.textContent) {
+        const parsed = JSON.parse(dataEl.textContent);
+        localStorage.setItem('elgibbor_blog_sync', JSON.stringify(parsed));
+        applySyncedBlogData(parsed);
+      }
+    })
+    .catch(() => {});
+}
 
 /* ===== RENDER RENUNGAN SECTION ===== */
 function renderDevotionals() {
@@ -807,6 +891,7 @@ function renderDevotionals() {
 
 /* ===== RENDER FEATURED SPOTLIGHT ===== */
 function renderSpotlight() {
+  if (!ACARA.length) return;
   const a = ACARA[spotIdx];
   const dl = a.iso ? daysLeft(a.iso) : null;
   const countdown = a.warn && dl !== null
@@ -842,7 +927,7 @@ function renderSpotlight() {
           </div>
 
           <div class="flex items-center justify-between gap-4">
-            <a href="blog.html" class="inline-flex items-center gap-2 px-5 py-2 rounded border border-zinc-900 dark:border-white/30 text-zinc-950 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black text-xs font-bold uppercase tracking-wider transition">
+            <a href="${a.href || 'blog.html#acara'}" class="inline-flex items-center gap-2 px-5 py-2 rounded border border-zinc-900 dark:border-white/30 text-zinc-950 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black text-xs font-bold uppercase tracking-wider transition">
               <span>${L(a.cta)}</span>
             </a>
             <div class="flex items-center gap-2">
@@ -909,9 +994,17 @@ function renderCalendar() {
     if (dow === 6) {
       events.push({ dot: 'bg-amber-500 dark:bg-amber-400', title: lang === 'id' ? 'Doa & Tim Altar' : 'Prayer & Altar', time: '18.00 WITA' });
     }
-    if (year === 2026 && month === 11 && d === 13) {
-      events.push({ dot: 'bg-rose-500', title: lang === 'id' ? 'IBADAH NATAL' : 'CHRISTMAS SERVICE', time: lang === 'id' ? 'Gereja' : 'Church' });
-    }
+
+    const isoStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    ACARA.forEach(ev => {
+      if (ev.iso === isoStr) {
+        events.push({
+          dot: 'bg-rose-500',
+          title: L(ev.judul).toUpperCase(),
+          time: ev.timeTxt ? L(ev.timeTxt) : (lang === 'id' ? 'Gereja' : 'Church')
+        });
+      }
+    });
 
     cells.push({ day: d, muted: false, isToday, events });
   }
@@ -1167,6 +1260,8 @@ function syncIcon() {
 }
 
 function checkAutoTheme() {
+  const todayStr = new Date().toDateString();
+  if (localStorage.getItem('themeOverrideDay') === todayStr && localStorage.getItem('themeOverride')) return;
   if (sessionStorage.getItem('themeOverride')) return;
   const h = new Date().getHours();
   const isNight = (h >= 18 || h < 6);
@@ -1176,8 +1271,27 @@ function checkAutoTheme() {
 
 $('themeBtn').addEventListener('click', () => {
   root.classList.toggle('dark');
-  sessionStorage.setItem('themeOverride', root.classList.contains('dark') ? 'dark' : 'light');
+  const mode = root.classList.contains('dark') ? 'dark' : 'light';
+  sessionStorage.setItem('themeOverride', mode);
+  localStorage.setItem('themeOverride', mode);
+  localStorage.setItem('themeOverrideDay', new Date().toDateString());
   syncIcon();
+});
+
+window.addEventListener('storage', e => {
+  if (e.key === 'themeOverride' && e.newValue) {
+    root.classList.toggle('dark', e.newValue === 'dark');
+    syncIcon();
+  }
+  if (e.key === 'lang' && e.newValue) {
+    lang = e.newValue === 'en' ? 'en' : 'id';
+    render();
+  }
+  if (e.key === 'elgibbor_blog_sync' && e.newValue) {
+    try {
+      applySyncedBlogData(JSON.parse(e.newValue));
+    } catch (err) {}
+  }
 });
 
 setInterval(checkAutoTheme, 60000);
@@ -1198,6 +1312,7 @@ else if ($('warn-close')) {
 }
 
 render();
+syncFromBlog();
 
 /* ===== SCROLL PROGRESS, MENU & REVEAL ===== */
 addEventListener('scroll', () => {
