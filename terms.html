@@ -5,16 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Syarat dan Ketentuan - EL-GIBBOR Family</title>
 <meta name="description" content="Syarat dan ketentuan penggunaan situs elgibborfamily.my.id">
-<link rel="icon" href="elgibborfix.jpeg" type="image/png" sizes="48x48">
+<link rel="icon" href="elgibbor.png" type="image/png" sizes="48x48">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-<!-- Terapkan tema otomatis berdasarkan jam (18.00 - 05.59 = Gelap, 06.00 - 17.59 = Terang) -->
+<!-- Terapkan tema otomatis berdasarkan jam (18.00 - 05.59 = Gelap, 06.00 - 17.59 = Terang) & sinkron antar halaman -->
 <script>
 (function(){
-  var manual = sessionStorage.getItem('themeOverride');
+  var todayStr = new Date().toDateString();
+  var savedDay = localStorage.getItem('themeOverrideDay');
+  if (savedDay && savedDay !== todayStr) {
+    localStorage.removeItem('themeOverride');
+    localStorage.removeItem('themeOverrideDay');
+  }
+  var manual = localStorage.getItem('themeOverride') || sessionStorage.getItem('themeOverride');
   var h = new Date().getHours();
   var isNight = (h >= 18 || h < 6);
   var isDark = manual ? (manual === 'dark') : isNight;
@@ -165,12 +171,12 @@ html[lang="id"] .lang[data-l="id"], html[lang="en"] .lang[data-l="en"] { display
   </button>
 </div>
 
-<!-- Top Navbar (Konsisten dengan index.html, blog.html, & privacy.html) -->
+<!-- Top Navbar (Konsisten 100% dengan index.html, blog.html, & privacy.html) -->
 <nav id="navbar" class="fixed w-full z-50 top-[34px] bg-white/95 dark:bg-obsidian-900/95 backdrop-blur-md text-zinc-900 dark:text-white border-b border-zinc-200 dark:border-white/10 shadow-sm transition-colors duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
-    <!-- Brand Logo -->
-    <a href="index.html" class="flex items-center gap-3 group">
-      <img src="elgibborfix.jpeg" alt="Logo GPdI EL-GIBBOR" class="h-9 w-9 rounded-md object-cover ring-1 ring-zinc-900/15 dark:ring-white/20 group-hover:scale-105 transition-transform">
+    <!-- Brand Logo (Bulat & Sama dengan halaman lainnya) -->
+    <a href="index.html#beranda" class="flex items-center gap-3 group">
+      <img src="elgibbor.png" alt="Logo GPdI EL-GIBBOR" class="h-9 w-9 rounded-full object-cover ring-1 ring-zinc-900/15 dark:ring-white/20 group-hover:scale-105 transition-transform">
       <div class="leading-none">
         <span class="font-display font-extrabold text-sm sm:text-base tracking-tight uppercase block text-zinc-950 dark:text-white">EL-GIBBOR</span>
         <span class="text-[9px] font-bold tracking-[0.22em] uppercase text-zinc-500 dark:text-zinc-400">Family</span>
@@ -179,7 +185,8 @@ html[lang="id"] .lang[data-l="id"], html[lang="en"] .lang[data-l="en"] { display
 
     <!-- Micro Uppercase Links -->
     <div class="hidden lg:flex items-center gap-6 text-[11px] font-bold tracking-[0.12em] uppercase text-zinc-600 dark:text-zinc-300">
-      <a href="index.html" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_home">Beranda</a>
+      <a href="index.html#beranda" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_home">Beranda</a>
+      <a href="index.html#renungan" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_dev">Renungan</a>
       <a href="index.html#acara-utama" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_events">Acara</a>
       <a href="index.html#kalender" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_cal">Kalender</a>
       <a href="index.html#jadwal-pelayanan" class="hover:text-black dark:hover:text-white transition-colors" data-i18n="n_sched">Jadwal &amp; Pelayanan</a>
@@ -205,13 +212,14 @@ html[lang="id"] .lang[data-l="id"], html[lang="en"] .lang[data-l="en"] { display
   <!-- Collapsible Menu Drawer -->
   <div id="mobile-menu" class="bg-white dark:bg-obsidian-900 border-t border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-zinc-100">
     <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs font-bold uppercase tracking-widest">
-      <a href="index.html" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_home">Beranda</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
+      <a href="index.html#beranda" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_home">Beranda</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
+      <a href="index.html#renungan" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_dev">Renungan Harian</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="index.html#acara-utama" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_events">Acara Mendatang</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="index.html#kalender" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_cal">Kalender Ibadah</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="index.html#jadwal-pelayanan" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_sched">Jadwal &amp; Pelayanan</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="index.html#tentang" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_about">Tentang Kami</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
       <a href="blog.html" class="px-3.5 py-2.5 rounded hover:bg-zinc-100 dark:hover:bg-white/5 flex items-center justify-between"><span data-i18n="n_blog">Blog &amp; Berita</span><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i></a>
-      <a href="index.html#kontak" class="sm:col-span-2 px-3.5 py-2.5 rounded bg-zinc-950 text-white dark:bg-white dark:text-black text-center hover:opacity-90" data-i18n="contact">Hubungi Kami</a>
+      <a href="index.html#kontak" class="px-3.5 py-2.5 rounded bg-zinc-950 text-white dark:bg-white dark:text-black text-center hover:opacity-90" data-i18n="contact">Hubungi Kami</a>
     </div>
   </div>
 </nav>
@@ -462,11 +470,12 @@ html[lang="id"] .lang[data-l="id"], html[lang="en"] .lang[data-l="en"] { display
   </div>
 </main>
 
-<!-- FOOTER (Konsisten dengan index.html, blog.html, & privacy.html) -->
+<!-- FOOTER (Konsisten 100% dengan index.html, blog.html, & privacy.html) -->
 <footer class="bg-white text-zinc-600 dark:bg-obsidian-950 dark:text-zinc-400 py-12 border-t border-zinc-200 dark:border-white/10 transition-colors duration-300">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+    <!-- Footer Logo (Bulat & Sama dengan halaman lainnya) -->
     <div class="flex items-center gap-3">
-      <img src="elgibborfix.jpeg" alt="Logo EL-GIBBOR" class="h-10 w-10 rounded-lg object-cover ring-1 ring-zinc-300 dark:ring-white/20">
+      <img src="elgibbor.png" alt="Logo EL-GIBBOR" class="h-10 w-10 rounded-full object-cover ring-1 ring-zinc-300 dark:ring-white/20">
       <div>
         <span class="font-display font-extrabold text-zinc-950 dark:text-white tracking-tight uppercase block">EL-GIBBOR <span class="text-amber-600 dark:text-church-accent">Family</span></span>
         <span class="text-xs text-zinc-500" data-i18n="foot_loc">Muara Kaman Ilir, Kalimantan Timur</span>
@@ -487,7 +496,7 @@ html[lang="id"] .lang[data-l="id"], html[lang="en"] .lang[data-l="en"] { display
 const EN = {
   ticker_title: 'ANNOUNCEMENT',
   menu_lbl: 'MENU',
-  n_home: 'Home', n_events: 'Events', n_cal: 'Calendar', n_sched: 'Schedule & Ministries', n_about: 'About', n_blog: 'Blog', contact: 'Contact Us',
+  n_home: 'Home', n_dev: 'Devotional', n_events: 'Events', n_cal: 'Calendar', n_sched: 'Schedule & Ministries', n_about: 'About', n_blog: 'Blog', contact: 'Contact Us',
   hero_badge: 'LEGAL &amp; TERMS • EL-GIBBOR FAMILY',
   h1: 'TERMS AND CONDITIONS',
   hero_p: 'Guidelines and terms of use for the information services on the official GPdI EL-GIBBOR Family website.',
@@ -633,7 +642,7 @@ addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(renderTic
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderTicker);
 document.addEventListener('visibilitychange', () => { tickLast = 0; });
 
-/* ===== AUTOMATIC & MANUAL THEME, LANGUAGE & CONTROLS ===== */
+/* ===== AUTOMATIC & MANUAL THEME, LANGUAGE & CONTROLS (SINKRON ANTAR HALAMAN) ===== */
 const root = document.documentElement;
 
 function syncIcon() {
@@ -641,6 +650,8 @@ function syncIcon() {
 }
 
 function checkAutoTheme() {
+  const todayStr = new Date().toDateString();
+  if (localStorage.getItem('themeOverrideDay') === todayStr && localStorage.getItem('themeOverride')) return;
   if (sessionStorage.getItem('themeOverride')) return;
   const h = new Date().getHours();
   const isNight = (h >= 18 || h < 6);
@@ -650,8 +661,22 @@ function checkAutoTheme() {
 
 $('themeBtn').addEventListener('click', () => {
   root.classList.toggle('dark');
-  sessionStorage.setItem('themeOverride', root.classList.contains('dark') ? 'dark' : 'light');
+  const mode = root.classList.contains('dark') ? 'dark' : 'light';
+  sessionStorage.setItem('themeOverride', mode);
+  localStorage.setItem('themeOverride', mode);
+  localStorage.setItem('themeOverrideDay', new Date().toDateString());
   syncIcon();
+});
+
+window.addEventListener('storage', e => {
+  if (e.key === 'themeOverride' && e.newValue) {
+    root.classList.toggle('dark', e.newValue === 'dark');
+    syncIcon();
+  }
+  if (e.key === 'lang' && e.newValue) {
+    lang = e.newValue === 'en' ? 'en' : 'id';
+    render();
+  }
 });
 
 setInterval(checkAutoTheme, 60000);
